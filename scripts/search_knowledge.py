@@ -45,7 +45,8 @@ def search(query, limit=8, root=ROOT, method=None, *, catalog=None):
             paths.update(path for (path, _heading), mids in section_cited.items()
                          if mid in mids)
     if not method:
-        paths.update(str(path.relative_to(root)) for folder in
+        # Match repository paths in the method bindings on every platform.
+        paths.update(path.relative_to(root).as_posix() for folder in
                      ['knowledge/books', 'knowledge/topics', 'knowledge/cases']
                      for path in (root / folder).rglob('*.md'))
     paths.update(path for path, _heading in preferred)

@@ -1,10 +1,12 @@
 # 统一资料索引
 
 <!-- CURRENT_READING_STATUS -->
-当前完成119/119份任务，无部分处理文件、无未开始文件。108份当前内容覆盖，11份依用户授权结束并保留缺口。原始队列已结束，无下一本；当前转入聊天实战系统1.6.4维护。本轮不新增书籍阅读或方法绑定。[实战工作页](CHAT_GUIDANCE_PLAYBOOK.md) · [当前状态](CURRENT_STATE.md)。
+当前完成119/119份任务，无部分处理文件、无未开始文件。108份当前内容覆盖，11份依用户授权结束并保留缺口。原始队列已结束，无下一本；当前转入聊天实战系统1.6.4维护。本次补充对话判断笔记，原始书目计数不变。[实战工作页](CHAT_GUIDANCE_PLAYBOOK.md) · [当前状态](CURRENT_STATE.md)。
 <!-- END_CURRENT_READING_STATUS -->
 
-原始逐本阅读队列已结束，当前继续整合现有资料并维护聊天指导；同轮安排更新和请求覆盖功能保留。最新工作见上方当前状态块，没有下一本活动书签。
+新增[对话判断笔记](knowledge/topics/conversation-turns.md)和[12 组对照练习](docs/conversation-practice.md)。同一句“周日？”可能在核营业日，也可能在提议改期。先看前一句和未解决的事，再选已有方法。公开内容限于综合判断与新写练习。[范围与局限](knowledge/provenance/conversation-synthesis-2026-12-13.md)。
+
+原始逐本阅读队列已结束，当前继续整合现有资料并维护聊天指导；同轮安排更新和请求覆盖功能保留。本次补充不重开原始队列。
 
 <!-- SERIAL_READING_2026_11_13_B061 -->
 历史阅读轮逐本完成[B061的20组笔记](knowledge/books/B061.md)、[B062的12组笔记](knowledge/books/B062.md)，实际范围见[本轮记录](knowledge/provenance/B061_B062_progress_2026-11-13.md)。

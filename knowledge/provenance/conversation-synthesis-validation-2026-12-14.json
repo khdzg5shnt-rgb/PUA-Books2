@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-14",
+  "baseline": "2b8ff5ead67c406a0d9232d7502c35c8190f76b1",
+  "report": "knowledge/provenance/conversation-synthesis-2026-12-13.md",
+  "checks": {
+    "status": "passed",
+    "validate_os": true,
+    "generated_method_views_check": true,
+    "unit_tests_passed": 195,
+    "new_test_methods": 5,
+    "unchanged_synthetic_scenarios": 158,
+    "methods": 26,
+    "routes": 36,
+    "task_modes": 5,
+    "additional_exact_section_bindings": 26,
+    "existing_methods_and_preferred_sections_preserved": true,
+    "displayed_contrast_pairs": 12,
+    "source_book_queue_unchanged": true
+  },
+  "commands": [
+    "python scripts/validate_os.py",
+    "python scripts/method_cards.py --check",
+    "python -m unittest discover -s tests -p \"test_*.py\""
+  ],
+  "scope": "仅核结构、链接、精确段落检索、路由和虚构练习的行为限制。未验证每条原文、自动发言人识别、真实情感或交往结果。"
+}
