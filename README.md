@@ -1,10 +1,14 @@
 # Books2：聊天截图 → 相关方法 → 一句回复
 
-[开始使用](START_HERE.md) · [实战工作页](CHAT_GUIDANCE_PLAYBOOK.md) · [场景路由](system/SCENARIO_ROUTER.md) · [方法卡](system/METHOD_CARDS.md) · [全部来源](system/SOURCE_INTEGRATION.md) · [当前进度](CURRENT_STATE.md)
+[开始使用](START_HERE.md) · [实战工作页](CHAT_GUIDANCE_PLAYBOOK.md) · [按前情查一句](docs/reply-examples.md) · [场景路由](system/SCENARIO_ROUTER.md) · [方法卡](system/METHOD_CARDS.md) · [全部来源](system/SOURCE_INTEGRATION.md) · [当前进度](CURRENT_STATE.md)
 
 把书籍、上传资料与恋爱相关GitHub来源整理为同一个可查阅的指导系统。日常只需这个仓库：核截图与上下文，定位场景和方法，按真实信息生成一句自然回复；必要时建议先不发。
 
 ## 现在可以使用
+
+**1.7.0 用案例接话。** 收到“怎么回”时，先找一条前情相近的[接话示范](docs/reply-examples.md)，再把原例换成你们这轮的真实细节。比如对方说“一口吃完一盘”，可以抓住“一口”接“这第一口有点长啊”。换成“排了半天才说没号，哈哈”，先接白等的事。要夸视频先看具体画面，要求“换一个”就换个角度。普通回复只给一句。[看改写过程](CHAT_GUIDANCE_PLAYBOOK.md#从案例到一句话)
+
+## 以前的更新
 
 新增[对话判断笔记](knowledge/topics/conversation-turns.md)和[12 组对照练习](docs/conversation-practice.md)。同一句“周日？”可能在核营业日，也可能在提议改期。先看前一句和未解决的事，再选已有方法。公开内容限于综合判断与新写练习。[范围与局限](knowledge/provenance/conversation-synthesis-2026-12-13.md)。
 
@@ -31,7 +35,7 @@
 此前1.5.4维护将常用方法卡与完整出处分开，检索与统一入口每次只载入一次公共配置，并检查两份视图与配置是否同步。仍只选一个主方法、交付一条回复。[本轮维护](knowledge/provenance/OS_knowledge_views_2026-11-14.md) · [检查范围](knowledge/provenance/OS_knowledge_views_validation_2026-11-14.json)。
 
 <!-- CURRENT_READING_STATUS -->
-当前完成119/119份任务，无部分处理文件、无未开始文件。108份当前内容覆盖，11份依用户授权结束并保留缺口。原始队列已结束，无下一本；当前转入聊天实战系统1.6.4维护。本次补充对话判断笔记，原始书目计数不变。[实战工作页](CHAT_GUIDANCE_PLAYBOOK.md) · [当前状态](CURRENT_STATE.md)。
+当前完成119/119份任务，无部分处理文件、无未开始文件。108份当前内容覆盖，11份依用户授权结束并保留缺口。原始队列已结束，无下一本；聊天实战系统已更新至1.7.0，新增[分场景接话示范](docs/reply-examples.md)，原始书目计数不变。[实战工作页](CHAT_GUIDANCE_PLAYBOOK.md) · [当前状态](CURRENT_STATE.md)。
 <!-- END_CURRENT_READING_STATUS -->
 
 这里是助手读取和执行的规则、知识与检索工具。命令行给出一个主方法、笔记行段与本任务约定，不自行理解截图或生成语言。不保存真实私人聊天，不自动发送消息，不承诺某句话保证成功。

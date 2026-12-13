@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from knowledge import operation_catalog
+from reply_examples import FIELDS as EXAMPLE_FIELDS
 from runtime_io import read_request, validate_fact_values
 from screen_window import BUBBLE_FIELDS, resolve_screens
 
@@ -188,6 +189,9 @@ def select_route(facts, root=ROOT, *, apply_action_goal=True, catalog=None):
                 'output_policy': output_policy,
                 'limitation': '基于人工核对的事实路由；未识别截图、未生成草稿、未计算兴趣或成功率',
             }
+            if rule['action'] == 'draft':
+                # Derived only from the resolved turn, never the stale screen defaults.
+                result['draft_context'] = {k: observations[k] for k in EXAMPLE_FIELDS}
             if method['id'] == 'M13':
                 if observations['repair_needed']:
                     result['current_limits'].append('已核具体行为的责任仍保留；先回应当前所求，不用提供帮助代替必要修复')

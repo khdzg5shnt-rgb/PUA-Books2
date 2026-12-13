@@ -7,6 +7,7 @@ import re
 from knowledge import ROOT, KnowledgeCatalog
 from draft_revision import plan_revision
 from route import select_route
+from reply_examples import pick_example
 from runtime_io import read_request
 from search_knowledge import search
 
@@ -200,6 +201,9 @@ def build_brief(request, root=ROOT, task=None, case_key=None):
             '已知信息直接用；只有要确认赴约且真实空闲未知时才补缺口，不把对方给时间当作用户已答应',
             '只用当前已确认的活动和安排；缺口可保留，不代编时间、地点或顺路',
         ]
+    if selected_task == 'reply' and decision['action'] == 'draft':
+        constraints = revision['constraints'] if revision else []
+        result['teaching_example'] = pick_example(decision, focus, constraints, catalog)
     if 'candidate' in request:
         result['candidate_check'] = check_candidate(
             request['candidate'], selected_task, decision['action'],

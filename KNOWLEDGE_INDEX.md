@@ -1,7 +1,7 @@
 # 统一资料索引
 
 <!-- CURRENT_READING_STATUS -->
-当前完成119/119份任务，无部分处理文件、无未开始文件。108份当前内容覆盖，11份依用户授权结束并保留缺口。原始队列已结束，无下一本；当前转入聊天实战系统1.6.4维护。本次补充对话判断笔记，原始书目计数不变。[实战工作页](CHAT_GUIDANCE_PLAYBOOK.md) · [当前状态](CURRENT_STATE.md)。
+当前完成119/119份任务，无部分处理文件、无未开始文件。108份当前内容覆盖，11份依用户授权结束并保留缺口。原始队列已结束，无下一本；聊天实战系统已更新至1.7.0，新增[分场景接话示范](docs/reply-examples.md)，原始书目计数不变。[实战工作页](CHAT_GUIDANCE_PLAYBOOK.md) · [当前状态](CURRENT_STATE.md)。
 <!-- END_CURRENT_READING_STATUS -->
 
 新增[对话判断笔记](knowledge/topics/conversation-turns.md)和[12 组对照练习](docs/conversation-practice.md)。同一句“周日？”可能在核营业日，也可能在提议改期。先看前一句和未解决的事，再选已有方法。公开内容限于综合判断与新写练习。[范围与局限](knowledge/provenance/conversation-synthesis-2026-12-13.md)。

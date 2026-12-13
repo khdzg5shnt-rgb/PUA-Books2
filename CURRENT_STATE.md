@@ -2,7 +2,11 @@
 
 更新于2026-12-14（Asia/Shanghai）。唯一日常仓库 khdzg5shnt-rgb/PUA-Books2。[启动](START_HERE.md) · [实战工作页](CHAT_GUIDANCE_PLAYBOOK.md) · [机器状态](system/work_state.json)。
 
-## 本次更新 · 对话判断与练习
+## 本次更新 · 聊天实战系统 1.7.0
+
+拟稿先看[一条贴近上文的示范](docs/reply-examples.md)，用本轮真实细节改写。公开页含 80 道原创情境，覆盖 27 种可拟稿场景。其中 46 道讲明教学材料中可借的接法，其余参考对应的对话判断笔记。39 道有换角度版本，13 道玩笑另备平实说法。遇到等待、停止或关键信息待核，不取示范。[实战工作页](CHAT_GUIDANCE_PLAYBOOK.md#从案例到一句话) · [范围](knowledge/provenance/reply-examples-2026-12-14.md) · [检查](knowledge/provenance/reply-examples-validation-2026-12-14.json)。
+
+## 此前更新 · 对话判断与练习
 
 新增[对话判断笔记](knowledge/topics/conversation-turns.md)和[12 组对照练习](docs/conversation-practice.md)。同一句“周日？”可能在核营业日，也可能在提议改期。先看前一句和未解决的事，再选已有方法。公开内容限于综合判断与新写练习。[范围与局限](knowledge/provenance/conversation-synthesis-2026-12-13.md)。
 

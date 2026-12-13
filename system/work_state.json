@@ -1,58 +1,52 @@
 {
   "schema_version": 1,
   "updated": "2026-12-14",
-  "current_focus": "anonymous_cross_source_conversation_notes",
+  "current_focus": "case_guided_single_reply",
   "status": "system_maintenance_complete",
-  "base_commit": "2b8ff5ead67c406a0d9232d7502c35c8190f76b1",
+  "base_commit": "e277e8952f70179d5b3eebb7ac1f63b9290db4c3",
   "reading_paused_for_this_round": false,
   "new_book_files_completed_this_round": 0,
   "runtime_entry": "system/RUNBOOK.md",
-  "request_example": "system/EXAMPLE_REQUEST.json",
-  "report": "knowledge/provenance/conversation-synthesis-2026-12-13.md",
-  "validation": "knowledge/provenance/conversation-synthesis-validation-2026-12-14.json",
+  "request_example": "system/EXAMPLE_CASE_REPLY.json",
+  "report": "knowledge/provenance/reply-examples-2026-12-14.md",
+  "validation": "knowledge/provenance/reply-examples-validation-2026-12-14.json",
   "reading_bookmark": null,
-  "next_work": "Use one scoped note within the existing selected method. Keep unreadable and unavailable external inputs separate from the closed book queue.",
+  "next_work": "For an eligible reply, compare one scoped illustration with the verified current exchange. Rewrite in the speaker’s own words, or discard the illustration if its premise does not fit. Keep the original book queue closed.",
   "current_session_progress": {
-    "baseline": "2b8ff5ead67c406a0d9232d7502c35c8190f76b1",
-    "runtime_version": "1.6.4",
+    "baseline": "e277e8952f70179d5b3eebb7ac1f63b9290db4c3",
+    "runtime_version": "1.7.0",
     "work_type": "system_maintenance",
     "new_book_files_started": [],
     "new_book_files_completed": [],
     "new_book_characters_read": 0,
     "new_book_pages_read": 0,
     "new_original_book_notes": 0,
-    "new_method_source_bindings": 26,
+    "new_method_source_bindings": 47,
+    "existing_case_references_with_section_added": 6,
     "reading_statuses_unchanged": true,
     "reading_bookmark_unchanged": true,
     "completed_ratio": "119/119",
     "original_book_queue_complete": true,
     "changes": [
-      "bind_one_synthesis_section_per_existing_method",
-      "add_twelve_synthetic_contrast_pairs",
-      "match_global_search_paths_on_windows"
+      "scope_existing_case_sections_to_methods",
+      "add_single_illustration_for_reply_drafts",
+      "add_different_angle_for_unsent_draft",
+      "keep_origin_and_fictional_response_distinct"
     ],
-    "external_materials": {
-      "groups": 2,
-      "video_excluded": true,
-      "full_manual_review": false,
-      "method": "local_extraction_block_analysis_and_context_sampling",
-      "source_material_published": false,
-      "known_gaps_report": "knowledge/provenance/conversation-synthesis-2026-12-13.md"
-    },
     "checks": {
-      "validation": "knowledge/provenance/conversation-synthesis-validation-2026-12-14.json",
+      "validation": "knowledge/provenance/reply-examples-validation-2026-12-14.json",
       "status": "passed",
       "validate_os": true,
       "generated_method_views_check": true,
-      "unit_tests_passed": 195,
-      "new_test_methods": 5,
+      "generated_example_view_check": true,
+      "unit_tests_passed": 207,
+      "new_test_methods": 12,
       "unchanged_synthetic_scenarios": 158,
       "methods": 26,
       "routes": 36,
       "task_modes": 5,
-      "additional_exact_section_bindings": 26,
+      "additional_exact_section_bindings": 53,
       "existing_methods_and_preferred_sections_preserved": true,
-      "displayed_contrast_pairs": 12,
       "source_book_queue_unchanged": true
     }
   },
@@ -88,50 +82,44 @@
     }
   },
   "last_system_maintenance": {
-    "base_commit": "2b8ff5ead67c406a0d9232d7502c35c8190f76b1",
-    "report": "knowledge/provenance/conversation-synthesis-2026-12-13.md",
-    "validation": "knowledge/provenance/conversation-synthesis-validation-2026-12-14.json",
+    "base_commit": "e277e8952f70179d5b3eebb7ac1f63b9290db4c3",
+    "report": "knowledge/provenance/reply-examples-2026-12-14.md",
+    "validation": "knowledge/provenance/reply-examples-validation-2026-12-14.json",
     "current_session_progress": {
-      "baseline": "2b8ff5ead67c406a0d9232d7502c35c8190f76b1",
-      "runtime_version": "1.6.4",
+      "baseline": "e277e8952f70179d5b3eebb7ac1f63b9290db4c3",
+      "runtime_version": "1.7.0",
       "work_type": "system_maintenance",
       "new_book_files_started": [],
       "new_book_files_completed": [],
       "new_book_characters_read": 0,
       "new_book_pages_read": 0,
       "new_original_book_notes": 0,
-      "new_method_source_bindings": 26,
+      "new_method_source_bindings": 47,
+      "existing_case_references_with_section_added": 6,
       "reading_statuses_unchanged": true,
       "reading_bookmark_unchanged": true,
       "completed_ratio": "119/119",
       "original_book_queue_complete": true,
       "changes": [
-        "bind_one_synthesis_section_per_existing_method",
-        "add_twelve_synthetic_contrast_pairs",
-        "match_global_search_paths_on_windows"
+        "scope_existing_case_sections_to_methods",
+        "add_single_illustration_for_reply_drafts",
+        "add_different_angle_for_unsent_draft",
+        "keep_origin_and_fictional_response_distinct"
       ],
-      "external_materials": {
-        "groups": 2,
-        "video_excluded": true,
-        "full_manual_review": false,
-        "method": "local_extraction_block_analysis_and_context_sampling",
-        "source_material_published": false,
-        "known_gaps_report": "knowledge/provenance/conversation-synthesis-2026-12-13.md"
-      },
       "checks": {
-        "validation": "knowledge/provenance/conversation-synthesis-validation-2026-12-14.json",
+        "validation": "knowledge/provenance/reply-examples-validation-2026-12-14.json",
         "status": "passed",
         "validate_os": true,
         "generated_method_views_check": true,
-        "unit_tests_passed": 195,
-        "new_test_methods": 5,
+        "generated_example_view_check": true,
+        "unit_tests_passed": 207,
+        "new_test_methods": 12,
         "unchanged_synthetic_scenarios": 158,
         "methods": 26,
         "routes": 36,
         "task_modes": 5,
-        "additional_exact_section_bindings": 26,
+        "additional_exact_section_bindings": 53,
         "existing_methods_and_preferred_sections_preserved": true,
-        "displayed_contrast_pairs": 12,
         "source_book_queue_unchanged": true
       }
     }
@@ -2725,6 +2713,55 @@
           "unanswered_waiting_and_necessary_logistics_exception_preserved": true,
           "private_input_not_echoed_or_persisted": true,
           "scope": "结构、人工标注的同轮气泡作用、先后关系与路由检查；不验证真实读图、任意语义识别、回复自然程度或恋爱效果。"
+        }
+      }
+    },
+    {
+      "base_commit": "2b8ff5ead67c406a0d9232d7502c35c8190f76b1",
+      "report": "knowledge/provenance/conversation-synthesis-2026-12-13.md",
+      "validation": "knowledge/provenance/conversation-synthesis-validation-2026-12-14.json",
+      "current_session_progress": {
+        "baseline": "2b8ff5ead67c406a0d9232d7502c35c8190f76b1",
+        "runtime_version": "1.6.4",
+        "work_type": "system_maintenance",
+        "new_book_files_started": [],
+        "new_book_files_completed": [],
+        "new_book_characters_read": 0,
+        "new_book_pages_read": 0,
+        "new_original_book_notes": 0,
+        "new_method_source_bindings": 26,
+        "reading_statuses_unchanged": true,
+        "reading_bookmark_unchanged": true,
+        "completed_ratio": "119/119",
+        "original_book_queue_complete": true,
+        "changes": [
+          "bind_one_synthesis_section_per_existing_method",
+          "add_twelve_synthetic_contrast_pairs",
+          "match_global_search_paths_on_windows"
+        ],
+        "external_materials": {
+          "groups": 2,
+          "video_excluded": true,
+          "full_manual_review": false,
+          "method": "local_extraction_block_analysis_and_context_sampling",
+          "source_material_published": false,
+          "known_gaps_report": "knowledge/provenance/conversation-synthesis-2026-12-13.md"
+        },
+        "checks": {
+          "validation": "knowledge/provenance/conversation-synthesis-validation-2026-12-14.json",
+          "status": "passed",
+          "validate_os": true,
+          "generated_method_views_check": true,
+          "unit_tests_passed": 195,
+          "new_test_methods": 5,
+          "unchanged_synthetic_scenarios": 158,
+          "methods": 26,
+          "routes": 36,
+          "task_modes": 5,
+          "additional_exact_section_bindings": 26,
+          "existing_methods_and_preferred_sections_preserved": true,
+          "displayed_contrast_pairs": 12,
+          "source_book_queue_unchanged": true
         }
       }
     }
@@ -9232,7 +9269,7 @@
     "file_ids_completed_serially": [],
     "new_direct_extracted_characters_read": 0,
     "original_note_groups": 0,
-    "new_exact_method_section_bindings": 0,
+    "new_exact_method_section_bindings": 53,
     "new_scope_closures": [],
     "completed_ratio": "119/119",
     "original_book_queue_complete": true
@@ -9334,6 +9371,20 @@
             "next_file_id": "B126"
           }
         ]
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "report": "knowledge/provenance/conversation-synthesis-2026-12-13.md",
+      "aggregate": {
+        "work_type": "system_maintenance",
+        "file_ids_completed_serially": [],
+        "new_direct_extracted_characters_read": 0,
+        "original_note_groups": 0,
+        "new_exact_method_section_bindings": 0,
+        "new_scope_closures": [],
+        "completed_ratio": "119/119",
+        "original_book_queue_complete": true
       }
     }
   ],

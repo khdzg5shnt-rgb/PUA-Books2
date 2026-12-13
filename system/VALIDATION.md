@@ -1,10 +1,12 @@
 # 当前检查范围
 
 <!-- CURRENT_SYSTEM_VALIDATION -->
-2026-11-16：运行1.6.4，119/119队列保持关闭。结构、视图同步、190项测试（新增11项）与158个既有虚构路由场景通过；21个检索说法保持有效，4个新CLI示例通过。本轮核实同轮实质内容不被轻量末句盖掉，同时允许已核收尾。[本轮验证](../knowledge/provenance/OS_substantive_tail_validation_2026-11-16.json) · [维护说明](../knowledge/provenance/OS_substantive_tail_2026-11-16.md)。
+2026-12-14 · 运行版 1.7.0。共 207 项测试，新增 12 项。沿用 158 个虚构情境核路由，另核 80 道接话练习在 27 个可拟稿场景内的选择、引用与修稿限制。原始书籍队列维持关闭。[本轮检查](../knowledge/provenance/reply-examples-validation-2026-12-14.json) · [整理范围](../knowledge/provenance/reply-examples-2026-12-14.md)。
 <!-- END_CURRENT_SYSTEM_VALIDATION -->
 
 ## 历史检查记录（以下各项按其日期和范围阅读）
+
+2026-11-16：运行1.6.4，119/119队列保持关闭。结构、视图同步、190项测试（新增11项）与158个既有虚构路由场景通过；21个检索说法保持有效，4个新CLI示例通过。本轮核实同轮实质内容不被轻量末句盖掉，同时允许已核收尾。[本轮验证](../knowledge/provenance/OS_substantive_tail_validation_2026-11-16.json) · [维护说明](../knowledge/provenance/OS_substantive_tail_2026-11-16.md)。
 
 2026-11-16：运行1.6.3，119/119队列保持关闭。结构、视图同步、179项测试（新增11项）与158个既有虚构路由场景通过；21个检索说法保持有效，4个新CLI示例通过。[本轮验证](../knowledge/provenance/OS_input_topic_delivery_validation_2026-11-16.json) · [维护说明](../knowledge/provenance/OS_input_topic_delivery_2026-11-16.md)。
 

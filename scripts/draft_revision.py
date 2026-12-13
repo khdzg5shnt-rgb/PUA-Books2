@@ -1,6 +1,7 @@
 """Keep expression feedback separate from sent-message facts; retain no drafts."""
 
 CONSTRAINTS = {
+    'different': '换个接话角度，保留同一事实和当前动作，不只替换语气词',
     'shorter': '再简短一些，保留必要信息',
     'plain': '用日常说法，去掉文案和导师口吻',
     'no_teasing': '这一条不用调侃、曲解或角色玩笑',

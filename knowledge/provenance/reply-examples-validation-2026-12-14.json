@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-14",
+  "baseline": "e277e8952f70179d5b3eebb7ac1f63b9290db4c3",
+  "report": "knowledge/provenance/reply-examples-2026-12-14.md",
+  "runtime_version": "1.7.0",
+  "checks": {
+    "validation": "knowledge/provenance/reply-examples-validation-2026-12-14.json",
+    "status": "passed",
+    "validate_os": true,
+    "generated_method_views_check": true,
+    "generated_example_view_check": true,
+    "unit_tests_passed": 207,
+    "new_test_methods": 12,
+    "unchanged_synthetic_scenarios": 158,
+    "methods": 26,
+    "routes": 36,
+    "task_modes": 5,
+    "additional_exact_section_bindings": 53,
+    "existing_methods_and_preferred_sections_preserved": true,
+    "source_book_queue_unchanged": true
+  },
+  "example_checks": {
+    "eligible_routes": 27,
+    "other_routes_without_examples": 9,
+    "synthetic_contexts": 80,
+    "contexts_with_primary_illustration": 79,
+    "contexts_with_case_lesson": 46,
+    "contexts_with_turn_note": 34,
+    "alternate_examples": 39,
+    "plain_versions": 13,
+    "case_notes_in_method_bindings": 18,
+    "methods_with_case_bindings": 24,
+    "existing_case_references_aligned": 6,
+    "new_case_references": 47,
+    "all_rows_reachable_from_routed_facts": true,
+    "cli_request": "system/EXAMPLE_CASE_REPLY.json"
+  },
+  "scope": "Local routing, illustration selection, exact references and generated pages only. No live conversations, automatic media interpretation, delivery or outcome evaluation."
+}

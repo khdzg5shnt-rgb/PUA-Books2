@@ -10,6 +10,8 @@
 
 ## 日常使用
 
+[接话示范](../docs/reply-examples.md)在已选场景内引用 [C01–C18 教学案例笔记](../knowledge/cases/README.md)中的相关段落或[对话判断笔记](../knowledge/topics/conversation-turns.md)。演练内容全部新写，不增来源数、书籍数或成功记录。[整理范围](../knowledge/provenance/reply-examples-2026-12-14.md)。
+
 方法出处按文件保留追溯；方法内自动检索只采用精确绑定段落。页码类旧定位尚未对齐标题时，不将整本每段都当作该方法依据。见[维护说明](../knowledge/provenance/OS_sender_and_sources_2026-11-13.md)。此前方法定位维护轮未新增来源记录或阅读完成项；现有阅读进度见本页上方。
 
 直接读[启动页](../START_HERE.md)和方法卡提供的内部笔记即可。已采用观点、适用条件、公开教学案例和来源限制都在books2。外部链接用于追溯、维护或补读；未知与未读材料不作为当前方法依据。

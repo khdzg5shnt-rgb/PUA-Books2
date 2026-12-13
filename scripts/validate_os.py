@@ -9,6 +9,7 @@ from urllib.parse import unquote
 
 from knowledge import KnowledgeCatalog, citation_headings, markdown_sections, method_reference
 from method_cards import check_documents
+from reply_examples import PAGE, render_examples
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -166,6 +167,11 @@ def validate(root=ROOT):
             catalog.focus_aliases(method_id)
         except (ValueError, KeyError, OSError, TypeError):
             errors.append('Invalid method-scoped focus aliases: '+method_id)
+    try:
+        if render_examples(catalog, routes) != (root / PAGE).read_text(encoding='utf-8'):
+            errors.append('Generated reply examples page is stale')
+    except (ValueError, KeyError, TypeError, OSError, AttributeError):
+        errors.append('Invalid teaching examples or method-bound case sources')
     if set(tasks) != {'reply','meaning','analysis','review','training'}:
         errors.append('Task modes must contain the five supported tasks')
     if any(tasks.get('reply',{}).get(key) != value for key,value in
@@ -327,7 +333,7 @@ def validate(root=ROOT):
 
     # Validate local links in the new runtime and expansion notes. Existing historical
     # records can contain out-of-scope external source links and are not rewritten.
-    docs = list((root/'system').glob('*.md'))
+    docs = list((root/'system').glob('*.md')) + [root / PAGE]
     docs += [root/p for p in ['README.md','START_HERE.md','AGENTS.md','CURRENT_STATE.md','KNOWLEDGE_INDEX.md','CHAT_GUIDANCE_PLAYBOOK.md']]
     docs += list((root/'knowledge/books').glob('*expansion.md'))
     docs += [root/'knowledge/books/G09-ocr-input.md']
@@ -340,7 +346,7 @@ def validate(root=ROOT):
         for link in re.findall(r'\]\(([^)]+)\)', doc.read_text(encoding='utf-8')):
             if re.match(r'[a-z]+:', link) or link.startswith('#'):
                 continue
-            target=unquote(link.split('#')[0])
+            target=unquote(link.split('#')[0].removesuffix('?plain=1'))
             if target and not (doc.parent/target).resolve().is_file():
                 errors.append('Broken local link: '+str(doc.relative_to(root))+' -> '+link)
     return {'ok':not errors, 'errors':errors, 'methods':len(methods), 'routes':len(route_ids),
