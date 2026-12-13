@@ -1,0 +1,230 @@
+:root {
+  --paper: #f7f7f1;
+  --ink: #1b302c;
+  --muted: #546b63;
+  --line: #dce3dc;
+  --forest: #173f36;
+  --accent: #116249;
+  --lime: #e3f59f;
+  --fog: #eff4ef;
+  --top: 80px;
+  --gap: 30px;
+  font: 16px/1.68 system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+*, *::before, *::after {box-sizing: border-box}
+[hidden], .mobile {display: none !important}
+body, p, h1, h2, h3, ol, ul, li {margin: 0; padding: 0}
+body {overflow-wrap: anywhere}
+button, input, summary {font: inherit; color: inherit; border: 0; background: none; padding: 0}
+button, summary, a {touch-action: manipulation; cursor: pointer; -webkit-tap-highlight-color: transparent}
+button, a, .field, .paging, summary, footer {display: flex; align-items: center; gap: 8px}
+button {justify-content: center; min-height: 44px; line-height: 1.35; font-weight: 550}
+button:disabled {cursor: default; opacity: .4}
+button:not(:disabled):active {opacity: .72}
+button, summary {transition: background-color 120ms ease-out, color 120ms ease-out}
+:focus-visible {outline: 3px solid #247ca0; outline-offset: 3px}
+button:focus-visible, [tabindex]:focus-visible, a:focus-visible {border-radius: 8px}
+#reader:focus {outline: none}
+#reader:focus-visible > article {outline: 3px solid #247ca0; outline-offset: 3px}
+::selection {background: #d7eb92; color: var(--ink)}
+button svg, a svg {pointer-events: none}
+.symbols, .sr-only, .skip:not(:focus) {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap}
+.skip:focus {position: fixed; left: 1em; top: 1em; padding: 8px 20px; background: #fff; z-index: 5}
+.icon {width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none}
+.wrap {width: min(1170px, 92vw); margin-inline: auto}
+h1, h2, h3 {font-weight: 720; line-height: 1.38}
+h1 {font-size: clamp(28px, 3vw, 38px); letter-spacing: -.025em; text-wrap: balance}
+h2 {font-size: 21px}
+h3 {font-size: 15px; color: var(--muted); margin-bottom: 8px}
+.top {border-bottom: 1px solid var(--line); background: var(--paper)}
+.top-content {min-height: var(--top); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px}
+.brand {display: flex; align-items: center; gap: 10px; letter-spacing: -.055em; color: var(--forest); font-size: 25px; font-weight: 810; line-height: 1}
+.version {align-self: center; margin-top: 3px; color: var(--forest); background: var(--lime); font: 700 12px/1.2 ui-monospace, monospace; letter-spacing: -.02em; padding: 4px 7px; border-radius: 6px}
+nav {display: flex; align-self: stretch; gap: 22px}
+.tab {position: relative; color: var(--muted); padding-inline: 12px}
+.tab[aria-pressed="true"] {color: var(--accent); font-weight: 750}
+.tab[aria-pressed="true"]::after {content: ""; height: 3px; border-radius: 8px; position: absolute; inset: auto 4px -1px; background: var(--accent)}
+.help {justify-self: end}
+.quiet, .link {font-size: 14px; color: var(--muted); font-weight: 620}
+.link {color: var(--accent); justify-content: start; text-align: left}
+.quiet .icon, .link .icon {width: 18px; height: 18px}
+.circle {width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 100%; background: white; flex: none}
+.back .icon {transform: rotate(180deg)}
+.desk {display: grid; grid-template-columns: minmax(316px, .96fr) minmax(0, 2fr); gap: var(--gap); margin-block: var(--gap)}
+#drawer-dock {position: sticky; top: 20px; align-self: start; min-width: 0}
+#finder, article, .empty, dialog {background: #fff; border-radius: 24px; border: 1px solid var(--line); box-shadow: 0 5px 18px #22453305}
+#finder {
+  display: flex; flex-direction: column; padding: 22px 20px 0;
+  height: calc(100vh - var(--top) - 2 * var(--gap) - 1px);
+  height: calc(100dvh - var(--top) - 2 * var(--gap) - 1px);
+  min-height: 465px;
+}
+.finder-head {display: flex; align-items: center; gap: 10px; margin-bottom: 16px}
+.finder-head .circle {margin-left: auto}
+#count {font-size: 13px; background: var(--fog); color: var(--muted); border-radius: 30px; padding: 1px 10px; font-variant-numeric: tabular-nums}
+.field {flex: none; padding: 0 14px; color: var(--muted); background: #f7f8f5; border: 1px solid var(--line); border-radius: 13px; min-height: 48px; cursor: text}
+.field:focus-within {outline: 2px solid var(--accent); outline-offset: 0; background: #fff}
+input {width: 100%; min-width: 0; height: 44px; outline: 0; color: var(--ink); font-size: 16px; appearance: none}
+input::placeholder {color: #64766e; font-size: 14px}
+.filters, .variants {display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0}
+.pill {padding: 6px 12px; min-height: 36px; border-radius: 50px; background: var(--fog); color: var(--forest); font-size: 14px}
+.pill[aria-pressed="true"] {background: var(--forest); color: #fff}
+.selection:not([hidden]) {margin-bottom: 10px}
+.selection button {background: var(--lime); font-size: 13px}
+.selection .icon {width: 16px; height: 16px}
+.results {border-top: 1px solid var(--line); flex: auto; margin: 0 -14px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #c8d4cc transparent}
+.results ul {padding: 8px 6px 14px; list-style: none}
+.result {position: relative; display: grid; width: 100%; grid-template-columns: auto minmax(0,1fr) auto; gap: 5px 10px; justify-items: start; text-align: left; border-radius: 14px; padding: 15px 12px}
+.result .index {color: var(--muted); font: 580 12px/1.3 ui-monospace, monospace; letter-spacing: .01em}
+.result .label {font-size: 16px; font-weight: 670}
+.result .snippet {grid-column: 1/-1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--muted); font-size: 14px; font-weight: 400; line-height: 1.55}
+.result .icon {width: 17px; height: 17px; grid-area: 1/3; color: var(--muted)}
+.result[aria-current="true"] {background: #eaf4dc}
+.result[aria-current="true"] .label, .result[aria-current="true"] .index, .result[aria-current="true"] .icon {color: #125a3f}
+.empty {padding: 34px 20px; text-align: center; font-size: 15px; color: var(--muted)}
+.empty button {margin: 10px auto 0}
+.results .empty {border: 0; box-shadow: none}
+.reading {min-width: 0}
+.paging {margin-bottom: 14px; gap: 10px; justify-content: flex-end}
+.numbers {margin-right: auto; font-weight: 700; color: var(--forest); font-size: 15px; font-variant-numeric: tabular-nums; white-space: pre}
+.paging .quiet {padding: 2px 10px}
+.paging:empty {display: none}
+.feature {display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 22px 5%; min-height: 149px; background: var(--forest); color: white; border-radius: 23px 23px 0 0}
+.eyebrow {display: block; font-size: 13px; font-weight: 640; color: var(--lime); letter-spacing: .09em; margin-bottom: 7px; white-space: pre}
+.art {width: min(36%, 215px); height: 126px; color: #fff8ed; margin-block: -12px; flex: none}
+.dialogues {background: #363d61}
+.dialogues .eyebrow {color: #ffdf9e}
+.methods {background: #2b464d}
+.body {padding: 30px 5% 24px; display: flex; flex-direction: column; gap: 24px}
+.context {font-size: 18px; line-height: 1.63}
+.sample, .feedback {padding: 24px; background: #f3f7e6; border-radius: 18px}
+.sample h3, .feedback h3 {color: var(--forest)}
+.quote {font-size: clamp(21px, 2.15vw, 26px); color: var(--forest); line-height: 1.5; font-weight: 700; letter-spacing: -.01em}
+.variants {margin: 18px 0 0; gap: 8px}
+.variants .pill {border: 1px solid #ccd9c5; background: #fff; color: var(--accent)}
+.variants .pill[aria-pressed="true"] {background: var(--forest); color: white; border-color: var(--forest)}
+details {border-top: 1px solid var(--line); padding-top: 10px}
+summary {list-style: none; font-size: 15px; font-weight: 670; color: var(--forest); min-height: 44px; justify-content: space-between}
+summary::-webkit-details-marker {display: none}
+summary .icon {width: 18px; transform: rotate(90deg)}
+details[open] summary .icon {transform: rotate(-90deg)}
+details p, #help p {font-size: 15px; color: var(--muted)}
+details h3, #help h3 {margin: 16px 0 5px; color: var(--ink)}
+.excerpt {white-space: pre-wrap; font-size: 14px; line-height: 1.75; margin-top: 10px}
+a {color: var(--accent); text-decoration: underline; text-underline-offset: 4px}
+.source {width: fit-content; min-height: 44px; font-size: 14px}
+.source .icon {width: 16px; height: 16px}
+.connections {display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 18px}
+.body > .link {align-self: flex-start}
+.body > .link, .connections {margin-top: -14px}
+footer {justify-content: center; color: var(--muted); font-size: 13px; text-align: center; padding: 20px 0 max(env(safe-area-inset-bottom), 10px)}
+footer .icon {width: 16px; height: 16px}
+.chat {list-style: none; display: grid; gap: 10px; margin-top: 12px}
+.chat li {display: flex; align-items: baseline; gap: 10px}
+.chat span {font-size: 13px; color: var(--muted); flex: none}
+.chat p {max-width: 82%; background: #f2f4f3; border-radius: 3px 16px 16px; padding: 10px 16px}
+.chat .user {flex-direction: row-reverse}
+.chat .user p {background: #dff2c5; border-radius: 16px 3px 16px 16px}
+.branch-tabs, .choices {display: grid; grid-template-columns: 1fr 1fr; gap: 8px}
+.branch-tabs {padding: 4px; background: #eeeff4; border-radius: 16px}
+.branch {font-size: 15px; color: #51597e; border-radius: 12px}
+.branch[aria-pressed="true"] {background: #363d61; color: #fff}
+.incoming {background: #f3f4fa; border-radius: 12px; padding: 14px 18px; font-weight: 640; font-size: 18px; color: #303859; margin: -10px 0 17px}
+.choice {min-height: 48px; border-radius: 13px; border: 1px solid var(--line); font-size: 15px}
+.detailed .choice {padding: 10px 14px; line-height: 1.5}
+.choice[aria-pressed="true"] {border: 2px solid #975a0f; background: #fff2de}
+.choice.expected {background: var(--lime); color: var(--ink)}
+.choice[aria-pressed="true"].expected {border-color: var(--accent)}
+.test .quiet {margin: 5px auto -10px}
+.feedback h3:focus {outline: 0}
+.feedback {scroll-margin: 80px}
+.answer-method {font-weight: 700; color: var(--forest); margin-top: 14px}
+.feedback p:last-child {margin-top: 5px}
+.lesson-actions {display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px}
+.lesson > .link {margin-top: 8px}
+.steps, .limits {padding-left: 1.6em}
+.steps li, .limits li {padding-left: .3em; margin-bottom: 6px}
+.steps li::marker {color: var(--accent); font-weight: 720}
+.limits li::marker {color: #a96613}
+body:has(dialog[open]) {overflow: hidden}
+dialog {margin: auto; color: var(--ink); width: min(500px, 94vw); max-width: 100%; max-height: 90vh; max-height: 90dvh; padding: 24px}
+dialog::backdrop {background: #0c261ea1}
+.unavailable {margin-block: 4rem; font-size: 18px}
+@media (hover: hover) {
+  .result:hover:not([aria-current]), .circle:hover:not(:disabled), .pill:hover:not([aria-pressed="true"]), .choice:hover:not(.expected):not([aria-pressed="true"]) {background: #eff4e7}
+  .link:hover, .quiet:hover:not(:disabled), .tab:hover, summary:hover, a:hover {color: #0f6d50}
+}
+@media (max-width: 1000px) {
+  :root {--gap: 18px}
+  .wrap {width: 95vw}
+  .top-content {gap: 10px}
+  nav {gap: 8px}
+  .tab {padding-inline: 9px}
+}
+@media (max-width: 820px) {
+  :root {--top: auto; --gap: 14px}
+  .mobile {display: flex !important}
+  .wrap {width: min(630px, 92vw)}
+  .top-content {grid-template-columns: 1fr auto; gap: 7px; padding-top: max(12px, env(safe-area-inset-top))}
+  .brand {font-size: 22px; gap: 8px}
+  .brand svg {width: 32px; height: 32px}
+  .version {font-size: 11px}
+  .help {font-size: 13px; gap: 5px}
+  nav {grid-column: 1/-1; grid-row: 2; gap: 0; justify-content: space-around}
+  .tab {flex: 1; min-height: 48px; font-size: 15px; gap: 6px; padding: 0}
+  .tab::after {max-width: 88px; margin-inline: auto}
+  .desk {display: block}
+  #drawer-dock {display: none}
+  #drawer-open {width: 100%; min-height: 46px; background: #fff; cursor: pointer; font-size: 15px; color: var(--muted); font-weight: 420}
+  #drawer-open span {white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-right: auto}
+  #drawer {padding: 0; max-height: 96vh; max-height: 96dvh; width: min(630px, 96vw); border: 0}
+  #finder {padding: 15px 18px 0; height: 88vh; height: 88dvh; min-height: 0; max-height: 830px}
+  .finder-head {margin-bottom: 12px}
+  .paging {margin: 9px 0; gap: 6px}
+  .paging .quiet {padding-inline: 6px}
+  .numbers {font-size: 14px}
+  .pill {min-height: 41px; font-size: 14px}
+  .feature {padding: 18px 20px; min-height: 114px; gap: 4px; border-radius: 19px 19px 0 0}
+  .art {width: 32%; height: 90px}
+  h1 {font-size: 26px}
+  h3 {font-size: 14px; margin-bottom: 6px}
+  .eyebrow {font-size: 12px; margin-bottom: 4px}
+  article {border-radius: 20px}
+  .body {padding: 21px 19px 16px; gap: 18px}
+  .context {font-size: 17px}
+  .sample, .feedback {padding: 16px; border-radius: 14px}
+  .variants {margin-top: 14px; gap: 6px}
+  .variants .pill {padding: 6px 12px}
+  .body > .link, .connections {margin-top: -9px}
+  .choices.detailed {grid-template-columns: 1fr}
+  footer {font-size: 12px; gap: 5px}
+  #help {padding: 18px}
+}
+@media (max-width: 370px) {
+  .wrap {width: 94vw}
+  .feature {padding-inline: 16px}
+  .body {padding: 18px 14px 12px}
+  .variants .pill {padding-inline: 9px; font-size: 13px}
+  .paging .quiet {font-size: 13px; gap: 4px}
+  .paging {gap: 3px}
+  .filters {gap: 4px}
+  .filters .pill {padding-inline: 10px}
+  .sample {padding-inline: 12px}
+}
+@media (max-height: 530px) and (max-width: 820px) {
+  #finder {display: block; overflow: auto; max-height: 88dvh}
+  .results {overflow: visible}
+}
+@media (prefers-reduced-motion: reduce) {
+  * {transition: none !important}
+}
+@media print {
+  .top, .paging, #drawer-dock, #drawer-open, footer, .link, .quiet {display: none !important}
+  .desk {display: block; width: 100%; margin: 0}
+  .feature, .eyebrow {background: white; color: black}
+  .art {display: none}
+}

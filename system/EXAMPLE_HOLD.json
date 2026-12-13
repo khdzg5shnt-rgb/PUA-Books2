@@ -1,0 +1,11 @@
+{
+  "task": "reply",
+  "facts": {
+    "speaker_verified": true,
+    "text_legible": true,
+    "events": [
+      {"id": 5, "sender": "other", "function": "logistics", "invitation": "will_update"},
+      {"id": 6, "sender": "user"}
+    ]
+  }
+}

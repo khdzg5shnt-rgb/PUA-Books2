@@ -11,7 +11,7 @@ CONSTRAINTS = {
 
 def plan_revision(value, *, task, action, selected_case=None, current_window=None):
     """Validate one ephemeral, explicitly unsent draft's expression constraints."""
-    allowed = {'draft_state', 'requested', 'retained', 'released', 'case_key', 'turn_anchor'}
+    allowed = {'draft_state', 'requested', 'retained', 'released', 'case_key', 'turn_anchor', 'used_variants'}
     if (not isinstance(value, dict) or set(value) - allowed or
             not {'draft_state', 'requested'}.issubset(value)):
         raise ValueError('revision needs draft_state and requested expression constraints')

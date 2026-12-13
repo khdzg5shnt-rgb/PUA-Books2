@@ -4,7 +4,10 @@ import argparse
 import json
 import re
 
-from knowledge import ROOT, KnowledgeCatalog
+from knowledge import ROOT, operation_catalog
+from timeline import context_for
+from example_match import validate_used_variants
+from reply_examples import load_examples
 from draft_revision import plan_revision
 from route import select_route
 from reply_examples import pick_example
@@ -53,7 +56,7 @@ def check_candidate(candidate, task, action, *, max_questions=1, max_lines=2, al
 
 
 def _select_case(request, case_key):
-    allowed = {'task', 'facts', 'cases', 'case_key', 'candidate', 'focus', 'revision'}
+    allowed = {'task', 'facts', 'cases', 'case_key', 'candidate', 'focus', 'revision', 'context'}
     if not isinstance(request, dict) or set(request) - allowed:
         raise ValueError('Use task, facts, or one explicitly selected case')
     if 'cases' in request:
@@ -106,7 +109,7 @@ def _clarification(facts, decision):
     raise ValueError('Clarification route has no missing input')
 
 
-def build_brief(request, root=ROOT, task=None, case_key=None):
+def build_brief(request, root=ROOT, task=None, case_key=None, *, catalog=None):
     facts, context = _select_case(request, case_key)
     focus = request.get('focus', '')
     if not isinstance(focus, str) or len(focus) > 160:
@@ -115,8 +118,15 @@ def build_brief(request, root=ROOT, task=None, case_key=None):
     selected_task = task if task is not None else request.get('task', 'reply')
     if not isinstance(selected_task, str) or selected_task not in tasks:
         raise ValueError('Unknown task; use reply, meaning, analysis, review or training')
-    catalog = KnowledgeCatalog(root)
+    selected_case = ((case_key if case_key is not None else request.get('case_key'))
+                     if 'cases' in request else None)
+    media, previous = context_for(request['context'], selected_case) if 'context' in request else ('unknown','unknown')
+    catalog = operation_catalog(root,catalog)
     decision = select_route(facts, root, apply_action_goal=selected_task == 'reply', catalog=catalog)
+    if decision['route_id'] == 'R18' and (not focus.strip() or '你呢' in focus or '你呐' in focus):
+        # The actual prior question is a stronger signal than a generic reply.
+        focus = {'availability':'问时间', 'work':'问工作', 'preference':'偏好',
+                 'location':'询问具体位置'}.get(previous,focus)
     source = decision['source']
     retrieval = {'mode': 'preferred', 'scope': '只定位本主方法的资料，不改变事实、动作或输出任务'}
     if focus.strip() and decision['action'] == 'draft':
@@ -128,12 +138,16 @@ def build_brief(request, root=ROOT, task=None, case_key=None):
                                  else 'focused_cited_source')
     contract = dict(tasks[selected_task])
     revision = None
+    used = ()
     if 'revision' in request:
-        selected_case = (case_key if case_key is not None else request.get('case_key')) \
-            if 'cases' in request else None
         revision = plan_revision(request['revision'], task=selected_task,
                                  action=decision['action'], selected_case=selected_case,
                                  current_window=decision.get('screen_window'))
+        if 'used_variants' in request['revision']:
+            prior = request['revision']['used_variants']
+            validate_used_variants(prior,load_examples(root))
+            if revision['applied']:
+                used = prior
         if revision['applied']:
             contract['expression_instructions'] = revision['expression_instructions']
             if 'no_question' in revision['constraints']:
@@ -154,6 +168,7 @@ def build_brief(request, root=ROOT, task=None, case_key=None):
         'case_context': context,
         'decision': {key: decision[key] for key in
                      ['route_id', 'scenario', 'action', 'purpose']},
+        'reading': {'observed':decision['observed'], 'uncertain':decision['uncertain']},
         'primary_method': decision['method_card'],
         'read_next': source,
         'read': list(dict.fromkeys(['system/REPLY_PROTOCOL.md', source['path']])),
@@ -165,6 +180,10 @@ def build_brief(request, root=ROOT, task=None, case_key=None):
         'after_this_turn': '新消息才更新已发状态；未发草稿的表达反馈只修改措辞，不自动补第二条',
         'scope': '仅生成一个处理提纲；读图、事实裁决与自然语言由当前助手完成；不存储、不发送',
     }
+    if 'timeline' in decision:
+        result['timeline'] = decision['timeline']
+    if 'context' in request:
+        result['evidence'] = {'media':media, 'previous_question':previous}
     if revision is not None:
         result['draft_revision'] = revision
     if 'screen_window' in decision:
@@ -203,13 +222,19 @@ def build_brief(request, root=ROOT, task=None, case_key=None):
         ]
     if selected_task == 'reply' and decision['action'] == 'draft':
         constraints = revision['constraints'] if revision else []
-        result['teaching_example'] = pick_example(decision, focus, constraints, catalog)
+        example = pick_example(decision,focus,constraints,catalog,
+                               used_variants=used,media=media)
+        if used and 'example_id' in example and example['example_id'] != used[0].split('.')[0]:
+            raise ValueError('This history belongs to a different example or context')
+        result['teaching_example'] = example
     if 'candidate' in request:
         result['candidate_check'] = check_candidate(
             request['candidate'], selected_task, decision['action'],
             max_questions=contract.get('max_questions', 1),
             max_lines=contract.get('max_lines', 2),
             allow_empty=contract.get('allow_no_message', False))
+    card = json.loads((catalog.root/'system/method_practice.json').read_text(encoding='utf-8'))
+    result['practice'] = card['methods'][decision['method_card']['id']]
     return result
 
 

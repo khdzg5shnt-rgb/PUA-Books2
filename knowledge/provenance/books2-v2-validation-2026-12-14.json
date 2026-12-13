@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-14",
+  "baseline": "756d220dba1d456341fc81400ced90ec07b133eb",
+  "report": "knowledge/provenance/books2-v2-2026-12-14.md",
+  "runtime_version": "2.0.0",
+  "checks": {
+    "validation": "knowledge/provenance/books2-v2-validation-2026-12-14.json",
+    "status": "passed",
+    "validate_os": true,
+    "generated_method_views_check": true,
+    "generated_example_view_check": true,
+    "generated_workbench_views_check": true,
+    "unit_tests_passed": 263,
+    "new_test_methods": 56,
+    "unchanged_synthetic_scenarios": 158,
+    "methods": 26,
+    "routes": 36,
+    "task_modes": 5,
+    "source_book_queue_unchanged": true,
+    "node_syntax_check": true,
+    "ui_handlers_in_simulated_dom": [
+      "wide",
+      "narrow"
+    ],
+    "real_device_visual_check": false
+  },
+  "coverage": {
+    "examples": 80,
+    "cue_entries": 513,
+    "dialogues": 36,
+    "branches": 72,
+    "actions": {
+      "draft": 61,
+      "clarify": 4,
+      "hold": 6,
+      "stop": 1
+    },
+    "distinct_routes": 36,
+    "original_case_notes_cited_in_branches": 18,
+    "practice_cards": 26
+  },
+  "commands": [
+    "python scripts/books2.py check --full",
+    "node --check ui/app.js",
+    "python tests/ui_smoke.py"
+  ],
+  "scope": "Synthetic fixtures and local files. No real conversations, automated media interpretation, live delivery, real-device display verification or outcome evaluation."
+}

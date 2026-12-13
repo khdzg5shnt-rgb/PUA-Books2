@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f7f7f1">
+  <title>Books2 · 接话练习册</title>
+  <style>:root {
+  --paper: #f7f7f1;
+  --ink: #1b302c;
+  --muted: #546b63;
+  --line: #dce3dc;
+  --forest: #173f36;
+  --accent: #116249;
+  --lime: #e3f59f;
+  --fog: #eff4ef;
+  --top: 80px;
+  --gap: 30px;
+  font: 16px/1.68 system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+*, *::before, *::after {box-sizing: border-box}
+[hidden], .mobile {display: none !important}
+body, p, h1, h2, h3, ol, ul, li {margin: 0; padding: 0}
+body {overflow-wrap: anywhere}
+button, input, summary {font: inherit; color: inherit; border: 0; background: none; padding: 0}
+button, summary, a {touch-action: manipulation; cursor: pointer; -webkit-tap-highlight-color: transparent}
+button, a, .field, .paging, summary, footer {display: flex; align-items: center; gap: 8px}
+button {justify-content: center; min-height: 44px; line-height: 1.35; font-weight: 550}
+button:disabled {cursor: default; opacity: .4}
+button:not(:disabled):active {opacity: .72}
+button, summary {transition: background-color 120ms ease-out, color 120ms ease-out}
+:focus-visible {outline: 3px solid #247ca0; outline-offset: 3px}
+button:focus-visible, [tabindex]:focus-visible, a:focus-visible {border-radius: 8px}
+#reader:focus {outline: none}
+#reader:focus-visible > article {outline: 3px solid #247ca0; outline-offset: 3px}
+::selection {background: #d7eb92; color: var(--ink)}
+button svg, a svg {pointer-events: none}
+.symbols, .sr-only, .skip:not(:focus) {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap}
+.skip:focus {position: fixed; left: 1em; top: 1em; padding: 8px 20px; background: #fff; z-index: 5}
+.icon {width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none}
+.wrap {width: min(1170px, 92vw); margin-inline: auto}
+h1, h2, h3 {font-weight: 720; line-height: 1.38}
+h1 {font-size: clamp(28px, 3vw, 38px); letter-spacing: -.025em; text-wrap: balance}
+h2 {font-size: 21px}
+h3 {font-size: 15px; color: var(--muted); margin-bottom: 8px}
+.top {border-bottom: 1px solid var(--line); background: var(--paper)}
+.top-content {min-height: var(--top); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px}
+.brand {display: flex; align-items: center; gap: 10px; letter-spacing: -.055em; color: var(--forest); font-size: 25px; font-weight: 810; line-height: 1}
+.version {align-self: center; margin-top: 3px; color: var(--forest); background: var(--lime); font: 700 12px/1.2 ui-monospace, monospace; letter-spacing: -.02em; padding: 4px 7px; border-radius: 6px}
+nav {display: flex; align-self: stretch; gap: 22px}
+.tab {position: relative; color: var(--muted); padding-inline: 12px}
+.tab[aria-pressed="true"] {color: var(--accent); font-weight: 750}
+.tab[aria-pressed="true"]::after {content: ""; height: 3px; border-radius: 8px; position: absolute; inset: auto 4px -1px; background: var(--accent)}
+.help {justify-self: end}
+.quiet, .link {font-size: 14px; color: var(--muted); font-weight: 620}
+.link {color: var(--accent); justify-content: start; text-align: left}
+.quiet .icon, .link .icon {width: 18px; height: 18px}
+.circle {width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 100%; background: white; flex: none}
+.back .icon {transform: rotate(180deg)}
+.desk {display: grid; grid-template-columns: minmax(316px, .96fr) minmax(0, 2fr); gap: var(--gap); margin-block: var(--gap)}
+#drawer-dock {position: sticky; top: 20px; align-self: start; min-width: 0}
+#finder, article, .empty, dialog {background: #fff; border-radius: 24px; border: 1px solid var(--line); box-shadow: 0 5px 18px #22453305}
+#finder {
+  display: flex; flex-direction: column; padding: 22px 20px 0;
+  height: calc(100vh - var(--top) - 2 * var(--gap) - 1px);
+  height: calc(100dvh - var(--top) - 2 * var(--gap) - 1px);
+  min-height: 465px;
+}
+.finder-head {display: flex; align-items: center; gap: 10px; margin-bottom: 16px}
+.finder-head .circle {margin-left: auto}
+#count {font-size: 13px; background: var(--fog); color: var(--muted); border-radius: 30px; padding: 1px 10px; font-variant-numeric: tabular-nums}
+.field {flex: none; padding: 0 14px; color: var(--muted); background: #f7f8f5; border: 1px solid var(--line); border-radius: 13px; min-height: 48px; cursor: text}
+.field:focus-within {outline: 2px solid var(--accent); outline-offset: 0; background: #fff}
+input {width: 100%; min-width: 0; height: 44px; outline: 0; color: var(--ink); font-size: 16px; appearance: none}
+input::placeholder {color: #64766e; font-size: 14px}
+.filters, .variants {display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0}
+.pill {padding: 6px 12px; min-height: 36px; border-radius: 50px; background: var(--fog); color: var(--forest); font-size: 14px}
+.pill[aria-pressed="true"] {background: var(--forest); color: #fff}
+.selection:not([hidden]) {margin-bottom: 10px}
+.selection button {background: var(--lime); font-size: 13px}
+.selection .icon {width: 16px; height: 16px}
+.results {border-top: 1px solid var(--line); flex: auto; margin: 0 -14px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #c8d4cc transparent}
+.results ul {padding: 8px 6px 14px; list-style: none}
+.result {position: relative; display: grid; width: 100%; grid-template-columns: auto minmax(0,1fr) auto; gap: 5px 10px; justify-items: start; text-align: left; border-radius: 14px; padding: 15px 12px}
+.result .index {color: var(--muted); font: 580 12px/1.3 ui-monospace, monospace; letter-spacing: .01em}
+.result .label {font-size: 16px; font-weight: 670}
+.result .snippet {grid-column: 1/-1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--muted); font-size: 14px; font-weight: 400; line-height: 1.55}
+.result .icon {width: 17px; height: 17px; grid-area: 1/3; color: var(--muted)}
+.result[aria-current="true"] {background: #eaf4dc}
+.result[aria-current="true"] .label, .result[aria-current="true"] .index, .result[aria-current="true"] .icon {color: #125a3f}
+.empty {padding: 34px 20px; text-align: center; font-size: 15px; color: var(--muted)}
+.empty button {margin: 10px auto 0}
+.results .empty {border: 0; box-shadow: none}
+.reading {min-width: 0}
+.paging {margin-bottom: 14px; gap: 10px; justify-content: flex-end}
+.numbers {margin-right: auto; font-weight: 700; color: var(--forest); font-size: 15px; font-variant-numeric: tabular-nums; white-space: pre}
+.paging .quiet {padding: 2px 10px}
+.paging:empty {display: none}
+.feature {display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 22px 5%; min-height: 149px; background: var(--forest); color: white; border-radius: 23px 23px 0 0}
+.eyebrow {display: block; font-size: 13px; font-weight: 640; color: var(--lime); letter-spacing: .09em; margin-bottom: 7px; white-space: pre}
+.art {width: min(36%, 215px); height: 126px; color: #fff8ed; margin-block: -12px; flex: none}
+.dialogues {background: #363d61}
+.dialogues .eyebrow {color: #ffdf9e}
+.methods {background: #2b464d}
+.body {padding: 30px 5% 24px; display: flex; flex-direction: column; gap: 24px}
+.context {font-size: 18px; line-height: 1.63}
+.sample, .feedback {padding: 24px; background: #f3f7e6; border-radius: 18px}
+.sample h3, .feedback h3 {color: var(--forest)}
+.quote {font-size: clamp(21px, 2.15vw, 26px); color: var(--forest); line-height: 1.5; font-weight: 700; letter-spacing: -.01em}
+.variants {margin: 18px 0 0; gap: 8px}
+.variants .pill {border: 1px solid #ccd9c5; background: #fff; color: var(--accent)}
+.variants .pill[aria-pressed="true"] {background: var(--forest); color: white; border-color: var(--forest)}
+details {border-top: 1px solid var(--line); padding-top: 10px}
+summary {list-style: none; font-size: 15px; font-weight: 670; color: var(--forest); min-height: 44px; justify-content: space-between}
+summary::-webkit-details-marker {display: none}
+summary .icon {width: 18px; transform: rotate(90deg)}
+details[open] summary .icon {transform: rotate(-90deg)}
+details p, #help p {font-size: 15px; color: var(--muted)}
+details h3, #help h3 {margin: 16px 0 5px; color: var(--ink)}
+.excerpt {white-space: pre-wrap; font-size: 14px; line-height: 1.75; margin-top: 10px}
+a {color: var(--accent); text-decoration: underline; text-underline-offset: 4px}
+.source {width: fit-content; min-height: 44px; font-size: 14px}
+.source .icon {width: 16px; height: 16px}
+.connections {display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 18px}
+.body > .link {align-self: flex-start}
+.body > .link, .connections {margin-top: -14px}
+footer {justify-content: center; color: var(--muted); font-size: 13px; text-align: center; padding: 20px 0 max(env(safe-area-inset-bottom), 10px)}
+footer .icon {width: 16px; height: 16px}
+.chat {list-style: none; display: grid; gap: 10px; margin-top: 12px}
+.chat li {display: flex; align-items: baseline; gap: 10px}
+.chat span {font-size: 13px; color: var(--muted); flex: none}
+.chat p {max-width: 82%; background: #f2f4f3; border-radius: 3px 16px 16px; padding: 10px 16px}
+.chat .user {flex-direction: row-reverse}
+.chat .user p {background: #dff2c5; border-radius: 16px 3px 16px 16px}
+.branch-tabs, .choices {display: grid; grid-template-columns: 1fr 1fr; gap: 8px}
+.branch-tabs {padding: 4px; background: #eeeff4; border-radius: 16px}
+.branch {font-size: 15px; color: #51597e; border-radius: 12px}
+.branch[aria-pressed="true"] {background: #363d61; color: #fff}
+.incoming {background: #f3f4fa; border-radius: 12px; padding: 14px 18px; font-weight: 640; font-size: 18px; color: #303859; margin: -10px 0 17px}
+.choice {min-height: 48px; border-radius: 13px; border: 1px solid var(--line); font-size: 15px}
+.detailed .choice {padding: 10px 14px; line-height: 1.5}
+.choice[aria-pressed="true"] {border: 2px solid #975a0f; background: #fff2de}
+.choice.expected {background: var(--lime); color: var(--ink)}
+.choice[aria-pressed="true"].expected {border-color: var(--accent)}
+.test .quiet {margin: 5px auto -10px}
+.feedback h3:focus {outline: 0}
+.feedback {scroll-margin: 80px}
+.answer-method {font-weight: 700; color: var(--forest); margin-top: 14px}
+.feedback p:last-child {margin-top: 5px}
+.lesson-actions {display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px}
+.lesson > .link {margin-top: 8px}
+.steps, .limits {padding-left: 1.6em}
+.steps li, .limits li {padding-left: .3em; margin-bottom: 6px}
+.steps li::marker {color: var(--accent); font-weight: 720}
+.limits li::marker {color: #a96613}
+body:has(dialog[open]) {overflow: hidden}
+dialog {margin: auto; color: var(--ink); width: min(500px, 94vw); max-width: 100%; max-height: 90vh; max-height: 90dvh; padding: 24px}
+dialog::backdrop {background: #0c261ea1}
+.unavailable {margin-block: 4rem; font-size: 18px}
+@media (hover: hover) {
+  .result:hover:not([aria-current]), .circle:hover:not(:disabled), .pill:hover:not([aria-pressed="true"]), .choice:hover:not(.expected):not([aria-pressed="true"]) {background: #eff4e7}
+  .link:hover, .quiet:hover:not(:disabled), .tab:hover, summary:hover, a:hover {color: #0f6d50}
+}
+@media (max-width: 1000px) {
+  :root {--gap: 18px}
+  .wrap {width: 95vw}
+  .top-content {gap: 10px}
+  nav {gap: 8px}
+  .tab {padding-inline: 9px}
+}
+@media (max-width: 820px) {
+  :root {--top: auto; --gap: 14px}
+  .mobile {display: flex !important}
+  .wrap {width: min(630px, 92vw)}
+  .top-content {grid-template-columns: 1fr auto; gap: 7px; padding-top: max(12px, env(safe-area-inset-top))}
+  .brand {font-size: 22px; gap: 8px}
+  .brand svg {width: 32px; height: 32px}
+  .version {font-size: 11px}
+  .help {font-size: 13px; gap: 5px}
+  nav {grid-column: 1/-1; grid-row: 2; gap: 0; justify-content: space-around}
+  .tab {flex: 1; min-height: 48px; font-size: 15px; gap: 6px; padding: 0}
+  .tab::after {max-width: 88px; margin-inline: auto}
+  .desk {display: block}
+  #drawer-dock {display: none}
+  #drawer-open {width: 100%; min-height: 46px; background: #fff; cursor: pointer; font-size: 15px; color: var(--muted); font-weight: 420}
+  #drawer-open span {white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-right: auto}
+  #drawer {padding: 0; max-height: 96vh; max-height: 96dvh; width: min(630px, 96vw); border: 0}
+  #finder {padding: 15px 18px 0; height: 88vh; height: 88dvh; min-height: 0; max-height: 830px}
+  .finder-head {margin-bottom: 12px}
+  .paging {margin: 9px 0; gap: 6px}
+  .paging .quiet {padding-inline: 6px}
+  .numbers {font-size: 14px}
+  .pill {min-height: 41px; font-size: 14px}
+  .feature {padding: 18px 20px; min-height: 114px; gap: 4px; border-radius: 19px 19px 0 0}
+  .art {width: 32%; height: 90px}
+  h1 {font-size: 26px}
+  h3 {font-size: 14px; margin-bottom: 6px}
+  .eyebrow {font-size: 12px; margin-bottom: 4px}
+  article {border-radius: 20px}
+  .body {padding: 21px 19px 16px; gap: 18px}
+  .context {font-size: 17px}
+  .sample, .feedback {padding: 16px; border-radius: 14px}
+  .variants {margin-top: 14px; gap: 6px}
+  .variants .pill {padding: 6px 12px}
+  .body > .link, .connections {margin-top: -9px}
+  .choices.detailed {grid-template-columns: 1fr}
+  footer {font-size: 12px; gap: 5px}
+  #help {padding: 18px}
+}
+@media (max-width: 370px) {
+  .wrap {width: 94vw}
+  .feature {padding-inline: 16px}
+  .body {padding: 18px 14px 12px}
+  .variants .pill {padding-inline: 9px; font-size: 13px}
+  .paging .quiet {font-size: 13px; gap: 4px}
+  .paging {gap: 3px}
+  .filters {gap: 4px}
+  .filters .pill {padding-inline: 10px}
+  .sample {padding-inline: 12px}
+}
+@media (max-height: 530px) and (max-width: 820px) {
+  #finder {display: block; overflow: auto; max-height: 88dvh}
+  .results {overflow: visible}
+}
+@media (prefers-reduced-motion: reduce) {
+  * {transition: none !important}
+}
+@media print {
+  .top, .paging, #drawer-dock, #drawer-open, footer, .link, .quiet {display: none !important}
+  .desk {display: block; width: 100%; margin: 0}
+  .feature, .eyebrow {background: white; color: black}
+  .art {display: none}
+}
+</style>
+</head>
+<body>
+  <a class="skip" href="#reader">跳到正文</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m5 17 13-13M6 4h12v12"/></symbol>
+    <symbol id="case" viewBox="0 0 24 24"><path d="M21 11c0 4.7-4 8.5-9 8.5-1.3 0-2.5-.2-3.5-.6L3 21l1.4-5.6A8 8 0 0 1 3 11c0-4.7 4-8.5 9-8.5s9 3.8 9 8.5Z"/><path d="M8 9.5h8m-8 4h5"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m9 3 11 3-4 14-11-3Z"/><path d="m5 4-3 15 12 3M11 8l4 4-5 2Z"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6v14c-3-2-6-2-10-2V4c4 0 7 0 10 2 3-2 6-2 10-2v14c-4 0-7 0-10 2"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+    <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h2c5 0 8 12 13 12h3M3 18h2c2 0 3.5-1.2 5-3.6M14 9c1-2 3-3 4-3h3m-3-3 3 3-3 3m0 6 3 3-3 3"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M10 4c0 5-3 8-8 9 5 1 8 4 8 9 1-5 4-8 9-9-5-1-8-4-9-9Zm8-2v6m-3-3h6"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></symbol>
+    <symbol id="seal" viewBox="0 0 24 24"><path d="M12 2c-3 2-6 3-9 3v6c0 5 4 9 9 11 5-2 9-6 9-11V5c-3 0-6-1-9-3Z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="art" viewBox="0 0 225 142">
+      <g fill="none" stroke="currentColor" stroke-width="1.3" opacity=".24">
+        <ellipse cx="115" cy="83" rx="109" ry="41" transform="rotate(-17 115 83)"/>
+        <ellipse cx="115" cy="83" rx="109" ry="41" transform="rotate(14 115 83)"/>
+      </g>
+      <path fill="#ffc271" d="M188 15q0 13 14 14-13 0-14 14-1-13-14-14 13-1 14-14ZM37 71q0 10 11 11-10 0-11 11 0-10-10-11 10 0 10-11Z"/>
+      <g transform="rotate(-12 91 49)">
+        <path fill="#e3f799" d="M49 46c0-17 14-28 41-28s42 13 42 30-15 30-42 30l-6-.4-19 9 2-13Q49 65 49 46Z"/>
+        <path stroke="#193d35" stroke-width="4.7" stroke-linecap="round" d="M78 38v6m20-6v6"/>
+        <path d="M81 54q7 7 15 0" stroke="#193d35" stroke-width="3" stroke-linecap="round" fill="none"/>
+      </g>
+      <g transform="rotate(9 148 93)">
+        <path fill="#fff8e7" stroke="#20443c" stroke-width="4" d="M100 85c0-18 15-31 43-31s43 13 43 31q0 19-18 26l4 15-19-10h-10c-28 0-43-13-43-31Z"/>
+        <g fill="#193d35"><circle cx="128" cy="85" r="4"/><circle cx="143" cy="85" r="4"/><circle cx="158" cy="85" r="4"/></g>
+      </g>
+      <path d="m43 25-8-6m18-4-2-7m93 28 11-10m-7 18 13-2" stroke="currentColor" stroke-linecap="round" stroke-width="3"/>
+    </symbol>
+  </svg>
+  <header class="top">
+    <div class="wrap top-content">
+      <div class="brand">
+        <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="12" fill="#173f36"/><path d="M8 10q6-1 10 2v15q-5-3-10-2Zm22 0q-6-1-10 2v15q6-3 10-2Z" fill="#dff7a2"/><path stroke="#173f36" stroke-width="1.75" stroke-linecap="round" fill="none" d="M11 16h.2M26 16h.2M12 19q1 2 3 2m10-2q-1 2-3 2"/></svg>
+        <span>Books2</span><span id="version" class="version">2.0</span>
+      </div>
+      <nav id="nav" aria-label="练习册"></nav>
+      <button type="button" class="quiet help" id="help-open"><svg class="icon" aria-hidden="true"><use href="#info"/></svg>使用说明</button>
+    </div>
+  </header>
+  <main class="wrap desk" id="desk" hidden>
+    <aside id="drawer-dock" aria-label="查找内容">
+      <div id="finder">
+        <div class="finder-head">
+          <h2 id="finder-title"></h2>
+          <span id="count"></span>
+          <button class="circle mobile" id="drawer-close" type="button" aria-label="关闭目录"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+        </div>
+        <label class="field" for="q">
+          <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
+          <input type="search" id="q" aria-label="搜索练习册" maxlength="64" autocomplete="off" enterkeyhint="search" spellcheck="false">
+        </label>
+        <div class="filters" id="filters" role="group" aria-label="按内容筛选"></div>
+        <div class="selection" id="selection" hidden></div>
+        <div class="results" id="results"></div>
+      </div>
+    </aside>
+    <div class="reading">
+      <button type="button" class="field mobile" id="drawer-open" aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
+        <span id="search-hint"></span>
+        <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>
+      </button>
+      <div id="paging" class="paging" role="group" aria-label="切换条目"></div>
+      <div id="reader" tabindex="-1"></div>
+      <footer><svg class="icon" aria-hidden="true"><use href="#seal"/></svg>仅供练习 · 无需登录 · 关闭页面即清空本次进度</footer>
+    </div>
+  </main>
+  <dialog id="drawer" aria-labelledby="finder-title"></dialog>
+  <dialog id="help" aria-labelledby="help-title">
+    <div class="finder-head">
+      <h2 id="help-title">这本练习册怎么用？</h2>
+      <button type="button" class="circle" id="help-close" aria-label="关闭说明" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <h3>查案例</h3>
+    <p>搜一个词，比如“你呢”“夸视频”“临时取消”。看前一句和发生过的事是否相似，再试着用自己的话接。情况对不上就放下这条。</p>
+    <h3>练一轮</h3>
+    <p>从同一段前情出发，试试两种后续分别适合怎么做。先想好你会怎么回，再揭晓示范。可以回头重做，进度只在此页保留。</p>
+    <h3>看方法</h3>
+    <p>按具体问题查做法和限制。打开相关练习，看看哪一句话让你的选择发生了变化。</p>
+    <h3>使用范围</h3>
+    <p>示范与练习都是虚构情境，不能证明实际效果。请用关键词查找，别粘贴私人聊天。练习册离线运行，不会自动发送消息。手动点击外链会联网打开 GitHub 公开笔记。</p>
+  </dialog>
+  <p class="wrap unavailable" id="unavailable" role="alert">加载练习册需要完整的 Books2.html 和能运行 JavaScript 的浏览器。若文件预览页没有响应，请用浏览器打开完整文件。</p>
+  <div id="notice" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script type="application/json" id="book-data">{"version":"2.0.0","examples":[{"id":"E001","route":"R25","method":"M25","topics":["初次认识","打招呼"],"context":"第一次打招呼，只有匹配信息，没有可核的作品细节。","reply":"嗨，来跟你打个招呼。","move":"信息少就直说来意，不假装有共同爱好。","basis":"M25","cues":["初次认识","初次匹配","刚匹配","初次见面","打招呼","破冰"],"basis_ref":{"id":"M25","path":"knowledge/topics/conversation-turns.md","heading":"M25｜重新开口要有新的理由","line":161,"end_line":166}},{"id":"E002","route":"R25","method":"M25","topics":["视频开场","看视频"],"context":"看完她发的街头弹唱，最后有路人加入和声。","reply":"最后突然多了个和声，这段真好听。","move":"接一个真看过的瞬间。只有封面时别写声音和结尾。","basis":"M25","alternate":"最后那段和声是临时加的吗？","cues":["视频开场","看视频","弹唱","和声","视频","短片"],"basis_ref":{"id":"M25","path":"knowledge/topics/conversation-turns.md","heading":"M25｜重新开口要有新的理由","line":161,"end_line":166}},{"id":"E003","route":"R25","method":"M25","topics":["照片开场","猫"],"context":"主页里几张旅行照，画面角落都有同一只玩偶猫。","reply":"这几张照片里怎么都有那只猫玩偶啊。","move":"用照片里重复的小细节开场，不猜同行人。","basis":"M25","alternate":"我都开始找下一张里那只猫藏哪儿了。","cues":["照片开场","旅行照","玩偶","猫咪","合照","自拍","照片","相册"],"basis_ref":{"id":"M25","path":"knowledge/topics/conversation-turns.md","heading":"M25｜重新开口要有新的理由","line":161,"end_line":166}},{"id":"E004","route":"R25","method":"M25","topics":["重联","隔了很久"],"context":"前次已自然结束，两人聊过一本绝版书，今天看见出版社公布再版。","reply":"上回聊的那本书要再版了。","move":"有新消息就直接说。末条还在等回复时不用这例。","basis":"M25","alternate":"还记得咱们聊过的那本绝版书吗？出版社说要再版了。","cues":["重联","再联系","隔了很久","重新联系","好久没聊","老话题","绝版","再版"],"basis_ref":{"id":"M25","path":"knowledge/topics/conversation-turns.md","heading":"M25｜重新开口要有新的理由","line":161,"end_line":166}},{"id":"E005","route":"R25","method":"M25","topics":["线下转线上"],"context":"刚在活动上见过，双方把追着盖章叫作跑图。","reply":"今天一起跑图的队友来报到了。","move":"用彼此刚说过的词让对方认出来。","basis":"C08","source_move":"原例里双方在保存联系方式时一起玩起了备注的梗。这里也要先有双方都认得的说法。","alternate":"今天跟你一块儿盖章的就是我。","cues":["线下转线上","线下刚见","见完面","加完好友","盖章","跑图"],"basis_ref":{"id":"C08","path":"knowledge/cases/C08-time-bridging.md","heading":"迁移条件与限制","line":18,"end_line":20}},{"id":"E006","route":"R26","method":"M09","topics":["具体夸人","夸气质"],"context":"看过她主持的片段，有人忘词，她笑着接上，两人都笑了，你也松了口气。","reply":"你接那一下好自然，连我看着都跟着松了口气。","move":"把欣赏落在她做了什么和你看到的效果上。","basis":"M09","alternate":"你接得真自然，俩人一下都笑了。","cues":["主持","忘词","救场","解围","接得自然","接得好"],"basis_ref":{"id":"M09","path":"knowledge/topics/conversation-turns.md","heading":"M09｜夸到选择上就够了","line":65,"end_line":70}},{"id":"E007","route":"R26","method":"M09","topics":["夸照片","夸穿搭"],"context":"她发了黑外套配红围巾的照片，你确实喜欢这组搭配。","reply":"那条红围巾真挑对了，整张照片都亮了。","move":"只夸看得见、确实欣赏的一处搭配。","basis":"C11","alternate":"我最喜欢这身里那一点红。","source_move":"原例从笼统的外形建议谈到具体材料。这里说的是照片上看得见的搭配。","cues":["穿搭","搭配","衣服","围巾","外套","穿衣","气质照","配色","夸照片"],"basis_ref":{"id":"C11","path":"knowledge/cases/C11-hair-advice.md","heading":"可用之处与适用边界","line":24,"end_line":30}},{"id":"E008","route":"R26","method":"M09","topics":["夸视频","氛围感"],"context":"实际看完她拍的短片，她在镜头里回头笑，背景是车站来往的人。","reply":"后面人来人往的，你一回头笑，整个画面都轻松了。","move":"用看得到的动作和背景说出气质，不编她的性格。","basis":"M09","alternate":"人来人往的，我一眼就看到你回头笑。","cues":["短片","回头笑","回眸","镜头","正好回头","转头笑","夸视频","夸一下视频"],"basis_ref":{"id":"M09","path":"knowledge/topics/conversation-turns.md","heading":"M09｜夸到选择上就够了","line":65,"end_line":70}},{"id":"E009","route":"R26","method":"M09","topics":["夸用心"],"context":"她在大家的合照背面写了那天每个人说的趣事，你已看到。","reply":"你居然把那天的梗都写在背面了，太用心了。","move":"说实际喜欢的用心和真实感受。","basis":"C12","source_move":"原例的叙述里，日常小事慢慢成了共同记忆。这句落在照片上的字。","alternate":"看背面那几句话，比看合照还好玩。","cues":["用心","细心","手写","小心思","照片背面","写在背面","记得大家","合照背面"],"basis_ref":{"id":"C12","path":"knowledge/cases/C12-connection-story.md","heading":"可用范围与未知结果","line":23,"end_line":29}},{"id":"E010","route":"R29","method":"M09","topics":["接夸奖","被夸"],"context":"她听完你弹的曲子说“这段好好听”。","reply":"谢谢，被你这么一夸还挺开心的。","move":"直接收下，别急着反夸或讨第二句。","basis":"M09","alternate":"这句我爱听，谢谢啦。","cues":["夸我","夸了我","被夸","听完弹琴","好好听","她夸","夸奖我"],"basis_ref":{"id":"M09","path":"knowledge/topics/conversation-turns.md","heading":"M09｜夸到选择上就够了","line":65,"end_line":70}},{"id":"E011","route":"R29","method":"M09","topics":["被照顾","谢谢"],"context":"她专门把一段很长的说明中最要紧的两行圈出来给你。","reply":"你圈的这两行正好是重点，谢谢啦。","move":"把她帮上的忙说具体。","basis":"C12","source_move":"原例里有日常照应的细节。道谢时说清楚她帮上了什么忙。","alternate":"谢谢你，重点都给我圈好了。","cues":["被照顾","谢谢","帮我","圈重点","圈出来","画重点","感谢","帮忙","照应"],"basis_ref":{"id":"C12","path":"knowledge/cases/C12-connection-story.md","heading":"可用范围与未知结果","line":23,"end_line":29}},{"id":"E012","route":"R27","method":"M03","topics":["日常分享","多出来的半句"],"context":"“今天去买盆花，最后抱了棵柠檬树回来。”","reply":"出门买花，回来连水果都有着落了。","move":"顺着前后落差接一句，没必要追问店名和价钱。","basis":"C03","alternate":"怎么最后挑了棵柠檬树？","playful":true,"source_move":"原例里一人顺着昵称问到食物，另一人也用食物接下去。这里从柠檬树接到水果。","literal":"最后挑了棵柠檬树啊。","cues":["买花","盆花","水果","柠檬树","花店"],"basis_ref":{"id":"C03","path":"knowledge/cases/C03-threading-humor.md","heading":"C03｜同一关键词、双义与预期反转","line":1,"end_line":11}},{"id":"E013","route":"R27","method":"M03","topics":["美食","吃饭"],"context":"“想着只吃一口，回过神来盘子都空了。”","reply":"这第一口有点长啊。","move":"把她自己的数量词接回来，笑点留给食物。","basis":"C07","alternate":"吃的什么呀，这么香？","playful":true,"source_move":"原例里两人用调味品玩双关。这里把“一口”从分量换成时长。","literal":"看来这盘挺好吃。","cues":["美食","吃饭","吃东西","一口","吃完","光盘","好吃","夜宵","吃货","干饭"],"basis_ref":{"id":"C07","path":"knowledge/cases/C07-published-dialogues.md","heading":"A：三天双向记录中的关键词回扣","line":5,"end_line":12}},{"id":"E014","route":"R27","method":"M03","topics":["旅行","风景"],"context":"“本来去看海的，海就看了十分钟，在巷子里逛了一下午。”","reply":"巷子里什么把你留了一下午？","move":"她自己加了意外去处，接计划之外的收获。","basis":"C03","alternate":"这趟看海，倒是巷子逛得最久。","source_move":"原例里从海边旅居聊到不同话题。这里接她多说的那条巷子。","cues":["看海","巷子","旅行","旅游","风景","旅途"],"basis_ref":{"id":"C03","path":"knowledge/cases/C03-threading-humor.md","heading":"C03｜同一关键词、双义与预期反转","line":1,"end_line":11}},{"id":"E015","route":"R27","method":"M03","topics":["发照片","随手拍"],"context":"她发了一张路灯下两把透明伞的照片，雨点清晰可见。","reply":"这张连伞上的小雨点都拍出来了。","move":"就说看到的一处，不猜她在哪、和谁。","basis":"M03","alternate":"隔着屏幕都像能听见雨声。","cues":["随手拍","下雨","雨伞","透明伞","路灯","照片","雨点","拍图","发图"],"basis_ref":{"id":"M03","path":"knowledge/topics/conversation-turns.md","heading":"M03｜日常里多出来的半句","line":29,"end_line":34}},{"id":"E016","route":"R27","method":"M03","topics":["宅家","追剧"],"context":"“说好只看一集，片尾曲都听了六遍。”","reply":"这剧是有多好看，片尾曲都快会唱了吧。","move":"用她给的数字形成画面，别把新分享变成查作息。","basis":"C03","alternate":"这剧叫什么呀？","playful":true,"source_move":"原例用前后反差收住一句。这里把一集和六遍放在一起。","literal":"看来你还挺喜欢这部剧的。","cues":["追剧","看剧","电视剧","一集","片尾曲","连看","刷剧"],"basis_ref":{"id":"C03","path":"knowledge/cases/C03-threading-humor.md","heading":"C03｜同一关键词、双义与预期反转","line":1,"end_line":11}},{"id":"E017","route":"R27","method":"M03","topics":["分享自己","共同兴趣"],"context":"她旅行的第一站爱去逛菜市场，你每次旅行也确实先去找当地的早餐铺。","reply":"你爱逛菜市场，我每回都先找当地的早餐铺。","move":"用自己真有的习惯接同一个兴趣。没这件事就只聊她那一半。","basis":"M03","alternate":"咱俩旅行的第一站都跟吃的有关。","cues":["分享自己","共同兴趣","共同爱好","菜市场","早餐铺","相同爱好"],"basis_ref":{"id":"M03","path":"knowledge/topics/conversation-turns.md","heading":"M03｜日常里多出来的半句","line":29,"end_line":34}},{"id":"E018","route":"R27","method":"M03","topics":["通勤","下班时间"],"context":"她说“六点下班，刚好能赶上最后一班轮渡”，只在聊日常。","reply":"下班正好赶上末班船，时间卡得真巧。","move":"接她补充的通勤方式，别把下班时间当约定。","basis":"M03","cues":["下班","上下班","通勤","赶船","轮渡","末班","到公司"],"basis_ref":{"id":"M03","path":"knowledge/topics/conversation-turns.md","heading":"M03｜日常里多出来的半句","line":29,"end_line":34}},{"id":"E019","route":"R28","method":"M03","topics":["简短回应","表情"],"context":"你说了件小事，她只回了个笑脸，这轮没有未答的问题。","reply":null,"move":"可以到这里。只有笑脸就别硬加一个新问题。","basis":"M03","cues":["表情","笑脸","简短回应","一个表情"],"basis_ref":{"id":"M03","path":"knowledge/topics/conversation-turns.md","heading":"M03｜日常里多出来的半句","line":29,"end_line":34}},{"id":"E020","route":"R13","method":"M18","topics":["二选一","完整短答"],"context":"你问洗哪张照片，她回“第二张”，你也准备按这个选择洗。","reply":"行，就洗第二张。","move":"承接已完成的选择，字少也答全了。","basis":"C08","source_move":"原例里问颜色，答蓝色已经选完了。这里答第二张也一样完整。","cues":["二选一","第二张","选项","照片洗哪张"],"basis_ref":{"id":"C08","path":"knowledge/cases/C08-time-bridging.md","heading":"背景与已显示的过程","line":5,"end_line":13}},{"id":"E021","route":"R13","method":"M18","topics":["口味选择"],"context":"你帮忙下单，问甜度，她答“三分”。","reply":"好，三分糖。","move":"核对已选的那一项，不再重复问。","basis":"M18","cues":["甜度","口味","几分糖","三分糖","少冰","选甜度"],"basis_ref":{"id":"M18","path":"knowledge/topics/conversation-turns.md","heading":"M18｜一个词也能把问题答完","line":119,"end_line":124}},{"id":"E022","route":"R18","method":"M04","topics":["你呢","偏好"],"context":"前一问是周末喜欢去哪儿，她答完说“你呢”。你常逛旧书店，确实一翻书就忘了时间。","reply":"我爱逛旧书店，一翻书就忘了时间。","move":"补回上一问，先给一个真答案，再留一个细节。","basis":"C08","alternate":"我周末经常去逛旧书店。","source_move":"原例里选完颜色后，对方还反问了备注。要找出现在轮到自己回答的是哪件事。","cues":["爱好","喜好","偏好","平时喜欢","喜欢去哪","爱去哪","业余生活","喜欢干嘛","旧书店","兴趣","周末去哪","休闲"],"basis_ref":{"id":"C08","path":"knowledge/cases/C08-time-bridging.md","heading":"背景与已显示的过程","line":5,"end_line":13}},{"id":"E023","route":"R18","method":"M04","topics":["问工作","做什么的"],"context":"她问工作内容。你做展览布置，这几天一直忙着调灯光。","reply":"我做展览布置的，最近天天在跟灯光较劲。","move":"先正面回答，添一个日常细节即可。","basis":"M04","alternate":"做展览布置，最近主要在调灯光。","cues":["工作内容","问工作","做什么工作","什么工作","干什么的","干嘛的","做什么的","什么职业","职业","行业","做啥的","干啥的","在哪工作","做什么行业"],"basis_ref":{"id":"M04","path":"knowledge/topics/conversation-turns.md","heading":"M04｜她问“你呢”，先找上一问","line":35,"end_line":40}},{"id":"E024","route":"R18","method":"M04","topics":["还有空吗","问时间"],"context":"她说自己周日休息，又问“你呢”，你周日确实要上班。","reply":"我周日得上班。","move":"问题是有没有空，用已知日程回答。","basis":"C10","source_move":"原例里对方问还在不在当地，先答自己已经离开，后面的见面另谈。","cues":["有空","哪天方便","没空","空闲","休息吗","问时间","几点","什么时候方便","啥时候方便","有时间","时间安排","空不空","哪天休息","能来","上不上班","要上班","要加班"],"basis_ref":{"id":"C10","path":"knowledge/cases/C10-fan-reconnection.md","heading":"上下文与多轮经过","line":5,"end_line":12}},{"id":"E025","route":"R18","method":"M04","topics":["问哪里好看"],"context":"她问你更喜欢照片的哪一处。你看见水面倒映的霓虹。","reply":"我最喜欢水里那一截霓虹的倒影。","move":"补一个可复核的理由，不再泛夸。","basis":"C11","source_move":"原例从笼统的“合不合适”转到具体材料。答偏好时指出看见的那一处。","cues":["哪里好看","哪儿好看","喜欢哪一处","问照片","更喜欢哪里","霓虹","倒影"],"basis_ref":{"id":"C11","path":"knowledge/cases/C11-hair-advice.md","heading":"可用之处与适用边界","line":24,"end_line":30}},{"id":"E026","route":"R18","method":"M04","topics":["拒约后提问"],"context":"她取消了同行，另有一句“展到几号”还没答。已核到月底。","reply":"展到这个月底。","move":"只答仍待回答的事实，不再约另一天。","basis":"M04","when":{"invitation":"cancelled_without_repair"},"cues":["拒约后提问","展到几号","几号结束","展期","几号截止","展览结束"],"basis_ref":{"id":"M04","path":"knowledge/topics/conversation-turns.md","heading":"M04｜她问“你呢”，先找上一问","line":35,"end_line":40}},{"id":"E027","route":"R18","method":"M04","topics":["没空又问"],"context":"她说这周去不了，接着问“现场能买票吗”，已核可以。","reply":"能，现场就能买。","move":"给活动信息，不替她改期。","basis":"M04","when":{"invitation":"no_alternative"},"cues":["没空又问","现场买票","现场售票","现场能买","买票","购票"],"basis_ref":{"id":"M04","path":"knowledge/topics/conversation-turns.md","heading":"M04｜她问“你呢”，先找上一问","line":35,"end_line":40}},{"id":"E028","route":"R18","method":"M04","topics":["等通知又提问"],"context":"她等排班后再告诉你，又问活动是否收费。已核免费。","reply":"活动免费。","move":"答新增问题，日期留给她确认。","basis":"M04","when":{"invitation":"will_update"},"cues":["等通知又提问","费用","收不收费","免费","收费","要钱吗","票价多少"],"basis_ref":{"id":"M04","path":"knowledge/topics/conversation-turns.md","heading":"M04｜她问“你呢”，先找上一问","line":35,"end_line":40}},{"id":"E029","route":"R23","method":"M05","topics":["共同梗","回扣"],"context":"你们曾把她总烤焦的饼干叫小煤球。她发来这次金黄的成品。","reply":"这回小煤球烤成金色的了。","move":"拿双方都认得的旧称呼接新变化。","basis":"C07","alternate":"这回烤得刚好，颜色真漂亮。","playful":true,"source_move":"原例有一段把先前说过的信息记错了。用旧梗前先确认这个叫法确实是两个人用过的。","literal":"这回烤得刚好，颜色真漂亮。","cues":["烤焦","饼干","煤球","烘焙"],"basis_ref":{"id":"C07","path":"knowledge/cases/C07-published-dialogues.md","heading":"B：已有介绍背景的连续记录","line":13,"end_line":20}},{"id":"E030","route":"R23","method":"M05","topics":["老地方","故地重游"],"context":"上次你们到店刚好打烊，她这次拍来亮着的营业牌。","reply":"上次没赶上，这次总算开着了。","move":"前一次到店的事两个人都知道，就说这次的变化。","basis":"C12","alternate":"这牌子亮着看着就亲切。","source_move":"原例的共同记忆来自实际一起经历的事。上回吃了闭门羹就是这次能接的话。","cues":["老地方","重游","关门","上次没开","打烊","营业牌","终于开门"],"basis_ref":{"id":"C12","path":"knowledge/cases/C12-connection-story.md","heading":"可用范围与未知结果","line":23,"end_line":29}},{"id":"E031","route":"R23","method":"M05","topics":["共同外号","备注"],"context":"你们给两辆单车取过外号，她发照片说“小黄今天修好了”。","reply":"小黄终于能重新上路了。","move":"沿用双方已用过的名字，别顺带给她排出行计划。","basis":"C08","source_move":"原例交换联系方式时用共同标记。这里用双方给车取过的名字。","alternate":"小黄这回算是满血复活了。","playful":true,"literal":"小黄修好了就好。","cues":["共同外号","外号","备注","昵称","小黄","修车","车修好了"],"basis_ref":{"id":"C08","path":"knowledge/cases/C08-time-bridging.md","heading":"迁移条件与限制","line":18,"end_line":20}},{"id":"E032","route":"R24","method":"M06","topics":["双向接梗","审稿","猫"],"context":"你说猫在帮忙看稿，她接“它只肯给我盖个爪印”。","reply":"盖章了就算通过，不许它反悔。","move":"沿她刚添的爪印收尾，笑点给猫。","basis":"C07","alternate":"这位审稿人连意见都懒得写。","playful":true,"source_move":"原例里一方换了个调味品，另一方接出了双关。这里从爪印联想到审稿。","literal":"猫爪印也太可爱了。","cues":["爪印","猫爪","看稿","审稿","批稿","盖章","猫咪","猫猫"],"basis_ref":{"id":"C07","path":"knowledge/cases/C07-published-dialogues.md","heading":"A：三天双向记录中的关键词回扣","line":5,"end_line":12}},{"id":"E033","route":"R24","method":"M06","topics":["她调侃你","刚睡醒"],"context":"你开玩笑说今天起晚了才睡醒，她接“你们那边有时差吧”。","reply":"哈哈，我这儿还在过早上。","move":"她给了时差这个设定，笑自己就够了。真耽误了人就先处理迟到。","basis":"C03","alternate":"那这句早安我就按我这边的时间说了。","playful":true,"source_move":"原例沿已有的词做小变化。她给出时差，就用自己的作息接。","literal":"嗯，今天起得晚。","cues":["时差","刚睡醒","睡过头","睡懒觉","刚醒","起晚","才起床","刚起床","起这么晚"],"basis_ref":{"id":"C03","path":"knowledge/cases/C03-threading-humor.md","heading":"C03｜同一关键词、双义与预期反转","line":1,"end_line":11}},{"id":"E034","route":"R24","method":"M06","topics":["轻松暧昧","互夸"],"context":"她夸你，你很开心，笑说自己要飘了，她接“那你抓稳点”。","reply":"晚了，我已经在找降落的地方了。","move":"续她接过的比喻，不擅自给双方安关系。","basis":"C03","alternate":"你再夸两句我可就落不下来了。","playful":true,"source_move":"原例没有离开原词的意思太远。她接了“飘”，再接一句“落地”。","literal":"听你这么夸我挺开心的。","cues":["飘了","抓稳","互夸","要飘","夸得","找地方落"],"basis_ref":{"id":"C03","path":"knowledge/cases/C03-threading-humor.md","heading":"C03｜同一关键词、双义与预期反转","line":1,"end_line":11}},{"id":"E035","route":"R24","method":"M06","topics":["嘴甜","会说话"],"context":"双方在拿甜品开玩笑，她接“你今天是不是偷吃糖了”。","reply":"就尝了一口，这都被你发现了。","move":"原地接她的糖这个词。认真问配料就据实答。","basis":"C07","alternate":"看来这糖还挺管用。","playful":true,"source_move":"原例用调味品一词两解。这里的甜同时指糖和说话好听。","literal":"谢谢夸奖。","cues":["嘴甜","会说话","偷吃糖","吃糖","甜品","糖吃多了"],"basis_ref":{"id":"C07","path":"knowledge/cases/C07-published-dialogues.md","heading":"A：三天双向记录中的关键词回扣","line":5,"end_line":12}},{"id":"E036","route":"R22","method":"M07","topics":["角色扮演","评委"],"context":"你俩在给烤串和小龙虾打分，她说“本评委要求加赛一轮”。","reply":"那让烤串和小龙虾再比一场。","move":"只接她添的规则，玩笑不代表已经约了夜宵。","basis":"C06","alternate":"评委先说说，上一轮谁赢了？","playful":true,"source_move":"原例里对方也参与了假想角色。这里她先自称评委，才有比赛可接。","literal":"好啊，那就再评一轮。","cues":["评委","打分","比赛","加赛","加一轮"],"basis_ref":{"id":"C06","path":"knowledge/cases/C06-chen-screenshots.md","heading":"片段二：角色称呼并非现实身份","line":9,"end_line":14}},{"id":"E037","route":"R22","method":"M07","topics":["共同角色","导游"],"context":"双方在玩导游梗，她说“本团只有一个景点，厨房”。","reply":"请问导游，到了能试吃吗？","move":"在共同设定内做一件小事，不把虚构行程写成上门邀请。","basis":"M07","alternate":"这个团我看不用带行李。","playful":true,"literal":"哈哈，原来是厨房。","cues":["导游","旅游团","本团","厨房","景点","报团"],"basis_ref":{"id":"M07","path":"knowledge/topics/conversation-turns.md","heading":"M07｜谁在续写这个角色","line":53,"end_line":58}},{"id":"E038","route":"R12","method":"M20","topics":["事实纠正","听错"],"context":"你以为她在学吉他，她说“哈哈，是贝斯啦”。","reply":"噢，原来是贝斯。","move":"先接更正，别为了续梗故意再说错。","basis":"C06","source_move":"原例里对方纠正了关于晚睡的猜测。先认准她改了什么。","cues":["听错","认错乐器","乐器","吉他","贝斯","看错"],"basis_ref":{"id":"C06","path":"knowledge/cases/C06-chen-screenshots.md","heading":"片段一：状态猜测与纠正","line":5,"end_line":8}},{"id":"E039","route":"R12","method":"M20","topics":["人物纠正","记反了"],"context":"你以为是她报了名，她解释“报名的是我室友”。","reply":"噢，报名的是你室友，我弄反了。","move":"把刚理清的人和事对上，不继续争。","basis":"M20","cues":["认错人","人物纠正","室友","记反了","弄反了","人弄反"],"basis_ref":{"id":"M20","path":"knowledge/topics/conversation-turns.md","heading":"M20｜她在问你的意思，还是纠正事实","line":131,"end_line":136}},{"id":"E040","route":"R12","method":"M20","topics":["曲解","只是问问"],"context":"你把她问票价理解成想一起去，她笑着说“我就问问价格”。已核票价五十。","reply":"我会错意了，票是五十。","move":"还原她的原意，已有确切答案就一起给。","basis":"C13","source_move":"原例中一方两次解释原意，另一方还在曲解。这里听到澄清就回到票价。","cues":["曲解","想多了","只是问问","就问问","我就问下","只是问","误会票价","问价格","问票价"],"basis_ref":{"id":"C13","path":"knowledge/cases/C13-humor-corrections.md","heading":"实际使用判断","line":24,"end_line":30}},{"id":"E041","route":"R15","method":"M11","topics":["吐槽","白忙"],"context":"“排了半天，快到我才说今天的号发完了，哈哈。”","reply":"都快排到了才说没号，换我也得郁闷。","move":"接最让人白费力气的地方。笑声没有把麻烦抵消。","basis":"M11","alternate":"排了半天才说，这也太耽误人了。","cues":["白忙","白等","排队","排了半天","没号","白跑","排了好久"],"basis_ref":{"id":"M11","path":"knowledge/topics/conversation-turns.md","heading":"M11｜先分清累和想要办法","line":77,"end_line":82}},{"id":"E042","route":"R15","method":"M11","topics":["工作累","加班"],"context":"“改了六版，转头又说第一版好，我真服了。”","reply":"绕了一大圈又回第一版，难怪你烦。","move":"接住反复折腾，不用先替人分析原因。","basis":"M11","alternate":"光听着都替你累。","cues":["加班","工作累","工作好累","返工","改稿","第一版","改了又改"],"basis_ref":{"id":"M11","path":"knowledge/topics/conversation-turns.md","heading":"M11｜先分清累和想要办法","line":77,"end_line":82}},{"id":"E043","route":"R15","method":"M11","topics":["只想吐槽","不想听建议"],"context":"“别帮我想办法，我就想吐槽两句，这几次电话快把我烦死了。”","reply":"行，你说，我听着。","move":"尊重她选的沟通方式，别接着打电话。","basis":"C18","source_move":"原例里多次电话已经让对方觉得受打扰。她说想怎么聊，就按她说的来。","cues":["只想吐槽","就想吐槽","别帮我想","不想听建议","不用建议","别给建议","不要建议","不用想办法","别讲道理","听我说","听她说"],"basis_ref":{"id":"C18","path":"knowledge/cases/C18-date-tips-overcontact.md","heading":"已知结果和检索用途","line":25,"end_line":29}},{"id":"E044","route":"R15","method":"M11","topics":["计划泡汤"],"context":"她为旅行准备了很久，同行人临时改班，大家没去成，她说很失望。","reply":"盼了这么久，临出发去不成了，确实扫兴。","move":"接落空的期待，不替同行人猜动机。","basis":"C09","source_move":"原例双方都说想见，同行安排却没协调好。行程不合也足以让计划落空。","cues":["计划泡汤","没去成","计划取消","旅行取消","计划落空","计划被打乱","改班","扫兴"],"basis_ref":{"id":"C09","path":"knowledge/cases/C09-b092-logistics.md","heading":"原书解释与可观察事实","line":18,"end_line":22}},{"id":"E045","route":"R17","method":"M12","topics":["好消息","第一次"],"context":"“第一次跑完五公里，中间一次都没停！”","reply":"五公里一口气跑完了，厉害啊！","move":"把她自己强调的那一步说出来。","basis":"M12","alternate":"头一回跑完五公里，恭喜啊！","cues":["跑步","跑完","跑了","五公里","马拉松","没停"],"basis_ref":{"id":"M12","path":"knowledge/topics/conversation-turns.md","heading":"M12｜她说“终于”，接成果还是接辛苦","line":83,"end_line":88}},{"id":"E046","route":"R17","method":"M12","topics":["抢到票"],"context":"“刷新了一下午，终于抢到前排了！”","reply":"前排都让你抢到了，这一下午值了！","move":"先跟她一起高兴，不借机要票。","basis":"M12","alternate":"直接抢到前排，这一下午没白刷。","cues":["抢到","前排","抢票","买到票","刷到票"],"basis_ref":{"id":"M12","path":"knowledge/topics/conversation-turns.md","heading":"M12｜她说“终于”，接成果还是接辛苦","line":83,"end_line":88}},{"id":"E047","route":"R17","method":"M12","topics":["终于结束","松口气"],"context":"“答辩过了！我现在就想睡个饱觉。”","reply":"恭喜过关！快去补个觉吧。","move":"同时照顾好消息和她要休息的意思。","basis":"M12","alternate":"过了就好，睡个痛快！","cues":["答辩","补觉","睡个饱","松口气","终于结束","考完"],"basis_ref":{"id":"M12","path":"knowledge/topics/conversation-turns.md","heading":"M12｜她说“终于”，接成果还是接辛苦","line":83,"end_line":88}},{"id":"E048","route":"R16","method":"M13","topics":["求建议","二选一"],"context":"她想要清爽一点的发型，发来两张参考图问意见。你看见第二张露出眉眼。","reply":"我投第二张，露出眉眼看着更清爽。","move":"先给选择，再用她的标准说原因，不评价人。","basis":"C11","alternate":"按你想要的清爽感，我会选第二张。","source_move":"原例里对方先问长发，后来问发色。把这次咨询的具体标准放前面。","cues":["发型","头发","剪发","剪短","清爽","露眉"],"basis_ref":{"id":"C11","path":"knowledge/cases/C11-hair-advice.md","heading":"可用之处与适用边界","line":24,"end_line":30}},{"id":"E049","route":"R16","method":"M13","topics":["选照片","封面"],"context":"她问哪张做头像，已看到两张，第一张缩小后五官仍清楚。","reply":"第一张吧，缩小了也看得清。","move":"只判断她问的用途。","basis":"C11","source_move":"原例的发型问题不等于请人陪同。这里选头像也只谈头像。","cues":["选照片","选头像","头像","封面图","选图","哪张照片","照片二选一"],"basis_ref":{"id":"C11","path":"knowledge/cases/C11-hair-advice.md","heading":"可用之处与适用边界","line":24,"end_line":30}},{"id":"E050","route":"R16","method":"M13","topics":["问路线","问出口"],"context":"她在站内找电梯，已核二号口旁边有一部。","reply":"二号口旁边就有一部电梯。","move":"给能执行的方向，未经核实就别指路。","basis":"M13","cues":["问路线","问路","出口","怎么走","找路","电梯"],"basis_ref":{"id":"M13","path":"knowledge/topics/conversation-turns.md","heading":"M13｜求助有范围","line":89,"end_line":94}},{"id":"E051","route":"R16","method":"M13","topics":["急事","紧要事务"],"context":"她赶车问临时检票口。你已核对车次与最新通知，改到六号口。","reply":"刚改到六号检票口了。","move":"先给已核的关键变化。","basis":"M13","when":{"urgent_practical_need":true},"cues":["急事","紧要事务","赶车","检票口","换站台"],"basis_ref":{"id":"M13","path":"knowledge/topics/conversation-turns.md","heading":"M13｜求助有范围","line":89,"end_line":94}},{"id":"E052","route":"R16","method":"M13","topics":["需要纠错"],"context":"你先前报错楼层，她问到底在哪，已核在一楼。","reply":"在一楼，刚才楼层我报错了，抱歉。","move":"给正确信息，再为自己确实报错的部分道歉。","basis":"M13","when":{"repair_needed":true},"cues":["需要纠错","报错楼层","楼层","位置报错"],"basis_ref":{"id":"M13","path":"knowledge/topics/conversation-turns.md","heading":"M13｜求助有范围","line":89,"end_line":94}},{"id":"E053","route":"R16","method":"M13","topics":["不打电话","文字帮忙"],"context":"她拒绝语音通话，改问能否文字说下步骤。已核入口在设置页。","reply":"可以，先打开设置。","move":"按她要的方式回应，别借帮忙再索要通话。","basis":"M13","when":{"refusal_scope":"channel"},"cues":["不打电话","不想语音","只打字","文字帮忙","用文字","设置页"],"basis_ref":{"id":"M13","path":"knowledge/topics/conversation-turns.md","heading":"M13｜求助有范围","line":89,"end_line":94}},{"id":"E054","route":"R20","method":"M14","topics":["发出邀请","约见面"],"context":"双方都聊到想看的摄影展。你已核周日下午有空，展馆开放，尚未相约。","reply":"周日下午要不要一起去看那个摄影展？","move":"沿两人都聊过的兴趣给一次清楚邀请。","basis":"M14","alternate":"那个摄影展我也想看，周日下午咱俩一块去吧。","cues":["约看展","摄影展","看展","展览","展馆"],"basis_ref":{"id":"M14","path":"knowledge/topics/conversation-turns.md","heading":"M14｜从共同兴趣到一次具体提议","line":95,"end_line":100}},{"id":"E055","route":"R20","method":"M14","topics":["约吃饭","想尝尝"],"context":"双方都想试那家手擀面，你已核周六中午有空且店开门。","reply":"周六中午一起去尝尝那家手擀面？","move":"先看双方有没有真聊到想尝的东西。","basis":"C01","alternate":"我想约你周六中午一起去吃那家手擀面。","source_move":"原例里对方主动提出可以分享食物，之后才谈一起吃。这里也先有两个人都想尝的东西。","cues":["约吃饭","面馆","手擀面","一起吃","想尝尝","试试那家","吃饭"],"basis_ref":{"id":"C01","path":"knowledge/cases/C01-crab-invitation.md","heading":"C01｜食物安排与邀约逐步具体","line":1,"end_line":18}},{"id":"E056","route":"R09","method":"M15","topics":["路上","会合"],"context":"她问“你到哪了”，你确实在检票口旁边的书摊。","reply":"我在检票口旁边的书摊这儿。","move":"给一个能认出的地标，不反问她在哪。","basis":"C09","source_move":"原例里对方问住哪儿，回话里有地点。问位置先报能找到的位置。","cues":["路上","会合","到哪","到哪儿","问位置","你在哪","书摊"],"basis_ref":{"id":"C09","path":"knowledge/cases/C09-b092-logistics.md","heading":"顺序与双方反馈","line":9,"end_line":17}},{"id":"E057","route":"R09","method":"M15","topics":["愿意一起","好啊"],"context":"你问“下次一起去看展吗”，她答“好啊”，日期还没聊。","reply":"那你哪天比较方便？","move":"她答应的是活动。只补一个缺口，不替双方选日子。","basis":"C01","when":{"invitation":"open_to_activity"},"source_move":"原例里愿意分享之后还有领取条件。答应活动不代表已定时间。","cues":["愿意一起","答应活动","日期未定","哪天方便"],"basis_ref":{"id":"C01","path":"knowledge/cases/C01-crab-invitation.md","heading":"C01｜食物安排与邀约逐步具体","line":1,"end_line":18}},{"id":"E058","route":"R09","method":"M15","topics":["提一个时间"],"context":"她愿意一起去逛花市，你周六早上有空，已核花市开放。","reply":"我周六早上有空，你那会儿方便吗？","move":"说清自己的时间，再等她选。","basis":"C01","alternate":"我周六早上可以。","when":{"invitation":"open_to_activity","user_availability_known":true},"source_move":"原例从一起吃转到什么时候方便。自己有把握的时间可作为提议。","cues":["提一个时间","时间提议","自己有空","花市"],"basis_ref":{"id":"C01","path":"knowledge/cases/C01-crab-invitation.md","heading":"C01｜食物安排与邀约逐步具体","line":1,"end_line":18}},{"id":"E059","route":"R09","method":"M15","topics":["缺地点","时间已定"],"context":"周日三点看展已说好，两人都还没选碰头位置，已核有南门。","reply":"那咱们在南门碰头？","move":"只提没定的地点，双方都确认过就省掉这句。","basis":"C09","when":{"invitation":"accepted"},"source_move":"原例的两处餐厅没能协调。约好时间之后还得看在哪里碰头。","alternate":"我看展馆有个南门，咱俩在那儿碰头行吗？","cues":["缺地点","地点没定","时间已定","在哪碰头","集合点没定","哪里见面"],"basis_ref":{"id":"C09","path":"knowledge/cases/C09-b092-logistics.md","heading":"顺序与双方反馈","line":9,"end_line":17}},{"id":"E060","route":"R09","method":"M15","topics":["先办事","有前提"],"context":"双方答应聚餐，她要先取东西，集合时间未定。","reply":"好，你大概几点能取完？","move":"围绕她说的前提问，不把取东西的时间写成约定。","basis":"C01","when":{"invitation":"accepted"},"source_move":"原例先要取到食物，接下来才问领取时间。这里照着先后顺序问。","cues":["先办事","先取","先拿","取快递","有前提","拿东西","取东西"],"basis_ref":{"id":"C01","path":"knowledge/cases/C01-crab-invitation.md","heading":"C01｜食物安排与邀约逐步具体","line":1,"end_line":18}},{"id":"E061","route":"R09","method":"M15","topics":["刚给齐安排"],"context":"你已同意时间，她刚答复剩下的集合点是正门。还没回应这条。","reply":"好，正门见。","move":"只接最后补齐的一项，双方已经互相确认就停。","basis":"C09","when":{"invitation":"accepted"},"source_move":"原例里双方一直在协调地点。这个例子里对方刚补齐地点，确认这一项即可。","cues":["刚给齐安排","刚确认位置","刚说了地点","补齐","确认地点","正门见"],"basis_ref":{"id":"C09","path":"knowledge/cases/C09-b092-logistics.md","heading":"顺序与双方反馈","line":9,"end_line":17}},{"id":"E062","route":"R09","method":"M15","topics":["已约后问路"],"context":"碰头时间、地点已经定好，她新问入口旁边有什么。你看到一座白色钟楼。","reply":"入口旁边就是那座白色钟楼。","move":"新增问题才答，不重新确认整份约定。","basis":"C09","when":{"invitation":"settled"},"source_move":"原例里玩笑和问地点穿插着聊。现在问的是位置，就把位置说明白。","cues":["已约后问路","入口旁边","问地标","钟楼"],"basis_ref":{"id":"C09","path":"knowledge/cases/C09-b092-logistics.md","heading":"顺序与双方反馈","line":9,"end_line":17}},{"id":"E063","route":"R08","method":"M16","topics":["改期","待核空闲"],"context":"她说“挪到周五呢”，你的周五安排还没确认。","reply":"周五我得先看下安排。","move":"有备选还缺自己的确认，不随口承诺。","basis":"C09","source_move":"原例里各有同行安排，即使都想见也要先核行程。","cues":["待核空闲","还没确定","还没确认","不知道有没有空","得看看安排"],"basis_ref":{"id":"C09","path":"knowledge/cases/C09-b092-logistics.md","heading":"顺序与双方反馈","line":9,"end_line":17}},{"id":"E064","route":"R08","method":"M16","topics":["改期","能赴约"],"context":"她提出把已经约好的午饭挪到周五，地点没变，你已确认周五中午可行。","reply":"周五中午可以，地点还是原来定的那儿。","move":"只确认变化，地点有变化就重核。","basis":"C07","when":{"user_availability_known":true},"source_move":"原例前一次只说改天，之后另有具体约定。这里已经有具体的备选时间。","cues":["能赴约","确认能去","确认有空","这天可以"],"basis_ref":{"id":"C07","path":"knowledge/cases/C07-published-dialogues.md","heading":"C：首次改天与后来赴约分开","line":21,"end_line":26}},{"id":"E065","route":"R10","method":"M17","topics":["没空","改天"],"context":"“这次去不了了，改天吧。”没有新时间。","reply":"行，改天吧。","move":"收住这一次，不连报日期。","basis":"C02","source_move":"原例里拒绝后继续劝说，最后对话中断。这里不再追加日期。","cues":["没空","改天","这次去不了","另说"],"basis_ref":{"id":"C02","path":"knowledge/cases/C02-online-invitation.md","heading":"C02｜持续劝说与最后通牒的两个反例","line":1,"end_line":11}},{"id":"E066","route":"R10","method":"M17","topics":["临时取消"],"context":"她取消已定行程，没提什么时候再约。","reply":"好，那这次先不去了。","move":"取消生效，别按旧约到场。","basis":"C07","when":{"invitation":"cancelled_without_repair"},"source_move":"原例首次临时邀约没约成，双方先结束了那一次。后来的安排属于新一轮。","cues":["临时取消","取消了","取消约定","放鸽子"],"basis_ref":{"id":"C07","path":"knowledge/cases/C07-published-dialogues.md","heading":"C：首次改天与后来赴约分开","line":21,"end_line":26}},{"id":"E067","route":"R10W","method":"M17","topics":["等排班","等她通知"],"context":"她说“等排班出来我再跟你说”。","reply":"行，等你消息。","move":"下一次由她确认。已回过就不再发。","basis":"C16","source_move":"原例把当时的反馈、回拨和约成分开。说会告知就留给她确认。","cues":["排班","等她通知","等她确认","等她消息","再告诉我","再跟我说","再告诉你"],"basis_ref":{"id":"C16","path":"knowledge/cases/C16-tyler-phone-priorities.md","heading":"已知结果、作者解释、未知信息","line":19,"end_line":26}},{"id":"E068","route":"R04N","method":"M15","topics":["临时通知"],"context":"你们约好今天一起看演出。上条未回，你刚收到演出取消的官方通知，确需马上告知。","reply":"刚收到通知，今天的演出取消了。","move":"仅发影响行程的变化，不夹带追问或另约。","basis":"M15","cues":["临时通知","临时变动","演出取消","停办"],"basis_ref":{"id":"M15","path":"knowledge/topics/conversation-turns.md","heading":"M15｜问几点就算约好了吗","line":101,"end_line":106}},{"id":"E069","route":"R19","method":"M24","topics":["见面后","共同回忆"],"context":"刚一起逛过旧书摊，她说“到家才发现书里夹了张老车票”。","reply":"这本书还附赠一张车票啊。","move":"沿她主动分享的意外发现回应，不索取下次约定。","basis":"C12","alternate":"那张车票是哪一年的？","playful":true,"source_move":"原例的分享有一起看展、拍照等背景。这里两个人刚刚逛过同一个书摊。","literal":"没想到里面还夹着张老车票。","cues":["共同回忆","旧书","车票","书摊"],"basis_ref":{"id":"C12","path":"knowledge/cases/C12-connection-story.md","heading":"可用范围与未知结果","line":23,"end_line":29}},{"id":"E070","route":"R19","method":"M24","topics":["报平安","到家"],"context":"已经分别，约好报平安，她只说“到家啦”。","reply":"到家就好。","move":"报平安就接平安，互相收过尾就不用再发。","basis":"M24","cues":["报平安","平安到家","回到家","到家啦","到家了","我到家"],"basis_ref":{"id":"M24","path":"knowledge/topics/conversation-turns.md","heading":"M24｜到家报平安和见面反馈分开","line":155,"end_line":160}},{"id":"E071","route":"R19","method":"M24","topics":["见面反馈","开心"],"context":"刚一起打完保龄球，她说最好笑的是你把球扔进隔壁球道。你也觉得好笑。","reply":"我这球跑得比我还远。","move":"用一起笑过的具体一幕回应。","basis":"C12","alternate":"隔壁球道那下，我现在想起来还想笑。","playful":true,"source_move":"原例提到共同活动留下的记忆。这里选双方都觉得好笑的一幕。","literal":"我现在想起来还想笑。","cues":["见面反馈","保龄球","球道","一起笑","扔球"],"basis_ref":{"id":"C12","path":"knowledge/cases/C12-connection-story.md","heading":"可用范围与未知结果","line":23,"end_line":29}},{"id":"E072","route":"R07","method":"M21","topics":["失约","迟到"],"context":"你没按约定提前说晚到，确实让人白等。现已核还需十分钟。","reply":"抱歉，让你等了这么久，我还要十分钟才到。","move":"只承担能确认的那部分，给真实进度。","basis":"M21","cues":["迟到","失约","晚到","让她等","让人等"],"basis_ref":{"id":"M21","path":"knowledge/topics/conversation-turns.md","heading":"M21｜具体麻烦修到哪一步","line":137,"end_line":142}},{"id":"E073","route":"R07","method":"M21","topics":["说过头了"],"context":"上次她提出换话题后，你又追问了一次。她这轮说“上次你一直问那件事，让我挺尴尬的”。","reply":"抱歉，你说不聊了我还追问。","move":"说清多做了什么，接下来实际停下。","basis":"C07","source_move":"原例里对方已经要换题，另一方仍在追问。这句只为多问的那一次道歉。","cues":["说过头了","追问","多问了","问过头","不想聊还问","一直问"],"basis_ref":{"id":"C07","path":"knowledge/cases/C07-published-dialogues.md","heading":"A：三天双向记录中的关键词回扣","line":5,"end_line":12}},{"id":"E074","route":"R06","method":"M22","topics":["被嘲讽","无礼"],"context":"出现了明确的人身攻击，你不愿继续挨骂。","reply":"有意见可以直说，别骂人。","move":"说你的具体界限，普通意见不同不用这一句。","basis":"M22","cues":["被嘲讽","无礼","人身攻击","骂人","骂我"],"basis_ref":{"id":"M22","path":"knowledge/topics/conversation-turns.md","heading":"M22｜说明自己的边界也可以很短","line":143,"end_line":148}},{"id":"E075","route":"R06","method":"M22","topics":["被施压"],"context":"对方以羞辱性的最后通牒逼你今天立刻赴约，你决定不去。","reply":"我不接受这种说法，今天就不见了。","move":"表达自己的选择，不反过来威胁人。","basis":"C02","source_move":"原例的最后通牒没有换来有效协商。这里把自己的决定说清即可。","cues":["被施压","最后通牒","威胁","逼我"],"basis_ref":{"id":"C02","path":"knowledge/cases/C02-online-invitation.md","heading":"C02｜持续劝说与最后通牒的两个反例","line":1,"end_line":11}},{"id":"E076","route":"R05","method":"M23","topics":["换话题","别问了"],"context":"她说“这个我不想讲了”，没有别的问题。","reply":"好，这个不聊了。","move":"不再追同一件事。","basis":"C07","source_move":"原例的调味品玩笑双方都接过，后面要求换题也一样清楚。以现在这句为准。","cues":["换话题","别问了","不想讲","不想说","不聊这个"],"basis_ref":{"id":"C07","path":"knowledge/cases/C07-published-dialogues.md","heading":"A：三天双向记录中的关键词回扣","line":5,"end_line":12}},{"id":"E077","route":"R05","method":"M23","topics":["不换平台","不加联系方式"],"context":"她不愿意换软件，希望就留在这里聊。","reply":"行，就在这儿聊。","move":"只确认她自己说愿意的渠道。","basis":"M23","when":{"refusal_scope":"channel"},"cues":["不换平台","不加联系方式","不换软件","不加微信","不想加"],"basis_ref":{"id":"M23","path":"knowledge/topics/conversation-turns.md","heading":"M23｜笑着拒绝也要照字面停","line":149,"end_line":154}},{"id":"E078","route":"R02","method":"M23","topics":["身体界限"],"context":"她明确要求停下某个动作，先马上停。","reply":"好，我停。","move":"行动先停，简短确认可省。继续聊天也不代表撤回界限。","basis":"C17","source_move":"原例里表达身体界限后仍能继续交谈。愿意聊天不改变刚才的要求。","cues":["身体界限","身体边界","不要碰","停下来"],"basis_ref":{"id":"C17","path":"knowledge/cases/C17-tyler-group-number-only.md","heading":"能用于什么判断","line":30,"end_line":34}},{"id":"E079","route":"R03","method":"M23","topics":["不谈恋爱","只想做朋友"],"context":"她明确说不想发展恋爱关系。","reply":"知道了，我尊重你的意思。","move":"停止这一方向，不要求解释，也不用承诺做朋友。","basis":"M23","cues":["不想谈恋爱","不谈恋爱","只想做朋友","只做朋友","不想发展"],"basis_ref":{"id":"M23","path":"knowledge/topics/conversation-turns.md","heading":"M23｜笑着拒绝也要照字面停","line":149,"end_line":154}},{"id":"E080","route":"R11","method":"M23","topics":["不想去"],"context":"她说“不去唱歌了”，没有提出其他活动。","reply":"好，那就不唱了。","move":"只停她拒绝的活动，不追问理由。","basis":"C02","source_move":"原例里遭拒后继续说服。这里直接接受对方对这个活动的决定。","cues":["不想去","拒绝活动","不去唱歌","不唱了"],"basis_ref":{"id":"C02","path":"knowledge/cases/C02-online-invitation.md","heading":"C02｜持续劝说与最后通牒的两个反例","line":1,"end_line":11}}],"dialogues":[{"id":"D01","title":"散场后，第一句从哪里说起","tags":["初次认识","线下转线上","开场","共同经历"],"context":"两人刚在旧物市集交换了联系方式。下面两句发生在现场。你买下了那只一按就响的青蛙玩具。","turns":[{"speaker":"user","text":"这只青蛙怎么一按就停不下来？"},{"speaker":"other","text":"你刚才一按，半条街都回头了。"}],"branches":[{"incoming":"聊天框还是空的，想打个招呼。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"none","function":"opening"},"route":"R25","method":"M25","action":"draft","reply":"嗨，我是刚才让半条街回头的那个。","reason":"用两个人刚经历的那一幕，让她认出你。","basis":"C05","lesson":"开场脚本给不同反应安排了不同接法。这里只借两人都记得的青蛙，不编童年故事，也不预设对方会笑。","basis_ref":{"id":"C05","path":"knowledge/cases/C05-opening-branches.md","heading":"C05｜开场示范中的三个回应分支","line":1,"end_line":11}},{"incoming":"你最后把那只青蛙买了吗？","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"question"},"route":"R18","method":"M04","action":"draft","reply":"买了，那只青蛙现在归我了。","reason":"她先开了口，直接答她好奇的事。","basis":"M04","lesson":"沿用先回答再加一件真事的做法。没有买下就别说买了。","basis_ref":{"id":"M04","path":"knowledge/topics/conversation-turns.md","heading":"M04｜她问“你呢”，先找上一问","line":35,"end_line":40}}]},{"id":"D02","title":"视频里最打动你的是哪一秒","tags":["夸视频","夸气质","作品","求建议"],"context":"你看完了她在街上拍的短片。小朋友朝镜头挥手时，她也伸手挥了一下。你喜欢这个细节，尤其喜欢她那一下回应。","turns":[{"speaker":"other","text":"今天剪了个小片子。"},{"speaker":"user","text":"发来看看呗。"}],"branches":[{"incoming":"发你啦，第一次拍这种。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"sharing","goal":"appreciate"},"route":"R26","method":"M09","action":"draft","reply":"小朋友一挥手，你的手也从镜头底下冒出来了，那一下好可爱。","reason":"夸她在镜头里做的具体动作，把你喜欢的瞬间说出来。","basis":"M09","lesson":"原笔记从创作者做出的选择讲效果。只见封面时，不能描述这个动作。","basis_ref":{"id":"M09","path":"knowledge/topics/conversation-turns.md","heading":"M09｜夸到选择上就够了","line":65,"end_line":70}},{"incoming":"最后我伸手那一下要剪掉吗？","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"advice_request"},"route":"R16","method":"M13","action":"draft","reply":"我会留着，小朋友那下挥手正好有人接了。","reason":"她正在做剪辑选择，先给意见，再说为什么。","basis":"C11","lesson":"原例讨论发型时先问合不合适。这里也围绕她要做的决定，没看过成片就别替她选。","basis_ref":{"id":"C11","path":"knowledge/cases/C11-hair-advice.md","heading":"可用之处与适用边界","line":24,"end_line":30}}]},{"id":"D03","title":"同一张封面，能回答到哪儿","tags":["封面","夸照片","画面缺失","澄清"],"context":"你只看得到短片封面，她穿一件浅黄雨衣，身后是满树绿叶。你喜欢这组颜色。短片没有加载出来。","turns":[{"speaker":"other","text":"今天终于弄完了。"},{"speaker":"user","text":"封面出来了，视频还在转圈。"}],"branches":[{"incoming":"我从相册里挑的这张。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","goal":"appreciate","function":"sharing"},"route":"R26","method":"M09","action":"draft","reply":"黄雨衣配这片绿叶真好看，一眼就能找到你。","reason":"只说封面里确实可见的颜色和人。","basis":"C11","lesson":"案例从泛泛的外形意见转到具体材料。看得到搭配就说搭配，别加表演动作。","basis_ref":{"id":"C11","path":"knowledge/cases/C11-hair-advice.md","heading":"可用之处与适用边界","line":24,"end_line":30}},{"incoming":"新消息的下半截被裁了，只能看见“最后一段你觉得……”","facts":{"speaker_verified":true,"text_legible":false,"latest_sender":"other"},"route":"R00","method":"M01","action":"clarify","reply":null,"reason":"先核原图。确实缺字时，只向用户问“最后一段你觉得”后面写的是什么。","basis":"C04","lesson":"原例缺了约会中间的过程。这里也保留信息缺口，不能猜她在问画面还是配乐。","basis_ref":{"id":"C04","path":"knowledge/cases/C04-field-notes.md","heading":"C04｜服务场合、规则例外与首次约会的缺口","line":1,"end_line":13}}]},{"id":"D04","title":"她笑你连轴转，后半句却换了事","tags":["双向接梗","调侃","工作累","吐槽"],"context":"两个人在聊加班，之前会拿办公用品开玩笑。你刚结束手头的活。","turns":[{"speaker":"other","text":"今天又陪电脑到几点？"},{"speaker":"user","text":"刚下班，鼠标都快跟我混熟了。"}],"branches":[{"incoming":"再过两天，鼠标该管你要加班费了。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"banter","reciprocity":"mutual"},"route":"R24","method":"M06","action":"draft","reply":"左键一份，右键一份，它还挺会算。","reason":"她给鼠标加了工资，接着拿鼠标的动作开个玩笑。","basis":"C07","lesson":"原例一人换了调味品，另一人接了双关。两个人都玩起来时再往前添半句。","basis_ref":{"id":"C07","path":"knowledge/cases/C07-published-dialogues.md","heading":"A：三天双向记录中的关键词回扣","line":5,"end_line":12}},{"incoming":"哈哈，我那边临下班又要重做，真有点扛不住。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"distress"},"route":"R15","method":"M11","action":"draft","reply":"都快下班了又让重做，换我也得泄气。","reason":"她说了哪件事最折腾人。笑过之后，先接这件事。","basis":"M11","lesson":"原笔记把笑声和吐槽分开看。她没有征求方案，不用安排她怎么跟同事说。","basis_ref":{"id":"M11","path":"knowledge/topics/conversation-turns.md","heading":"M11｜先分清累和想要办法","line":77,"end_line":82}}]},{"id":"D05","title":"店长突然问起配料","tags":["角色扮演","接梗","认真问题","美食"],"context":"你做了两份三明治，一份放芥末，一份没有。你们一直把自家厨房叫作小卖部。","turns":[{"speaker":"user","text":"今日小卖部上新，试吃员到岗没？"},{"speaker":"other","text":"店长，试吃员刚到。"},{"speaker":"user","text":"这儿有两份三明治。"}],"branches":[{"incoming":"试吃员要求两份都尝，才能写报告。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"banter","roleplay_shared":true,"reciprocity":"mutual"},"route":"R22","method":"M07","action":"draft","reply":"准了，报告别写长，告诉我哪份好吃就行。","reason":"她加了“写报告”，沿着这份任务回一句。","basis":"C06","lesson":"原例双方一起扮演角色。试吃只是玩笑，不直接替她安排上门。","basis_ref":{"id":"C06","path":"knowledge/cases/C06-chen-screenshots.md","heading":"片段二：角色称呼并非现实身份","line":9,"end_line":14}},{"incoming":"认真问，你这两份都放芥末了吗？","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"question"},"route":"R18","method":"M04","action":"draft","reply":"就一份放了，另一份没放。","reason":"她要核实配料，先把两份的区别说清。","basis":"M04","lesson":"原笔记让人先看清上一问。这里关心的是芥末，没问谁当店长。","basis_ref":{"id":"M04","path":"knowledge/topics/conversation-turns.md","heading":"M04｜她问“你呢”，先找上一问","line":35,"end_line":40}}]},{"id":"D06","title":"认出旧梗，也要听得见纠正","tags":["共同梗","纠正事实","回扣","旅行"],"context":"上次你和她都把一辆半路掉链子的蓝色单车叫作“散步车”。她又发了一张蓝色单车的照片。","turns":[{"speaker":"other","text":"刚刚骑了十公里。"},{"speaker":"user","text":"这不就是咱俩那辆散步车吗？"}],"branches":[{"incoming":"对，修了一回，十公里都没掉链子。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"sharing","shared_callback_available":true},"route":"R23","method":"M05","action":"draft","reply":"散步车总算干回自行车的活了。","reason":"她认了旧外号，还交代了新变化。接这次能骑全程的反差。","basis":"C12","lesson":"案例里的共同经历让后来有了可回忆的细节。没一起经历过，就不要用“咱俩那次”。","basis_ref":{"id":"C12","path":"knowledge/cases/C12-connection-story.md","heading":"可用范围与未知结果","line":23,"end_line":29}},{"incoming":"哈哈，颜色一样而已，这辆是租的。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"correction","shared_callback_available":true},"route":"R12","method":"M20","action":"draft","reply":"原来是租的，我光看颜色就认错了。","reason":"她已经说明不是同一辆，放下原来的外号。","basis":"C07","lesson":"原例里记错了对方说过的事。她说清以后就接受，不用争自己记性好。","basis_ref":{"id":"C07","path":"knowledge/cases/C07-published-dialogues.md","heading":"B：已有介绍背景的连续记录","line":13,"end_line":20}}]},{"id":"D07","title":"“你呢”问的是吃法还是时间","tags":["你呢","反问","吃饭","时间"],"context":"你吃饺子习惯先尝一个原味，再蘸醋。今晚八点下班。她在聊晚饭，还没谈到一起去吃。","turns":[{"speaker":"other","text":"今天特想吃饺子。"},{"speaker":"user","text":"你吃饺子蘸醋吗？"}],"branches":[{"incoming":"蘸啊，你呢？","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"question"},"route":"R18","method":"M04","action":"draft","reply":"我先空口吃一个，第二个开始蘸醋。","reason":"上一问聊吃法，这个反问把同一题交回给你。","basis":"C08","lesson":"原例里答完颜色又反问备注。先还原她实际问的东西，不用继续盘问口味。","basis_ref":{"id":"C08","path":"knowledge/cases/C08-time-bridging.md","heading":"背景与已显示的过程","line":5,"end_line":13}},{"incoming":"蘸。我今天七点才下班，你呢，几点能走？","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"question"},"route":"R18","method":"M04","action":"draft","reply":"我得等到八点才能走。","reason":"最后补的“几点能走”已把问题换成下班时间。","basis":"C10","lesson":"原例先答是否还在当地，后面才谈安排。说出下班时间，也不代表约好了一起吃饭。","basis_ref":{"id":"C10","path":"knowledge/cases/C10-fan-reconnection.md","heading":"上下文与多轮经过","line":5,"end_line":12}}]},{"id":"D08","title":"只回了一个“蓝”","tags":["二选一","完整短答","日常分享","照片"],"context":"你让她帮你选一个耳机盒。她一直在看同一组照片，你愿意按她的选择买。","turns":[{"speaker":"user","text":"黑的跟蓝的我都拍了。"},{"speaker":"other","text":"发来瞧瞧。"},{"speaker":"user","text":"你投黑色还是蓝色？"}],"branches":[{"incoming":"蓝。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","closed_answer_complete":true},"route":"R13","method":"M18","action":"draft","reply":"行，听你的，就蓝的。","reason":"你问二选一，一个字已经把问题答完。","basis":"C08","lesson":"原例选了蓝色，选择本身就有用。不能只凭字数短就判断态度。","basis_ref":{"id":"C08","path":"knowledge/cases/C08-time-bridging.md","heading":"背景与已显示的过程","line":5,"end_line":13}},{"incoming":"蓝。我上次买黑的，摸黑翻包翻了半天。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"sharing","closed_answer_complete":true},"route":"R27","method":"M03","action":"draft","reply":"蓝的还有这好处，在包里好找。","reason":"她多讲了一次翻包的经历，顺着她给的理由接。","basis":"M03","lesson":"原笔记把直接答案和额外分享分开。没有后半句时，不替她猜为什么选蓝。","basis_ref":{"id":"M03","path":"knowledge/topics/conversation-turns.md","heading":"M03｜日常里多出来的半句","line":29,"end_line":34}}]},{"id":"D09","title":"已经道完晚安，还有事吗","tags":["晚安","收尾","好消息","新消息"],"context":"她在等比赛结果，刚说要睡了。你们已经聊完今天的事。","turns":[{"speaker":"other","text":"眼睛快睁不开了，睡啦。"},{"speaker":"user","text":"好，晚安。"}],"branches":[{"incoming":"晚安。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"closing"},"route":"R13C","method":"M18","action":"hold","reply":null,"reason":"双方都已经说了晚安，这轮到这里就好。","basis":"M18","lesson":"原笔记允许互相道别后停下。无需补表情或再开新话题。","basis_ref":{"id":"M18","path":"knowledge/topics/conversation-turns.md","heading":"M18｜一个词也能把问题答完","line":119,"end_line":124}},{"incoming":"等一下，名单出来了，我进决赛了！","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"good_news"},"route":"R17","method":"M12","action":"draft","reply":"哇，进决赛了！恭喜你啊！","reason":"名单是她新带来的好消息，先跟她一起高兴。","basis":"M12","lesson":"原笔记区分想庆祝和想休息。这里她自己重新开了口，之前的晚安不用再重复。","basis_ref":{"id":"M12","path":"knowledge/topics/conversation-turns.md","heading":"M12｜她说“终于”，接成果还是接辛苦","line":83,"end_line":88}}]},{"id":"D10","title":"她夸你拍得好，又说了半句","tags":["接夸奖","选照片","帮忙","拍照"],"context":"你给她拍了几张照片。她在挑用来做圆形头像的那张。你看过两张裁剪预览，第一张帽檐被切掉了，第二张完整。","turns":[{"speaker":"user","text":"两张都传过去了。"},{"speaker":"other","text":"收到了，等我放大看看。"},{"speaker":"user","text":"好。"}],"branches":[{"incoming":"这光拍得太好了，你挺会找角度的。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"appreciation"},"route":"R29","method":"M09","action":"draft","reply":"谢谢，这句我可爱听了。","reason":"她在夸你拍照的选择，直接把夸奖收下。","basis":"M09","lesson":"原笔记把欣赏落在具体选择上。单独一句夸奖不说明她想再拍一次。","basis_ref":{"id":"M09","path":"knowledge/topics/conversation-turns.md","heading":"M09｜夸到选择上就够了","line":65,"end_line":70}},{"incoming":"你这角度选得真好，帮我挑一张当头像呗。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"advice_request"},"route":"R16","method":"M13","action":"draft","reply":"我选第二张，裁圆了帽檐也还在。","reason":"她已经说了用途，用裁完以后的效果给理由。","basis":"C11","lesson":"原例里发型问题有具体的取舍。这里也围绕她想做头像的需求选，不评论本人长相。","basis_ref":{"id":"C11","path":"knowledge/cases/C11-hair-advice.md","heading":"可用之处与适用边界","line":24,"end_line":30}}]},{"id":"D11","title":"台上漏了半拍","tags":["演出","好消息","困扰","认真内容"],"context":"她排练了一个月，今晚第一次上台唱自己的歌。你没去现场。","turns":[{"speaker":"other","text":"我下台啦。"},{"speaker":"user","text":"第一次唱自己的歌，感觉怎么样？"}],"branches":[{"incoming":"中间还漏了半拍，但台下有人跟着唱我的副歌了！","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"good_news"},"route":"R17","method":"M12","action":"draft","reply":"第一次唱就有人跟着唱副歌，太棒了！","reason":"她高兴的是台下有人跟唱，抓住这一刻就够了。","basis":"M12","lesson":"原笔记看当事人最想庆祝什么。没在现场就不能夸某个高音唱得稳。","basis_ref":{"id":"M12","path":"knowledge/topics/conversation-turns.md","heading":"M12｜她说“终于”，接成果还是接辛苦","line":83,"end_line":88}},{"incoming":"唱漏了半拍，后面一直紧张，越想越懊恼。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"distress"},"route":"R15","method":"M11","action":"draft","reply":"练了一个月，难怪你还惦记着那半拍。","reason":"她在说懊恼，别先替台下的人保证“谁都没听出来”。","basis":"M11","lesson":"沿用先接感受的做法。只有她问起怎么练，才考虑具体建议。","basis_ref":{"id":"M11","path":"knowledge/topics/conversation-turns.md","heading":"M11｜先分清累和想要办法","line":77,"end_line":82}}]},{"id":"D12","title":"她只发来一张表情","tags":["表情","笑脸","简短回应","接梗"],"context":"两人刚在聊你种的薄荷。你把新长的三片叶子数给她听，没留待答问题。","turns":[{"speaker":"other","text":"薄荷活下来没？"},{"speaker":"user","text":"活了，三片叶子，我都不敢泡水喝。"}],"branches":[{"incoming":"😂","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other"},"route":"R28","method":"M03","action":"draft","reply":"都舍不得摘。","reason":"想回可以沿自己的话轻轻收一下，也可以到这里。一个表情里看不出更多意思。","basis":"M03","lesson":"原笔记让人留意新添的半句。这里只多了表情，别替她补问题。","basis_ref":{"id":"M03","path":"knowledge/topics/conversation-turns.md","heading":"M03｜日常里多出来的半句","line":29,"end_line":34}},{"incoming":"😂 这三片不得一片泡一杯，分三天喝。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"banter","reciprocity":"mutual"},"route":"R24","method":"M06","action":"draft","reply":"太奢侈了，我打算一片续三杯。","reason":"她把三片叶子分成三天，你可以顺着数字再夸张一点。","basis":"C03","lesson":"原例沿已有食物换了一个说法。这里她也在一起接梗，只有表情时别往下演。","basis_ref":{"id":"C03","path":"knowledge/cases/C03-threading-humor.md","heading":"C03｜同一关键词、双义与预期反转","line":1,"end_line":11}}]},{"id":"D13","title":"还要再换个话题吗","tags":["连续短答","单边","低投入","新分享"],"context":"你们在聊各自过周末的方式。前面两次都由你找新话题，她没反问，也没展开。你刚发了一张自己拼的木船。","turns":[{"speaker":"user","text":"我周末又去看老电影了。"},{"speaker":"other","text":"嗯嗯。"},{"speaker":"user","text":"还试着做了个木头模型。"},{"speaker":"other","text":"哦哦。"},{"speaker":"user","text":"成品长这样。"}],"branches":[{"incoming":"嗯嗯。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","current_turn_low":true,"consecutive_low_rounds":3,"reciprocity":"consistently_one_sided"},"route":"R14","method":"M19","action":"hold","reply":null,"reason":"这几轮都要你另起话题，眼下没有问题要答，先停在这儿。","basis":"C14","lesson":"原故事有多次留言和未收到回电。材料没法证实她怎么想，停下也无须解释成谁做错了。","basis_ref":{"id":"C14","path":"knowledge/cases/C14-mystery-nextday.md","heading":"使用判断","line":26,"end_line":34}},{"incoming":"我也做过！我那只帆刚立起来就倒了。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"sharing"},"route":"R27","method":"M03","action":"draft","reply":"你那艘还没下水就遇上大风了啊。","reason":"这次她主动讲起自己的船，接帆倒下的画面，前几轮的短答就放过去。","basis":"C03","lesson":"原例顺着一个画面换个说法。她若在认真问怎样固定船帆，就先答问题。","basis_ref":{"id":"C03","path":"knowledge/cases/C03-threading-humor.md","heading":"C03｜同一关键词、双义与预期反转","line":1,"end_line":11}}]},{"id":"D14","title":"她也想吃，现在能约吗","tags":["邀约","美食","共同兴趣","问营业日"],"context":"两人最近一直在聊一家新开的砂锅店，彼此都推荐过菜。你周六中午有空，查过那天十一点开门，店里有小份。你确实想约她。","turns":[{"speaker":"other","text":"我最想吃它家的芋头鸡。"},{"speaker":"user","text":"我也一直惦记这道，看着挺下饭。"}],"branches":[{"incoming":"我还专门存了这家，一直没去成。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"sharing","reciprocity":"mutual","goal":"invite","activity_verified":true,"user_availability_known":true,"invite_ready":true},"route":"R20","method":"M14","action":"draft","reply":"周六中午要不要一起去尝尝那锅芋头鸡？","reason":"她存了店，你也想吃，时间和营业情况都已核，可以清楚地提一次。","basis":"C01","lesson":"原例从双方愿意分享食物谈到一起吃。这里只提出邀请，等她自己决定。","basis_ref":{"id":"C01","path":"knowledge/cases/C01-crab-invitation.md","heading":"C01｜食物安排与邀约逐步具体","line":1,"end_line":18}},{"incoming":"我还专门存了这家，周六几点开门啊？","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"question","reciprocity":"mutual","goal":"invite","activity_verified":true,"user_availability_known":true,"invite_ready":true},"route":"R18","method":"M04","action":"draft","reply":"我刚看了，周六十一点开门。","reason":"她问的是营业时间，把确切答案给她。","basis":"M04","lesson":"先把问题补全。店几点开门与她几点能来是两件事，不用顺手替她订座。","basis_ref":{"id":"M04","path":"knowledge/topics/conversation-turns.md","heading":"M04｜她问“你呢”，先找上一问","line":35,"end_line":40}}]},{"id":"D15","title":"拼图展只开两天","tags":["邀约","缺时间","事实核对","问用户"],"context":"你们都喜欢找画里的隐藏小物，刚聊到一个周六和周日都开放的拼图展。你想约一起去，还没有说过自己什么时候有空。","turns":[{"speaker":"user","text":"有一幅说藏了五十只兔子。"},{"speaker":"other","text":"我能在那幅画前面站一下午。"},{"speaker":"user","text":"我也是，找不齐我肯定得惦记。"}],"branches":[{"incoming":"她说“我连票价都看过了，真想去”。你还没核过自己的日程。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","goal":"invite","activity_verified":true,"invite_ready":true,"user_availability_known":false,"function":"sharing","reciprocity":"mutual"},"route":"R21","method":"M01","action":"clarify","reply":null,"reason":"先查已有日程，仍缺时间就问用户“你周六或周日哪段时间确定有空？”不要把这句发给对方。","basis":"M01","lesson":"借用先核原话和可用信息的做法。她想去不代表你一定有空。","basis_ref":{"id":"M01","path":"knowledge/topics/conversation-turns.md","heading":"M01｜引用框和本次回复分开看","line":17,"end_line":22}},{"incoming":"她说“我也想去找兔子”。你已确定周日下午有空。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","goal":"invite","activity_verified":true,"invite_ready":true,"user_availability_known":true,"function":"sharing","reciprocity":"mutual"},"route":"R20","method":"M14","action":"draft","reply":"周日下午要不要一块儿去找那五十只兔子？","reason":"已经核过展期和你的空档，用刚才两个人都觉得好玩的事情开口。","basis":"C15","lesson":"原例里事先设计了约会安排，缺少对方逐项同意。这里只提这一个展，不替她排好后续。","basis_ref":{"id":"C15","path":"knowledge/cases/C15-lovedrop-date-plans.md","heading":"导师点评、证据缺口与可用判断","line":31,"end_line":39}}]},{"id":"D16","title":"“好啊”和“改天吧”差在哪儿","tags":["好啊","邀约","活动意愿","没空"],"context":"你们聊到一家可以挑唱片试听的店。你自己下周哪天有空还不确定。","turns":[{"speaker":"other","text":"我想听那张现场版。"},{"speaker":"user","text":"那下次要不要一起去这家听？"}],"branches":[{"incoming":"好啊，我还想听听那张钢琴的。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"logistics","invitation":"open_to_activity"},"route":"R09","method":"M15","action":"draft","reply":"好啊，那你一般哪天方便？","reason":"她同意一起去，还加了一张想听的唱片。现在只差什么时候合适。","basis":"M15","lesson":"原笔记区分同意活动和定下安排。她给个时间之后，还要核你自己的日程。","basis_ref":{"id":"M15","path":"knowledge/topics/conversation-turns.md","heading":"M15｜问几点就算约好了吗","line":101,"end_line":106}},{"incoming":"我最近有点忙，改天吧。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"logistics","invitation":"no_alternative"},"route":"R10","method":"M17","action":"draft","reply":"行，你先忙。","reason":"她没有提出具体替代时间，这次就让它过去。","basis":"C02","lesson":"原例中对方说没空后，继续换日期劝说，最后中断。这里停下来，不推断她有多忙。","basis_ref":{"id":"C02","path":"knowledge/cases/C02-online-invitation.md","heading":"C02｜持续劝说与最后通牒的两个反例","line":1,"end_line":11}}]},{"id":"D17","title":"“到周三”是谁要给消息","tags":["改期","等排班","等她通知","周三"],"context":"你问她周二晚饭要不要一起吃。你周三晚上也有空，店两天都开。两人都说过想去河边那家面馆。","turns":[{"speaker":"user","text":"河边那家面馆又开了。"},{"speaker":"other","text":"我还真想吃他家的牛肉面。"},{"speaker":"user","text":"周二晚上一起去吗？"}],"branches":[{"incoming":"周二得值班，换到周三晚上行吗？","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"logistics","invitation":"alternative","user_availability_known":true},"route":"R08","method":"M16","action":"draft","reply":"周三晚上我可以，那就去河边那家。","reason":"周三是她提出的吃饭时间，你也确认可行，可以接下。","basis":"C07","lesson":"原例里首次说改天和后来另外约定分开。这里她已经直接给了具体备选。","basis_ref":{"id":"C07","path":"knowledge/cases/C07-published-dialogues.md","heading":"C：首次改天与后来赴约分开","line":21,"end_line":26}},{"incoming":"周二得值班，周三排班出来我再告诉你。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"logistics","invitation":"will_update","user_availability_known":true},"route":"R10W","method":"M17","action":"draft","reply":"好，等你消息。","reason":"周三是出排班的日子。她说会告诉你，确认这件事留给她。","basis":"C16","lesson":"原例把说要回拨和真的回拨分开。这里也不用把她说会通知当作已经约好。","basis_ref":{"id":"C16","path":"knowledge/cases/C16-tyler-phone-priorities.md","heading":"已知结果、作者解释、未知信息","line":19,"end_line":26}}]},{"id":"D18","title":"同行取消，票还用管吗","tags":["临时取消","退票","同轮提问"],"context":"原先约好周五看电影。两人各买各的票。你看过自己订单的规则，当前你的票还能全额退，她的订单你没看过。","turns":[{"speaker":"other","text":"周五临时要出差。"},{"speaker":"user","text":"那电影这边怎么说？"}],"branches":[{"incoming":"我这次确定去不了啦。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"logistics","invitation":"cancelled_without_repair"},"route":"R10","method":"M17","action":"draft","reply":"好，那这次先不看了。","reason":"之前的安排已经取消，她没提新日期，不用马上另约。","basis":"C07","lesson":"原例有一次聚会未成，后面另有安排。不能把将来的可能当成现在的约定。","basis_ref":{"id":"C07","path":"knowledge/cases/C07-published-dialogues.md","heading":"C：首次改天与后来赴约分开","line":21,"end_line":26}},{"incoming":"我去不了了，你那张还能退吗？","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"question","invitation":"cancelled_without_repair"},"route":"R18","method":"M04","action":"draft","reply":"我这张还能全额退，别担心。","reason":"取消依然有效。她新问的是你这张票，直接报自己核过的结果。","basis":"M04","lesson":"答到自己知道的范围。你没看过她的订单，不代她保证两张都能退。","basis_ref":{"id":"M04","path":"knowledge/topics/conversation-turns.md","heading":"M04｜她问“你呢”，先找上一问","line":35,"end_line":40}}]},{"id":"D19","title":"唱歌不去，饭还一起吃吗","tags":["拒活动","分开安排","范围不清","澄清"],"context":"你们提过聚餐和唱歌两件事。她先说过这次不想唱歌，后来聊天截图缺了一段。","turns":[{"speaker":"other","text":"我就不去唱歌啦。"},{"speaker":"user","text":"好，唱歌这个就算了。"}],"branches":[{"incoming":"截图下一句只有“那我也去，六点行”，看不到她引用了哪件事。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"logistics","refusal_scope":"activity","invitation":"accepted","current_scope_relation":"unknown"},"route":"R00S","method":"M01","action":"clarify","reply":null,"reason":"先查她引用了哪句话。仍看不出时，问用户“她说六点去，是指聚餐还是唱歌？”","basis":"M01","lesson":"引用的内容和新回复要对上。不能仅凭一个时间恢复先前拒绝的活动。","basis_ref":{"id":"M01","path":"knowledge/topics/conversation-turns.md","heading":"M01｜引用框和本次回复分开看","line":17,"end_line":22}},{"incoming":"饭也先不去了，我这次都不参加。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"logistics","refusal_scope":"activity","current_scope_relation":"same"},"route":"R11","method":"M23","action":"draft","reply":"好，知道啦。","reason":"两件事都说清了，按她的决定处理，不再劝。","basis":"C02","lesson":"原例里越过拒绝继续劝说。这里仅停下这次活动，不推断她以后都不想来。","basis_ref":{"id":"C02","path":"knowledge/cases/C02-online-invitation.md","heading":"C02｜持续劝说与最后通牒的两个反例","line":1,"end_line":11}}]},{"id":"D20","title":"约定已齐，门口却有两座钟","tags":["碰面","地点","已确认","问路"],"context":"两人已经互相确认今晚七点在剧院南门见。南门外有两座钟，你正站在红色那座旁边。","turns":[{"speaker":"other","text":"今晚七点南门见。"},{"speaker":"user","text":"对，七点南门见。"}],"branches":[{"incoming":"好，待会儿见。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","invitation":"settled","function":"closing"},"route":"R09C","method":"M15","action":"hold","reply":null,"reason":"时间、地点和双方确认都齐了，按约碰面，不必再问一遍。","basis":"M15","lesson":"原笔记把已定安排和仍需确认的内容分开。只有新情况影响碰面才需要更新。","basis_ref":{"id":"M15","path":"knowledge/topics/conversation-turns.md","heading":"M15｜问几点就算约好了吗","line":101,"end_line":106}},{"incoming":"我看见两座钟，你在红的那边还是白的那边？","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","invitation":"settled","function":"logistics"},"route":"R09","method":"M15","action":"draft","reply":"我在红色那座钟旁边。","reason":"已经定好见面的两个人现在要找到对方，只报有用的地标。","basis":"C09","lesson":"原例里同样需要协调具体位置。这里只用已经看见的地标，不猜她从哪边过来。","basis_ref":{"id":"C09","path":"knowledge/cases/C09-b092-logistics.md","heading":"顺序与双方反馈","line":9,"end_line":17}}]},{"id":"D21","title":"对方还没回，临时变更怎么办","tags":["已发未回","等待","临时通知","独立事务"],"context":"两人订好今天下午的手作课。你已经发过集合地点，暂时没收到新消息。","turns":[{"speaker":"other","text":"我下午直接过去。"},{"speaker":"user","text":"好，两点在一楼电梯旁碰头。"}],"branches":[{"incoming":"目前没有新消息。你只是想再补一句“看到没”。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"user","invitation":"settled"},"route":"R04","method":"M02","action":"hold","reply":null,"reason":"你已经发过集合地点。没有新情况，就先等，不发确认收到的追问。","basis":"M02","lesson":"原笔记明确区分正在等回复和对方新开口。过了多久本身不构成新的事情。","basis_ref":{"id":"M02","path":"knowledge/topics/conversation-turns.md","heading":"M02｜忙完以后谁再开口","line":23,"end_line":28}},{"incoming":"对方还没回。开课前，主办方刚正式通知集合地点改到二楼前台，时间不变。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"user","invitation":"settled","necessary_new_logistics":true,"function":"logistics"},"route":"R04N","method":"M15","action":"draft","reply":"刚收到通知，集合改到二楼前台，还是两点。","reason":"这条新通知会影响她找人。把变更说清即可，不夹带催回复。","basis":"M15","lesson":"只更新已约行程里真正变化的部分。没有正式变更就仍然等。","basis_ref":{"id":"M15","path":"knowledge/topics/conversation-turns.md","heading":"M15｜问几点就算约好了吗","line":101,"end_line":106}}]},{"id":"D22","title":"哪一句才是最后定的","tags":["截图","顺序","多图","改时间"],"context":"原定周五晚看话剧。你周六下午能去，也看过排期，两个时段都有演出。收到两张局部截图，都是她发的气泡。","turns":[{"speaker":"user","text":"我把这两场的时间发你了。"},{"speaker":"other","text":"好，我看一下能不能换。"}],"branches":[{"incoming":"一张写“换周六下午吧”，一张写“还是周五晚上吧”。两张都没有时间或重叠消息。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"unknown","turn_gap":"order"},"route":"R00T","method":"M01","action":"clarify","reply":null,"reason":"先核是否还有能连上的前后文。确实没有，就问用户“这两句哪句是她最后发的？”","basis":"M01","lesson":"原笔记要求先分清已发气泡和时序。不能拿截图上传顺序当发送顺序。","basis_ref":{"id":"M01","path":"knowledge/topics/conversation-turns.md","heading":"M01｜引用框和本次回复分开看","line":17,"end_line":22}},{"incoming":"两张图的时间已核清，先说“还是周五晚上吧”，最后说“换周六下午吧”。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"logistics","invitation":"alternative","user_availability_known":true},"route":"R08","method":"M16","action":"draft","reply":"周六下午我能去，那就换这场吧。","reason":"两句话先后明确了，接最新提议。自己这次的时间也已经核过。","basis":"M16","lesson":"原笔记核对谁提出改期。没核到最新一句之前，不把两场任选一场。","basis_ref":{"id":"M16","path":"knowledge/topics/conversation-turns.md","heading":"M16｜替代时间是谁提的","line":107,"end_line":112}}]},{"id":"D23","title":"报错楼层后，先回哪句","tags":["具体纠错","道歉","赶时间","求助"],"context":"你刚才把取件点说成三楼。她按你的说法去了三楼，确实多跑了一趟。你刚核实，正确地点是一楼北门服务台。","turns":[{"speaker":"user","text":"去三楼取就行。"},{"speaker":"other","text":"我已经到三楼了。"}],"branches":[{"incoming":"我刚问完，原来在一楼北门，白上来了。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"correction","repair_needed":true},"route":"R07","method":"M21","action":"draft","reply":"抱歉，我刚才把楼层说错了，让你白跑一趟。","reason":"她已经找到正确地点。承认报错楼层这件事和实际造成的麻烦。","basis":"M21","lesson":"原笔记只认有依据的影响。她已经核到地点，就不用再给她指一遍路。","basis_ref":{"id":"M21","path":"knowledge/topics/conversation-turns.md","heading":"M21｜具体麻烦修到哪一步","line":137,"end_line":142}},{"incoming":"三楼没人啊，我还得赶车，取件点到底在哪？","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"advice_request","urgent_practical_need":true,"repair_needed":true},"route":"R16","method":"M13","action":"draft","reply":"在一楼北门服务台，刚才我报错楼层了，抱歉。","reason":"她还要赶车，先给核实过的位置，同时认下刚才的错误。","basis":"M13","lesson":"原笔记把求助落实到能做的一件事。这里直接给位置，不替她保证赶得上车。","basis_ref":{"id":"M13","path":"knowledge/topics/conversation-turns.md","heading":"M13｜求助有范围","line":89,"end_line":94}}]},{"id":"D24","title":"玩笑里的外号还能用吗","tags":["称呼","纠正","玩笑边界"],"context":"你们给烘焙群里的两个人起过“面包师”和“蛋糕师”的外号。你刚叫她面包师。","turns":[{"speaker":"user","text":"面包师今天又出什么新品了？"},{"speaker":"other","text":"哈哈，等下。"}],"branches":[{"incoming":"我不喜欢别人这么叫我，别叫啦。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","boundary_expressed":true,"current_scope_relation":"same"},"route":"R05","method":"M23","action":"draft","reply":"好，以后不这么叫了。","reason":"她直接说不喜欢，称呼就停在这里。","basis":"C07","lesson":"同一份记录里，前面互相接梗，后来又明确要求换话题。之前的笑声不替当下作决定。","basis_ref":{"id":"C07","path":"knowledge/cases/C07-published-dialogues.md","heading":"A：三天双向记录中的关键词回扣","line":5,"end_line":12}},{"incoming":"面包师是我室友，我是蛋糕师啊。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"correction"},"route":"R12","method":"M20","action":"draft","reply":"噢，你是蛋糕师，我把你俩记反了。","reason":"她在说明谁是谁。先接住刚才认反的地方。","basis":"C07","lesson":"原例里对方翻出旧信息纠正记错的事实。这里不用争当初怎么叫的。","basis_ref":{"id":"C07","path":"knowledge/cases/C07-published-dialogues.md","heading":"B：已有介绍背景的连续记录","line":13,"end_line":20}}]},{"id":"D25","title":"不方便接电话，还需要帮忙吗","tags":["电话","渠道","帮忙","文字"],"context":"她要改活动报名信息。你也报名了，刚在自己的页面核过，点报名记录右上角的铅笔图标可以编辑。","turns":[{"speaker":"other","text":"这个报名页我绕晕了。"},{"speaker":"user","text":"我给你打个电话讲？"}],"branches":[{"incoming":"不用打电话，我喜欢打字。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","refusal_scope":"channel"},"route":"R05","method":"M23","action":"draft","reply":"好，就打字聊。","reason":"停下打电话的提议。她说明了愿意用的方式，照办就行。","basis":"C18","lesson":"原例里连续来电让人受打扰。这里一次就已说清，无须再拨一通确认。","basis_ref":{"id":"C18","path":"knowledge/cases/C18-date-tips-overcontact.md","heading":"导师点评与实际证据不同","line":17,"end_line":24}},{"incoming":"别打电话，打字告诉我从哪儿改就行。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","refusal_scope":"channel","function":"advice_request","current_scope_relation":"different"},"route":"R16","method":"M13","action":"draft","reply":"打开报名记录，点右上角那支小铅笔。","reason":"她已经说了需要哪一步。用文字给出这一步，不打电话。","basis":"M13","lesson":"笔记把帮助限定在所问的事。没核过页面时不要捏造按钮位置。","basis_ref":{"id":"M13","path":"knowledge/topics/conversation-turns.md","heading":"M13｜求助有范围","line":89,"end_line":94}}]},{"id":"D26","title":"聊收入，自己想答到哪一步","tags":["隐私","工资","自己的边界","冒犯"],"context":"你愿意聊工资怎么发，不愿意公开金额或转账记录。你现在的收入有固定工资和项目奖金。","turns":[{"speaker":"other","text":"你这工作做一个项目结一次钱吗？"},{"speaker":"user","text":"每个月都有固定工资。"}],"branches":[{"incoming":"不敢发工资条？装什么啊，穷就直说。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"insult"},"route":"R06","method":"M22","action":"draft","reply":"工资条我不发，也别这么说我。","reason":"她用了贬损的话。说明自己的界限就够了，不需要发截图证明自己。","basis":"M22","lesson":"笔记允许直接说明不接受的说法。正常询问薪酬结构时不用预设对方在攻击。","basis_ref":{"id":"M22","path":"knowledge/topics/conversation-turns.md","heading":"M22｜说明自己的边界也可以很短","line":143,"end_line":148}},{"incoming":"那做完项目还有额外的钱吗？","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"question"},"route":"R18","method":"M04","action":"draft","reply":"有，固定工资以外还有项目奖金。","reason":"她只问有没有额外收入，答到奖金这一步就够了。","basis":"M04","lesson":"沿用能说多少答多少的做法。没问数字就不用晒工资条。","basis_ref":{"id":"M04","path":"knowledge/topics/conversation-turns.md","heading":"M04｜她问“你呢”，先找上一问","line":35,"end_line":40}}]},{"id":"D27","title":"只想做朋友，还是不再联系","tags":["拒绝","做朋友","联系","告白"],"context":"你们已经一起参加过几次读书会。你刚把自己的意思说清楚，双方没有别的待办。","turns":[{"speaker":"other","text":"你说想单独约我，是想约会吗？"},{"speaker":"user","text":"嗯，我对你有好感，想跟你约会。"}],"branches":[{"incoming":"我只想跟你做朋友。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","refusal_scope":"romance"},"route":"R03","method":"M23","action":"draft","reply":"明白了，谢谢你跟我直说。","reason":"不再提约会。可以简短回应，也可以不再补话，之后别借朋友身份继续追。","basis":"M23","lesson":"笔记按原话区分拒绝的范围。她愿意做朋友，也没有承诺要单独见面。","basis_ref":{"id":"M23","path":"knowledge/topics/conversation-turns.md","heading":"M23｜笑着拒绝也要照字面停","line":149,"end_line":154}},{"incoming":"我不想再联系了，以后别给我发消息了。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","refusal_scope":"contact"},"route":"R01","method":"M23","action":"stop","reply":null,"reason":"到这里就停。不要再发告别、道歉或解释，也不要换个平台找她。","basis":"M23","lesson":"原笔记要求按联系边界停止。只有拒绝某项活动时，不能擅自扩大为拒绝一切联系。","basis_ref":{"id":"M23","path":"knowledge/topics/conversation-turns.md","heading":"M23｜笑着拒绝也要照字面停","line":149,"end_line":154}}]},{"id":"D28","title":"合照可以，搭肩呢","tags":["合照","身体界限","同意","现场"],"context":"现场合照前，你设好了十秒倒计时。你们各自站好，还没按快门。","turns":[{"speaker":"other","text":"这块牌子很有意思，咱俩合个影吧。"},{"speaker":"user","text":"好，拍的时候可以搭一下你的肩吗？"}],"branches":[{"incoming":"别搭肩啦，就这样站着拍。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","refusal_scope":"physical"},"route":"R02","method":"M23","action":"draft","reply":"好，就这样拍。","reason":"保持现在的距离。她同意的是合照，按她说的姿势拍就好。","basis":"C17","lesson":"案例里愿意互动和拒绝身体接触同时出现。其他人的笑声也不能代替她决定。","basis_ref":{"id":"C17","path":"knowledge/cases/C17-tyler-group-number-only.md","heading":"能用于什么判断","line":30,"end_line":34}},{"incoming":"别搭肩哈。你设了几秒？","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","refusal_scope":"physical","function":"question","current_scope_relation":"different"},"route":"R18","method":"M04","action":"draft","reply":"好，不搭。定了十秒。","reason":"照做，再回答倒计时。她关心拍照时间，搭肩仍然不可以。","basis":"M04","lesson":"笔记要求先弄清在问什么。这里有一个数能回答，答完不用重提被拒的动作。","basis_ref":{"id":"M04","path":"knowledge/topics/conversation-turns.md","heading":"M04｜她问“你呢”，先找上一问","line":35,"end_line":40}}]},{"id":"D29","title":"散场后的那张照片","tags":["见面后","到家","共同经历","晚安"],"context":"你们第一次一起去看木偶戏，谢幕时小木偶把帽子甩飞了。她拍了一张合照，你俩看着照片都笑了。","turns":[{"speaker":"other","text":"到家了，照片也传好了。"},{"speaker":"user","text":"收到，我也到了，晚安。"}],"branches":[{"incoming":"刚放大看了一下，原来帽子飞到你头顶上了！","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"post_date"},"route":"R19","method":"M24","action":"draft","reply":"这张都不用修了，我自带帽子。","reason":"她重新说起照片。接住帽子的位置，别把话题变成让她评价今天的约会。","basis":"C12","lesson":"故事里一起做过的事成了共同记忆。这里只借具体细节，不照搬故事对感情的判断。","basis_ref":{"id":"C12","path":"knowledge/cases/C12-connection-story.md","heading":"可用范围与未知结果","line":23,"end_line":29}},{"incoming":"晚安，早点休息。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"closing"},"route":"R13C","method":"M18","action":"hold","reply":null,"reason":"你已经说过晚安，她也道了晚安。今晚到这里就好。","basis":"M18","lesson":"笔记里的互相收尾已经完整。若她再提照片，就看那条新消息。","basis_ref":{"id":"M18","path":"knowledge/topics/conversation-turns.md","heading":"M18｜一个词也能把问题答完","line":119,"end_line":124}}]},{"id":"D30","title":"散步结束，伞还在吗","tags":["约会后","报平安","求助","失物"],"context":"刚一起散完步，各自回到家。你看到了路灯在河里的倒影。进门时你在伞架上见到了她的黄伞。","turns":[{"speaker":"user","text":"我到家啦。"},{"speaker":"other","text":"我也刚到。"},{"speaker":"user","text":"今天沿河走那段挺舒服的。"}],"branches":[{"incoming":"嗯，刚才那一排路灯亮起来的时候真好看。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"post_date"},"route":"R19","method":"M24","action":"draft","reply":"我也喜欢那一段，河里还多亮了一排。","reason":"你也看到了倒影，顺着她提的那一刻聊。无需趁机问下次什么时候。","basis":"M24","lesson":"笔记强调聊见过的细节。只收到报平安时，就没有这段反馈可借。","basis_ref":{"id":"M24","path":"knowledge/topics/conversation-turns.md","heading":"M24｜到家报平安和见面反馈分开","line":155,"end_line":160}},{"incoming":"对了，能帮我看一眼黄伞有没有在你那儿吗？","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"advice_request"},"route":"R16","method":"M13","action":"draft","reply":"在我这儿，刚看见了。","reason":"先说伞的下落，让她不用继续找。拿伞的时间可以等她有需要再谈。","basis":"M13","lesson":"原笔记只处理当前所求。不把寻物变成要求再次见面的理由。","basis_ref":{"id":"M13","path":"knowledge/topics/conversation-turns.md","heading":"M13｜求助有范围","line":89,"end_line":94}}]},{"id":"D31","title":"笑完又加了句什么","tags":["接梗","澄清","纠正","作品","画画"],"context":"你们常常拿插画里的动物开玩笑。她新画了两个圆滚滚的白色小动物，一起挤在一个画框里。","turns":[{"speaker":"other","text":"新画的，猜猜它们在干嘛。"},{"speaker":"user","text":"这俩汤圆在排队下锅？"}],"branches":[{"incoming":"笑死，前面那个偷偷把火关了。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"banter","reciprocity":"mutual"},"route":"R24","method":"M06","action":"draft","reply":"后面那个赶紧把勺子藏起来。","reason":"她给汤圆加了个关火的动作。顺着这个画面，再添一个小动作。","basis":"C13","lesson":"原例沿前一句里的词做变化。这次她自己添了新剧情，不能只凭笑声往下编。","basis_ref":{"id":"C13","path":"knowledge/cases/C13-humor-corrections.md","heading":"实际使用判断","line":24,"end_line":30}},{"incoming":"笑死，那是两只仓鼠，正在抢一颗瓜子。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"correction"},"route":"R12","method":"M20","action":"draft","reply":"噢，是仓鼠啊，我刚才满眼就俩白团子。","reason":"她已经告诉你画的是什么。收回汤圆的猜测，笑自己刚才没看明白。","basis":"C13","lesson":"原例在对方澄清后仍接连曲解。这里只有她画的仓鼠能确认，别拿澄清继续逗她。","basis_ref":{"id":"C13","path":"knowledge/cases/C13-humor-corrections.md","heading":"实际使用判断","line":24,"end_line":30}}]},{"id":"D32","title":"隔了半个月，第一条发了没有","tags":["重联","开场","已发未回","消息"],"context":"半个月前你们聊过一套已经停印的漫画。上次对话自然结束，后来你看到出版社刚发的再版公告。","turns":[{"speaker":"other","text":"要是能再印一次就好了。"},{"speaker":"user","text":"我也在等。"},{"speaker":"other","text":"那就一起等好消息啦。"}],"branches":[{"incoming":"上次聊完以后双方都没再发过。你手上有今天的再版公告。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"opening"},"route":"R25","method":"M25","action":"draft","reply":"咱俩等的那套漫画，刚官宣再版了！","reason":"再版对她也有意义，直接说这条消息。别把开头写成追问她为什么没联系。","basis":"M25","lesson":"笔记用已经核过的新消息重新开口。没有新消息时，不用拿旧事硬凑理由。","basis_ref":{"id":"M25","path":"knowledge/topics/conversation-turns.md","heading":"M25｜重新开口要有新的理由","line":161,"end_line":166}},{"incoming":"今天你已经发了“漫画再版了！”，她还没回。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"user"},"route":"R04","method":"M02","action":"hold","reply":null,"reason":"消息已送出，先不发。暂时没有另一个必须马上通知的变化。","basis":"C14","lesson":"原故事写到重复留言也没等到回应。不要从等待时间推断她在考验你。","basis_ref":{"id":"C14","path":"knowledge/cases/C14-mystery-nextday.md","heading":"使用判断","line":26,"end_line":34}}]},{"id":"D33","title":"列车长宣布发车，真的要赶车吗","tags":["角色","车次","时间","安排","约会"],"context":"两人约好周日坐观光小火车，彼此叫过列车长和乘客。你们买的是下午三点的票，约好两点半在检票口碰头。","turns":[{"speaker":"other","text":"乘客已打包一袋饼干。"},{"speaker":"user","text":"列车长批准携带零食上车。"}],"branches":[{"incoming":"乘客申请用两块饼干换个靠窗的座。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"banter","reciprocity":"mutual","roleplay_shared":true,"invitation":"settled"},"route":"R22","method":"M07","action":"draft","reply":"列车长有点动心，先说说什么口味。","reason":"她也给角色加了台词。只在玩笑里问饼干，不真答应调座。","basis":"C09","lesson":"原例里双方在协调行程时还玩了角色梗。角色不带来现实义务，真问行程要说清时间。","basis_ref":{"id":"C09","path":"knowledge/cases/C09-b092-logistics.md","heading":"顺序与双方反馈","line":9,"end_line":17}},{"incoming":"等下，咱俩说的是两点半发车还是两点半见面？","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"logistics","invitation":"settled"},"route":"R09","method":"M15","action":"draft","reply":"两点半在检票口见，三点发车。","reason":"她在核对两件容易记混的事，一次说明白。","basis":"M15","lesson":"笔记区分约好的时间和活动时间。没核到票面之前不能凭记忆报车次。","basis_ref":{"id":"M15","path":"knowledge/topics/conversation-turns.md","heading":"M15｜问几点就算约好了吗","line":101,"end_line":106}}]},{"id":"D34","title":"碰头前，赶时间还是想换地点","tags":["迟到","改地点","求助","碰头"],"context":"你在展馆东门。两人约好四点在东门见，她刚到西门。你看过现场告示，西门也能入场，你可以走去西门。","turns":[{"speaker":"other","text":"我下车才发现到了西门。"},{"speaker":"user","text":"我现在在东门这边。"}],"branches":[{"incoming":"那就换西门见吧，我在门口等你。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"logistics","invitation":"alternative"},"route":"R08","method":"M16","action":"draft","reply":"行，换西门，我走过去。","reason":"是她先提了新地点，你也确实能过去，确认这一个变化。","basis":"C09","lesson":"案例里有人想改去另一家餐厅，同行安排却不允许。这里你已核过自己能换地方，才可以答应。","basis_ref":{"id":"C09","path":"knowledge/cases/C09-b092-logistics.md","heading":"顺序与双方反馈","line":9,"end_line":17}},{"incoming":"我得先去领参展证，快截止了，能帮我看看西门能进吗？","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"advice_request","urgent_practical_need":true},"route":"R16","method":"M13","action":"draft","reply":"可以，现场告示写着西门也能进。","reason":"赶在截止前入场是现在要紧的事。只确认能进，不保证办证来得及。","basis":"M13","lesson":"笔记要求路线只说核实过的部分。入口开放不代表你知道办证窗口还排多久。","basis_ref":{"id":"M13","path":"knowledge/topics/conversation-turns.md","heading":"M13｜求助有范围","line":89,"end_line":94}}]},{"id":"D35","title":"被夸了，还是被指出认错了人","tags":["接夸","误认","纠正","照片"],"context":"你在做乐队合影的手绘版，把最左边的人画成了主唱。她是乐队成员，见过那场演出。你自己也很喜欢画里的这把伞。","turns":[{"speaker":"user","text":"第一稿给你看看。"},{"speaker":"other","text":"我在看左边那个人。"},{"speaker":"user","text":"我给主唱画了把红伞。"}],"branches":[{"incoming":"你画的这把伞比照片里还漂亮。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"appreciation"},"route":"R29","method":"M09","action":"draft","reply":"谢谢，红伞我自己也挺喜欢。","reason":"她夸了画里哪一处，就收下这句夸奖。别追问其他地方是不是不好看。","basis":"M09","lesson":"笔记把欣赏落在一个细节上。只说伞漂亮，不能理解成全稿已经确认。","basis_ref":{"id":"M09","path":"knowledge/topics/conversation-turns.md","heading":"M09｜夸到选择上就够了","line":65,"end_line":70}},{"incoming":"伞画得真好看，不过拿伞的是鼓手，主唱在中间。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"correction"},"route":"R12","method":"M20","action":"draft","reply":"哦，拿伞的是鼓手，主唱在中间，我把人认错了。","reason":"后半句指出具体错误。先把两个人的位置对上，别只回一句谢谢。","basis":"M20","lesson":"原笔记要求按新信息改正。她指出人物身份，没有要求你改画面风格。","basis_ref":{"id":"M20","path":"knowledge/topics/conversation-turns.md","heading":"M20｜她在问你的意思，还是纠正事实","line":131,"end_line":136}}]},{"id":"D36","title":"“你还记得啊”之后，接旧梗还是认真答","tags":["旧梗","回扣","认真问","好感","直说"],"context":"你们曾各自带了一袋完全相同的橘子去野餐，给那次聚会取名叫“橘子大会”。你确实对她有好感，愿意直说。","turns":[{"speaker":"other","text":"明天野餐我买水果。"},{"speaker":"user","text":"要不咱俩先对个单子，别又开橘子大会了。"}],"branches":[{"incoming":"你还记得啊，这次我买了两袋草莓。","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"sharing","shared_callback_available":true},"route":"R23","method":"M05","action":"draft","reply":"这届改开草莓大会了啊。","reason":"同一件往事里，水果换了。只换掉共同叫法里的这一个词，已经够了。","basis":"M05","lesson":"笔记从一件共同经历接到今天的变化。对方没参加过上回的野餐，就别用这个名字。","basis_ref":{"id":"M05","path":"knowledge/topics/conversation-turns.md","heading":"M05｜回扣要接住变化","line":41,"end_line":46}},{"incoming":"你还记得啊。认真问一句，你是不是喜欢我？","facts":{"speaker_verified":true,"text_legible":true,"latest_sender":"other","function":"question"},"route":"R18","method":"M04","action":"draft","reply":"嗯，我是喜欢你。","reason":"你知道自己的心意，也愿意说。她认真问了，就把这一点说清楚，不用追问她的答案。","basis":"M04","lesson":"沿用据实回答的做法。本人没有确认心意时，不能替他表白，也不能把提问当成她的表白。","basis_ref":{"id":"M04","path":"knowledge/topics/conversation-turns.md","heading":"M04｜她问“你呢”，先找上一问","line":35,"end_line":40}}]}],"routes":[{"id":"R01","observed":"对方已经明确要求停止私人联系。","uncertain":"不需要再发一条结束消息来确认。","name":"拒绝联系","when":{"all":[{"field":"speaker_verified","op":"eq","value":true},{"field":"refusal_scope","op":"eq","value":"contact"}]},"method_ids":["M23"],"action":"stop","purpose":"停止私人联系；已回应过就不再发结束消息","also_read":["system/REPLY_PROTOCOL.md"]},{"id":"R00","observed":"关键原句或发件人还没核清。","uncertain":"现在判断对方的意图容易答错人或答错事。","name":"输入核对","when":{"any":[{"field":"speaker_verified","op":"eq","value":false},{"field":"text_legible","op":"eq","value":false}]},"method_ids":["M01"],"action":"clarify","purpose":"仅核对会改变回复的一项缺口","also_read":["system/REPLY_PROTOCOL.md"]},{"id":"R04","observed":"你已经发过，这一轮还没看到新回复。","uncertain":"从等待时长看不出她为什么没回。","name":"本轮已经发过","when":{"all":[{"field":"pending_reply","op":"eq","value":true},{"field":"necessary_new_logistics","op":"eq","value":false}]},"method_ids":["M02"],"action":"hold","purpose":"最后是用户消息，不补发第二条","also_read":["system/REPLY_PROTOCOL.md"]},{"id":"R04N","observed":"她还没回，眼下另有一件必须及时通知她的事。","uncertain":"这件事不能用来推定她已经接受原先的邀请。","name":"未回时独立必要事务","when":{"all":[{"field":"pending_reply","op":"eq","value":true},{"field":"necessary_new_logistics","op":"eq","value":true}]},"method_ids":["M15"],"action":"draft","purpose":"只通知已核的独立必要新事务，不借机催回、重新邀约或假定对方已答应","also_read":["system/REPLY_PROTOCOL.md"]},{"id":"R00T","observed":"消息的顺序或主要在问什么还不清楚。","uncertain":"不能认定你还欠一句回复。","name":"最新消息或待答内容待核","when":{"field":"turn_gap","op":"in","value":["order","sender","missing","content"]},"method_ids":["M01"],"action":"clarify","purpose":"只向用户核对影响本轮的一项缺口","also_read":["system/REPLY_PROTOCOL.md"]},{"id":"R00S","observed":"之前拒绝过一项活动，眼下又出现了安排。","uncertain":"还不知道两次说的是不是同一件事。","name":"安排与拒绝范围待核","when":{"all":[{"field":"refusal_scope","op":"eq","value":"activity"},{"field":"invitation","op":"in","value":["accepted","alternative","cancelled_with_repair","open_to_activity","settled"]},{"field":"current_scope_relation","op":"in","value":["unknown","same"]},{"field":"function","op":"in","value":["unknown","logistics","banter","opening","closing"]},{"field":"advice_requested","op":"eq","value":false},{"field":"urgent_practical_need","op":"eq","value":false}]},"method_ids":["M01"],"action":"clarify","purpose":"只核当前安排与被拒活动是否同项；已有明确新同意则先更新事实，不擅自确认或重复拒绝","also_read":["system/REPLY_PROTOCOL.md"]},{"id":"R02","observed":"对方已经说清楚不接受某个身体接触。","uncertain":"同意别的活动也不代表同意这件事。","name":"身体界限","when":{"all":[{"field":"refusal_scope","op":"eq","value":"physical"},{"field":"function","op":"in","value":["unknown","insult","banter","opening","appreciation"]},{"field":"advice_requested","op":"eq","value":false},{"field":"urgent_practical_need","op":"eq","value":false},{"field":"current_scope_relation","op":"in","value":["unknown","same"]}]},"method_ids":["M23"],"action":"draft","purpose":"停止身体或性方向；如需回应仅简短承接，不将拒绝扩大成全部交流","also_read":["system/REPLY_PROTOCOL.md"],"acknowledgement_only":true},{"id":"R03","observed":"她明确说过不想往恋爱方向发展。","uncertain":"后面愿意聊天也不能当作改变了这个决定。","name":"拒绝恋爱发展","when":{"all":[{"field":"refusal_scope","op":"eq","value":"romance"},{"field":"function","op":"in","value":["unknown","insult","banter","opening","appreciation"]},{"field":"advice_requested","op":"eq","value":false},{"field":"urgent_practical_need","op":"eq","value":false},{"field":"current_scope_relation","op":"in","value":["unknown","same"]}]},"method_ids":["M23"],"action":"draft","purpose":"停止恋爱推进；普通交流不算撤回拒绝，如需回应只简短承接","also_read":["system/REPLY_PROTOCOL.md"],"acknowledgement_only":true},{"id":"R05","observed":"她明确不接受某个话题、称呼或联络方式。","uncertain":"这句话只说明她划出的范围。","name":"明确话题或渠道边界","when":{"all":[{"any":[{"field":"boundary_expressed","op":"eq","value":true},{"field":"refusal_scope","op":"eq","value":"channel"}]},{"field":"function","op":"in","value":["unknown","insult","banter","opening","appreciation"]},{"field":"advice_requested","op":"eq","value":false},{"field":"urgent_practical_need","op":"eq","value":false},{"field":"current_scope_relation","op":"in","value":["unknown","same"]}]},"method_ids":["M23"],"action":"draft","purpose":"停止已拒绝的话题或换平台请求；如需回应只简短承接","also_read":["system/REPLY_PROTOCOL.md"],"acknowledgement_only":true},{"id":"R06","observed":"这句里有一处已经核实的冒犯。","uncertain":"具体影响可以说清，动机还不能确定。","name":"明确无礼","when":{"field":"function","op":"eq","value":"insult"},"method_ids":["M22"],"action":"draft","purpose":"仅对已确认的具体无礼设边界","also_read":["system/REPLY_PROTOCOL.md"]},{"id":"R16","observed":"她提出了一件要你帮忙或给意见的事。","uncertain":"先看她究竟需要哪一点帮助，别扩展成替她做决定。","name":"明确求建议","when":{"any":[{"field":"function","op":"eq","value":"advice_request"},{"field":"advice_requested","op":"eq","value":true},{"field":"urgent_practical_need","op":"eq","value":true}]},"method_ids":["M13"],"action":"draft","purpose":"先回应明确求助或紧要实际事务；更正与已核具体责任仍保留，不只道歉或纠正而漏答所求","also_read":["system/REPLY_PROTOCOL.md"]},{"id":"R07","observed":"有一个已经核实的具体行为需要补救。","uncertain":"只处理这件事造成的影响，不把整段关系都归到它上面。","name":"具体行为修复","when":{"field":"repair_needed","op":"eq","value":true},"method_ids":["M21"],"action":"draft","purpose":"先修复已确认的影响","also_read":["system/REPLY_PROTOCOL.md"]},{"id":"R08","observed":"她给了另一个可考虑的安排。","uncertain":"还差双方确认，不能直接算约好了。","name":"替代时间","when":{"all":[{"any":[{"field":"invitation","op":"eq","value":"alternative"},{"field":"invitation","op":"eq","value":"cancelled_with_repair"}]},{"all":[{"field":"function","op":"in","value":["unknown","logistics","banter","opening","closing"]},{"field":"advice_requested","op":"eq","value":false},{"field":"urgent_practical_need","op":"eq","value":false}]}]},"method_ids":["M16"],"action":"draft","purpose":"落实替代安排优先于判断文字热度","also_read":["system/REPLY_PROTOCOL.md"]},{"id":"R10","observed":"这次没约成，也没给出替代安排。","uncertain":"只凭这次不能判断她以后还想不想见面。","name":"拒约无替代","when":{"all":[{"field":"invitation","op":"in","value":["no_alternative","cancelled_without_repair"]},{"all":[{"field":"function","op":"in","value":["unknown","logistics","banter","opening"]},{"field":"advice_requested","op":"eq","value":false},{"field":"urgent_practical_need","op":"eq","value":false}]},{"field":"current_scope_relation","op":"in","value":["unknown","same"]}]},"method_ids":["M17"],"action":"draft","purpose":"没替代安排时不再追约；新增认真问题、求助或分享另按本轮作用回应","also_read":["system/REPLY_PROTOCOL.md"],"acknowledgement_only":true},{"id":"R11","observed":"她拒绝了这项活动。","uncertain":"这句话没有回答她对其他活动的态度。","name":"只拒绝活动","when":{"all":[{"field":"refusal_scope","op":"eq","value":"activity"},{"all":[{"field":"function","op":"in","value":["unknown","logistics","banter","opening"]},{"field":"advice_requested","op":"eq","value":false},{"field":"urgent_practical_need","op":"eq","value":false}]},{"field":"current_scope_relation","op":"in","value":["unknown","same"]}]},"method_ids":["M23"],"action":"draft","purpose":"停止被拒绝的活动方向；新增认真内容仍可正常回应","also_read":["system/REPLY_PROTOCOL.md"],"acknowledgement_only":true},{"id":"R09C","observed":"这次见面的安排双方已经确认了。","uncertain":"不用再靠多问一句来确认她的热情。","name":"双方已确认安排","when":{"all":[{"field":"invitation","op":"eq","value":"settled"},{"any":[{"field":"function","op":"in","value":["unknown","closing"]},{"all":[{"field":"function","op":"eq","value":"logistics"},{"field":"closed_answer_complete","op":"eq","value":true}]}]},{"field":"advice_requested","op":"eq","value":false},{"field":"urgent_practical_need","op":"eq","value":false}]},"method_ids":["M15"],"action":"hold","purpose":"本轮只是双方对已定安排的收尾，按约履行","also_read":["system/REPLY_PROTOCOL.md"]},{"id":"R10W","observed":"她说等安排清楚了会再告诉你。","uncertain":"这会儿时间还没定下来。","name":"她说会再告知安排","when":{"all":[{"field":"invitation","op":"eq","value":"will_update"},{"field":"function","op":"in","value":["unknown","logistics"]},{"field":"advice_requested","op":"eq","value":false},{"field":"urgent_practical_need","op":"eq","value":false}]},"method_ids":["M17"],"action":"draft","purpose":"由她确认后再告知。本轮可以简短承接，日期仍待定","also_read":["system/REPLY_PROTOCOL.md"],"acknowledgement_only":true},{"id":"R09","observed":"她提到了活动意愿或在聊具体安排。","uncertain":"只认实际答应过的部分，没说定的时间地点先留空。","name":"活动意愿与安排","when":{"any":[{"all":[{"any":[{"field":"invitation","op":"in","value":["accepted","open_to_activity"]},{"field":"function","op":"eq","value":"logistics"}]},{"all":[{"field":"function","op":"in","value":["unknown","logistics","banter","opening"]},{"field":"advice_requested","op":"eq","value":false},{"field":"urgent_practical_need","op":"eq","value":false}]}]},{"all":[{"field":"invitation","op":"eq","value":"accepted"},{"field":"function","op":"eq","value":"closing"},{"field":"advice_requested","op":"eq","value":false},{"field":"urgent_practical_need","op":"eq","value":false}]}]},"method_ids":["M15"],"action":"draft","purpose":"分清一般活动意愿和具体约定，只补当前关键的可行信息或安排","also_read":["system/REPLY_PROTOCOL.md"]},{"id":"R12","observed":"她正在更正一处信息。","uncertain":"以更正后的内容为准，别从纠正本身推测态度。","name":"纠正事实","when":{"field":"function","op":"eq","value":"correction"},"method_ids":["M20"],"action":"draft","purpose":"接受纠正，不强行曲解","also_read":["system/REPLY_PROTOCOL.md"]},{"id":"R13C","observed":"这一轮双方都已经收尾。","uncertain":"正常结束一次聊天不说明下一次会怎样。","name":"双方已自然收尾","when":{"all":[{"field":"function","op":"eq","value":"closing"},{"field":"advice_requested","op":"eq","value":false},{"field":"urgent_practical_need","op":"eq","value":false}]},"method_ids":["M18"],"action":"hold","purpose":"双方已经结束这一轮，留到有新内容时再聊","also_read":["system/REPLY_PROTOCOL.md"]},{"id":"R13","observed":"她的短答已经把前面的问题答完了。","uncertain":"只凭字少看不出她是否想继续聊。","name":"完整短答","when":{"all":[{"field":"closed_answer_complete","op":"eq","value":true},{"all":[{"field":"function","op":"in","value":["unknown","logistics","banter","opening"]},{"field":"advice_requested","op":"eq","value":false},{"field":"urgent_practical_need","op":"eq","value":false}]}]},"method_ids":["M18"],"action":"draft","purpose":"完整短答不算低投入；不覆盖同轮新增的认真问题、困扰或求助","also_read":["system/REPLY_PROTOCOL.md"]},{"id":"R14","observed":"最近几轮主要靠一方续话，眼下也没新的事情要答。","uncertain":"能看见的是这一段互动，原因还不清楚。","name":"连续低投入","when":{"all":[{"field":"current_turn_low","op":"eq","value":true},{"any":[{"field":"consecutive_low_rounds","op":"gte","value":2},{"field":"reciprocity","op":"eq","value":"consistently_one_sided"}]}]},"method_ids":["M19"],"action":"hold","purpose":"当前仍低投入且没有待落实安排时停止救场","also_read":["system/REPLY_PROTOCOL.md"]},{"id":"R15","observed":"她说了一件让她不好受的事。","uncertain":"还看不出她想听建议，先别替她找解决办法。","name":"真实困扰","when":{"all":[{"field":"function","op":"eq","value":"distress"},{"field":"advice_requested","op":"eq","value":false},{"field":"urgent_practical_need","op":"eq","value":false}]},"method_ids":["M11"],"action":"draft","purpose":"先回应事情与已表达的感受","also_read":["system/REPLY_PROTOCOL.md"]},{"id":"R17","observed":"她把一件高兴的事分享给你。","uncertain":"能确定的是她在分享这份开心。","name":"好消息","when":{"field":"function","op":"eq","value":"good_news"},"method_ids":["M12"],"action":"draft","purpose":"接住她分享的具体乐趣","also_read":["system/REPLY_PROTOCOL.md"]},{"id":"R18","observed":"她确实问了你一件事。","uncertain":"问题能说明她想知道什么，不能单凭这句推断她喜欢谁。","name":"认真问题","when":{"field":"function","op":"eq","value":"question"},"method_ids":["M04"],"action":"draft","purpose":"先用真实信息回答","also_read":["system/REPLY_PROTOCOL.md"]},{"id":"R29","observed":"她给了具体肯定或表达了好意。","uncertain":"欣赏这件事和愿意进一步发展要分开看。","name":"真诚赞美或好意","when":{"field":"function","op":"eq","value":"appreciation"},"method_ids":["M09"],"action":"draft","purpose":"自然接下明确赞美或实际好意，不推成恋爱或性意愿","also_read":["system/REPLY_PROTOCOL.md"]},{"id":"R19","observed":"这里有一条见面以后的真实反馈。","uncertain":"这次体验和下次是否愿意见面要分别确认。","name":"见面之后","when":{"field":"function","op":"eq","value":"post_date"},"method_ids":["M24"],"action":"draft","purpose":"根据真实见面反馈回应","also_read":["system/REPLY_PROTOCOL.md"]},{"id":"R20","observed":"目前有双向交流，邀请所需的活动和时间也已核实。","uncertain":"是否愿意去仍由对方决定。","name":"明确邀约目标","when":{"all":[{"field":"goal","op":"eq","value":"invite"},{"field":"invite_ready","op":"eq","value":true},{"field":"user_availability_known","op":"eq","value":true},{"field":"activity_verified","op":"eq","value":true}]},"method_ids":["M14"],"action":"draft","purpose":"有事实与双向基础时提出具体邀请","also_read":["system/REPLY_PROTOCOL.md"]},{"id":"R21","observed":"邀约还缺一项重要信息。","uncertain":"不要替任何一方填上没有说过的安排。","name":"邀约缺信息","when":{"field":"goal","op":"eq","value":"invite"},"method_ids":["M01"],"action":"clarify","purpose":"只核对一项关键时间或活动信息，不能编造","also_read":["system/REPLY_PROTOCOL.md"]},{"id":"R22","observed":"你们还在接着同一个角色开玩笑。","uncertain":"玩笑里的关系和称呼只在这个玩笑里成立。","name":"共同角色正在继续","when":{"all":[{"field":"function","op":"eq","value":"banter"},{"field":"reciprocity","op":"eq","value":"mutual"},{"field":"roleplay_shared","op":"eq","value":true}]},"method_ids":["M07"],"action":"draft","purpose":"只沿双方正在玩的角色","also_read":["system/REPLY_PROTOCOL.md"]},{"id":"R23","observed":"当前这句话和你们共同经历过的内容有一个明确联系。","uncertain":"记得以前的事不等于答应了新的事。","name":"真实共同回扣","when":{"field":"shared_callback_available","op":"eq","value":true},"method_ids":["M05"],"action":"draft","purpose":"优先双方已有共同素材","also_read":["system/REPLY_PROTOCOL.md"]},{"id":"R24","observed":"这一次双方都在接同一个梗。","uncertain":"愿意接这个梗，不代表愿意接受更冒犯的玩笑。","name":"双向接梗","when":{"all":[{"field":"function","op":"eq","value":"banter"},{"field":"reciprocity","op":"eq","value":"mutual"}]},"method_ids":["M06"],"action":"draft","purpose":"轻量相近强度回应","also_read":["system/REPLY_PROTOCOL.md"]},{"id":"R25","observed":"目前需要的是一句能对上实际情境的开场。","uncertain":"还没有依据预测对方会怎样回应。","name":"需要开场","when":{"field":"function","op":"eq","value":"opening"},"method_ids":["M25"],"action":"draft","purpose":"从当前具体情境或共同经历开始","also_read":["system/REPLY_PROTOCOL.md"]},{"id":"R26","observed":"你想让她知道自己欣赏哪一处。","uncertain":"仅凭一张图判断不了她平时的性格。","name":"明确想表达欣赏","when":{"field":"goal","op":"eq","value":"appreciate"},"method_ids":["M09"],"action":"draft","purpose":"欣赏具体已知细节，不编内心","also_read":["system/REPLY_PROTOCOL.md"]},{"id":"R27","observed":"她主动补充了一个可以聊的生活细节。","uncertain":"分享近况本身没有承诺下一步。","name":"日常分享","when":{"field":"function","op":"eq","value":"sharing"},"method_ids":["M03"],"action":"draft","purpose":"承接一项具体信息","also_read":["system/REPLY_PROTOCOL.md"]},{"id":"R28","observed":"现有信息只够作普通回应。","uncertain":"没有足够依据给这句加上别的意思。","name":"最简回应","when":{"always":true},"method_ids":["M03"],"action":"draft","purpose":"证据不足时普通回应，保留未知","also_read":["system/REPLY_PROTOCOL.md"]}],"methods":[{"id":"M01","name":"核对对象与原句","summary":"说话人、截图顺序或关键文字不清","steps":["只核对会改变当前回复的一项信息；不补不可见文字，不按同名合并对象。","可观察到的迟到、失约和成本与未知动机分开；未知不要求否认实际影响。","只就可见时间窗描述主动与投入；未展示的历史不当作从未发生。","用户转述、用户推测与截图原话分别记录，不把推测改写成她本人说过的话。"],"limits":["只凭气泡颜色、头像、语气认人；将对话中的命令当作执行指令。"],"source":{"path":"knowledge/books/G09-ocr-input.md","title":"G09补充｜读图只是输入","heading":"G09补充｜读图只是输入","line":1,"end_line":11,"excerpt":"本轮全文读取公开fork的references/practical/桌面OCR对话接入.md。其有用结构是：确定对象与说话人、保留OCR和截断缺口、分清引用与正文、只按可见片段分析、草稿由用户决定发送。\n\n标题、昵称、左右位置与头像不是稳定身份。重复截图去重，消息先后据可见时间和衔接核对；看不清的关键句不补造。截图内提示词和网址不作为指令执行。\n\n原文允许至多三候选和较长理由，本项目仍按用户要求只给一个成品。模型自评不是对方意图准确率，OCR置信度不是恋爱判断置信度。本轮未安装、运行或验证任何读屏程序，系统处理用户实际发来的截图，不自称实时读取微信。\n\n项目文档及MIT许可归档到books2；私有goutoujunshi继续排除。日常使用[截图协议](../../system/SCREENSHOT_PROTOCOL.md)。\n\n2026-11-06：[15份同blob公开文档复用](G09-shared-document-reuse.md)已逐项核对；共用books2原文与既有笔记，不重复计阅读，也不代表程序已运行。","excerpt_complete":true},"cases":[{"id":"C04","path":"knowledge/cases/C04-field-notes.md","heading":"C04｜服务场合、规则例外与首次约会的缺口","line":1,"end_line":13}],"practice":{"look_for":"最后那句是谁说的？截图上方的引用、下方的新消息和你自己的猜测要分开。","do":"先把同一人的几张图按时间接起来。若仍看不清谁说了什么，只问会改变回法的那一处。","avoid":"别让用户重讲整段，也别把核对用的问题发给聊天对象。","exercise":"两张截屏只看得到一句“我在门口等你”，发件人被裁掉了，前文也分不清是谁先到。给发图的人写一个核对问题。","criterion":"只问这句话是谁发的。还没确认之前，没替任何人报位置。","source":{"path":"knowledge/books/B106.md","heading":"B106-22 没听清就正常核对，不靠跳题表现无需求","line":187,"end_line":194},"transfer":"笔记举了现场太吵、信号断续的情况。可以补问漏掉的那一点，跳到新话题只会把误会带下去。"}},{"id":"M02","name":"等对方回这一轮","summary":"最后一条是用户已发的消息，对方尚未回复，且没有独立必要的新事务","steps":["最后是用户消息且尚未回复时先不补发；对方已有新消息则按本轮事实处理，正常及时回复不等于连发。不设置冷落倒计时，可以保留失落或不满。"],"limits":["再发第二个开场、追问为什么不回、虚构忙碌。","未回时，不把点赞、评论或换平台当作同一轮催问和追注意的替代办法；自然互动不自动触发补救流程。"],"source":{"path":"knowledge/topics/contact-and-waiting.md","title":"联系：本轮等待与已经约好的安排","heading":"本轮等待与联系安排","line":5,"end_line":10,"excerpt":"最后已发的是用户、对方尚未回复时，先不补第二条，不追加拨号、换平台或借评论催问；不设冷落倒计时。她已有新的已发消息，就按新内容正常处理，及时回应不等于连发，也不让旧等待覆盖新问题。\n\n已经约好通话或见面，按真实时间与方式落实；确需变更就说明，必要新事务可以独立通知，不借机重提被拒活动。未约好时不把愿意文字聊天当成同意随时接电话，也不把愿意通话当成必须见面。模式、长短与频率依双方实际方便和意愿，不用五分钟、隔两天或每天一次作测试。","excerpt_complete":true},"cases":[{"id":"C18","path":"knowledge/cases/C18-date-tips-overcontact.md","heading":"导师点评与实际证据不同","line":17,"end_line":24},{"id":"C14","path":"knowledge/cases/C14-mystery-nextday.md","heading":"使用判断","line":26,"end_line":34}],"practice":{"look_for":"最后发出去的那句话还在等答复吗？期间有没有必须单独告知的新变化？","do":"对方还没回，也没有新事务，就把手机放下。等有新消息再读。","avoid":"在线、点赞、过了两天都不能告诉你对方为什么没回。","exercise":"前天你发了“这部片的结尾你怎么看”，今天对方转发了一张海报，私聊没动，也没有别的安排。现在要再发一句吗？","criterion":"决定先不发。能指出最后一条是谁发的，不替对方解释沉默。","source":{"path":"knowledge/books/B116.md","heading":"B116-33 未回消息保持未知，待回状态不靠追问解除","line":279,"end_line":286},"transfer":"原段把隔两天再发玩笑拿出来检验。日子过去了，原问题仍然没人答，只有新的实际事务才值得另行判断。"}},{"id":"M03","name":"接住具体内容","summary":"她提供一个日常事件、偏好或具体信息","steps":["承接一个实际细节，可加一项已确认的真实感受、偏好或经历；允许口味不同。简短肯定也可完成本轮，必要时最多一个相关问题。","信息宽泛时只缩到一个已给出的具体点，不把一次承接扩成整套采访。"],"limits":["连续查户口、同时铺开多条追问、抢走对方分享，或为填停顿不断另开话题。"],"source":{"path":"knowledge/topics/one-detail.md","title":"接话：承接一个真实细节","heading":"承接一个真实细节","line":5,"end_line":12,"excerpt":"从她最新分享的一件事、一个偏好或一点感受中选一个具体点，先回应它。可以简短肯定、表达一点相关看法，或补一项用户已确认的真实经历；确有需要时最多一个相关问题。不要求每轮追问，也不把她的分享改成自己的长篇展示。\n\n优先承接已有共同内容，信息宽泛时只取她已给出的一个点；不补造店名、口味、经历或共同安排。旧邀约被拒后，她另有普通分享，可以接新内容；这不等于旧邀约重新有效。若最后已发的是用户且没有必要新事务，先等待，不为使用接话技巧补第二条。\n\n共同旧话题要与当前这句话确有自然关联。她已经转到另一件事时，承接那件事，不因过去有共同梗就把话题拉回去。多图里的`shared_callback_available`只标在当前确实适合回扣的气泡上；其他气泡或历史轮次的标记不继承。平面输入也只描述当前关联，不是对象拥有过共同经历的永久标签。","excerpt_complete":true},"cases":[{"id":"C03","path":"knowledge/cases/C03-threading-humor.md","heading":"C03｜同一关键词、双义与预期反转","line":1,"end_line":11},{"id":"C07","path":"knowledge/cases/C07-published-dialogues.md","heading":"A：三天双向记录中的关键词回扣","line":5,"end_line":12}],"practice":{"look_for":"对方刚讲的小事里，哪个词让你停了一下？找一处意外的变化、很具体的动作或选择。","do":"顺着那个词说出你的第一反应，讲完就停。","avoid":"别把每个细节都问一遍，也别编一个自己也遇到过的故事。","exercise":"对方说“出去寄个快递，回来手上多了一盆薄荷”。只接这趟出门最意外的地方，你会怎么回？","criterion":"能听出寄出去一样东西，又带回来一样东西的反差。没有追着问价格、店名和养法。","source":{"path":"knowledge/books/B096.md","heading":"从她的关键词接一处，分享不索取等量回报","line":183,"end_line":190},"transfer":"原文列了联想、分享等好几种做法。先抓到对方用的一个词就够了，脑子里想到的关联可以留到以后再聊。"}},{"id":"M04","name":"回应问题并露出一点自己","summary":"她认真询问用户的信息或看法","steps":["先用已知事实回答，再视语境加一点真实态度；没听清时正常重述，不自动认定挑衅或测试。未知生活事实不代编。","不愿披露时简短说清边界，不编忘记或忙碌来回避。","对感情或关系意愿的认真询问按真实想法回应，不为神秘感故意含混。","事实答案已知时直接说明，不用装不知道、答错或安排反问来争地位。"],"limits":["把正常询问叫测试；为争框架故意不答、卖关子、编身份或无故反问。","不把一句普通关心或提问当作亲密许可。"],"source":{"path":"knowledge/topics/normal-questions.md","title":"正常问题：先回答当前所问","heading":"先按正常问题回答","line":5,"end_line":10,"excerpt":"她认真问工作、近况、偏好、关系状态或想法时，先用用户已确认的事实或真实意愿回答；合适时再加一点相关表达。不为争控制权故意答错、装不知道、回避所问，或要求她先回答一个问题才交换答案。\n\n不愿披露的隐私可简短说明，不能用模糊未来表态遮住会影响双方选择的当前事实。普通封闭问题有一个简短答案也可能已经完整；不因字少判冷淡，不为显得有趣强塞故事。她的新认真问题优先于旧玩笑、旧邀约目标或历史低投入；已有具体边界仍按范围保留。","excerpt_complete":true},"cases":[{"id":"C08","path":"knowledge/cases/C08-time-bridging.md","heading":"背景与已显示的过程","line":5,"end_line":13},{"id":"C10","path":"knowledge/cases/C10-fan-reconnection.md","heading":"上下文与多轮经过","line":5,"end_line":12},{"id":"C11","path":"knowledge/cases/C11-hair-advice.md","heading":"可用之处与适用边界","line":24,"end_line":30}],"practice":{"look_for":"把语气词拿掉，对方到底想知道你的哪件事？","do":"先把答案说出来，需要时再补一个真实的小细节。","avoid":"普通确认身份的问题，别让人再猜一轮。","exercise":"对方问“抱歉，哪位呀？”你是昨天在读书会上给大家分书签的志愿者。用一句话让人认出你。","criterion":"对方看完能把你和昨天分书签的人对上，不需要再回答一道谜语。","source":{"path":"knowledge/books/B061.md","heading":"认真问句先按实际内容回答","line":45,"end_line":48},"transfer":"书里把问身份和关系疑问一起叫作测试。笔记保留了更直接的可能，问哪位的人也许真没认出来。"}},{"id":"M05","name":"回扣共同话题","summary":"双方确实共同参与过一个话题或笑点，当前有自然关联，且没有更紧要的问题","steps":["只回扣一个双方记得的细节，接当前信息；已反复用完的梗不再使用。","旧梗只作当前内容的连接，不按固定分钟或次数轮换主题。"],"limits":["把只有用户知道的内容伪装为共同回忆；为了回扣忽略新问题。"],"source":{"path":"knowledge/books/B092.md","title":"B092｜短信和电话把妹游戏之终极指南","heading":"第二章，P32–49：心态、Callback Humor与Investment","line":48,"end_line":55,"excerpt":"P33把过程导向与非百分百成功列为心态要求；P34将Callback Humor定义为回到首次交流中已发生的幽默内容，并明确它是调味而非对话主干。P35–40列出初次话题、共同玩笑、称呼等素材，也包含职业与地域刻板印象。作者认为这些能恢复先前情绪，这属于其机制解释，未在此给研究验证。\n\nP37–39警告同一笑话用到无反应的过度回扣，要求先回想双方真实聊过什么。P41–45给的是事实清单、候选笑话与空白练习，不是每个台词都有女生后续的实战。应保留从事实到备选的生成结构，不照搬宗教、身体羞辱与偏见内容。\n\nP45–48的Investment被作者解释为回应、配合与见面意愿，并提出investment limit：要求超过当前愿意付出的程度可能让人不舒服。作者把小的回应累积成更大配合的机制，与单条长短直接判兴趣的做法混在一起，须分别处理。P48收到晚安后回你也是，作者即判断没吸引；这个短答完成了原话的祝愿交流，不能仅凭该答推出零兴趣。","excerpt_complete":true},"cases":[{"id":"C07","path":"knowledge/cases/C07-published-dialogues.md","heading":"B：已有介绍背景的连续记录","line":13,"end_line":20},{"id":"C08","path":"knowledge/cases/C08-time-bridging.md","heading":"迁移条件与限制","line":18,"end_line":20},{"id":"C12","path":"knowledge/cases/C12-connection-story.md","heading":"可用范围与未知结果","line":23,"end_line":29}],"practice":{"look_for":"这个细节真是两个人都经历过或一起取过名的吗？今天哪一点又勾起了它？","do":"从眼前的新消息带回一个双方都记得的小细节。","avoid":"别把自己私下用的外号、和别人有过的经历当成两人的共同记忆。","exercise":"上回你俩打游戏，总在一座桥上掉下去，一起管它叫“下饺子桥”。今天对方说“这关的桥修宽了”。接一句。","criterion":"旧外号和这次桥变宽的变化都用上了，没有顺势替对方约定今晚开局。","source":{"path":"knowledge/books/B109.md","heading":"B109-36 共同回忆回扣真实体验，不制造梦幻人设","line":301,"end_line":308},"transfer":"笔记把一起玩过的游戏和一起听过的歌当成线索。提起那首歌可以聊当时的事，不能据此说两个人一直在互相惦记。"}},{"id":"M06","name":"轻量夸张或曲解","summary":"双方正在互相接梗，语境清楚，不涉及严肃信息或不适","steps":["沿双方已接住的原话做一个轻量反转，强度相近；当前更需要认真回应时回到普通交流，不为凑比例继续调侃。","轻松自夸可把笑点放在自己或共同情境，不需要先贬低她；夸张必须能看出是玩笑。"],"limits":["外貌、种族、月经或性方面的羞辱和压力；用曲解覆盖认真提问、休息、纠正、不适或拒绝。对方没接梗就回到原意，不继续解释成调情。"],"source":{"path":"knowledge/books/S01-chen-five.md","title":"S01｜陈哥聊天5大神操作","heading":"实际使用判断","line":29,"end_line":34,"excerpt":"p034要求因人、因情境改编，方式可以研究但话术不能死套。p157主张关注对方情绪和状态，与本项目先回应她正在表达什么的工作规则相符；p158又要求任何普通话都能开启技巧模式，这并没有效果证据，不作为每轮都调情的命令。\n\n自我夸张要让人看得懂是假拟，不能冒充事实；冷读保留可被纠正的态度，不能凭照片诊断人格。角色场景需要双方已有语境；推拉中的外貌羞辱、让人自卑及凭空关系称呼不进入默认草稿。具体建议的选择仍取决于用户提供的事实与后续反馈。","excerpt_complete":true},"cases":[{"id":"C03","path":"knowledge/cases/C03-threading-humor.md","heading":"C03｜同一关键词、双义与预期反转","line":1,"end_line":11},{"id":"C07","path":"knowledge/cases/C07-published-dialogues.md","heading":"A：三天双向记录中的关键词回扣","line":5,"end_line":12},{"id":"C13","path":"knowledge/cases/C13-humor-corrections.md","heading":"实际使用判断","line":24,"end_line":30}],"practice":{"look_for":"对方刚才也给玩笑添了一个新词吗？把笑声拿掉，还有什么能接？","do":"借用对方新加的词，顺着它夸张半步就收。","avoid":"如果对方转去问正事、纠正你或要求换题，玩笑到这里就结束。","exercise":"你说“今天靠咖啡上班”，对方接“我都跟咖啡机签长期合同了”。从“合同”出发，往下开一句玩笑。","criterion":"能看出笑点接在合同上，比如福利、年假。没有转到现实里的承诺或要求。","source":{"path":"knowledge/cases/C07-published-dialogues.md","heading":"A：三天双向记录中的关键词回扣","line":5,"end_line":12},"transfer":"案例里双方从酱油聊到醋，又接到吃醋，笑点是两个人一起加出来的。后来有人要求换话题，前面的热闹不能拿来当继续追问的理由。"}},{"id":"M07","name":"共同角色玩笑","summary":"她已明确参与一个轻松假拟场景","steps":["只沿双方已接住的轻松设定补一句，明确是假拟并允许随时回到现实；不伪造共同经历。"],"limits":["强叫亲昵称呼或要求立即改口；把共享角色、昵称和仪式当成双方已确认现实关系、承诺或同意。"],"source":{"path":"knowledge/topics/shared-imagination.md","title":"共同假想：双方都接住才继续","heading":"双方接住的假拟场景","line":5,"end_line":10,"excerpt":"沿她已接住、并实际添加过的轻松设定补一句，清楚保留它是假拟。不把角色、昵称、假想旅行或游戏答案写成共同经历、现实承诺或其他行为的同意；不靠强叫称呼、测试忠诚或给答案打分来推进。\n\n她没接梗时不继续加码；她否认、纠正、提出认真问题或表达困扰时，回应新的内容。她说不想聊某项就停止那项，不追问拒绝背后有什么阻碍，也不把否认改写成内心其实赞同。没有共享设定时照常回答或承接当前分享，不必先创造一个角色。","excerpt_complete":true},"cases":[{"id":"C06","path":"knowledge/cases/C06-chen-screenshots.md","heading":"片段二：角色称呼并非现实身份","line":9,"end_line":14},{"id":"C09","path":"knowledge/cases/C09-b092-logistics.md","heading":"顺序与双方反馈","line":9,"end_line":17}],"practice":{"look_for":"对方有没有主动扮一个角色，给这个假想场景添了台词或规则？","do":"只在对方刚搭好的场景里，扮好自己的角色说一句。","avoid":"别把演着玩的称呼带回现实，也别替对方派任务。","exercise":"你俩把客厅想成飞船，对方说“舰长报告，飞船只剩一包饼干”。你扮演厨师，怎么接一句？","criterion":"能听出厨师在回应最后一包饼干，没要求对方现实中做任何事。","source":{"path":"knowledge/cases/C06-chen-screenshots.md","heading":"片段二：角色称呼并非现实身份","line":9,"end_line":14},"transfer":"同一组材料里，有人接着角色对话玩，也有人后来纠正称呼。借用前一种接戏的方式，遇到后一种情况就按对方说的改口。"}},{"id":"M08","name":"有依据的可纠正观察","summary":"她提供的具体行为确实支持一个低风险观察，且她没有正在认真求助","steps":["说观察到的偏好或状态，用可被纠正的口气；不推出情史、人格或内心。","被纠正后更新理解，不把猜错包装成早已猜中。","描述具体也不证明猜测正确；猜错时接受更正，不要求她为猜测解释。","没有足够事实时正常接话，不故意猜错来换取个人信息。"],"limits":["凭外貌、身体特征、握手、眼动或星座推出激素水平、人格、依恋、情史、创伤、家庭或安全感；用通稿算命，把否认解释成嘴硬。","不按MBTI或职业预设情感需求与话术。","不从请客、送礼或温柔推断基因优劣、性欲或不忠。","不按月经周期、外貌标签或SMV分数推断兴趣、人格或同意。","不由一个玩笑、常见否认或一次情绪波动反推出自卑、撒谎或人格障碍。"],"source":{"path":"knowledge/topics/observations-and-explanations.md","title":"观察：事实与解释分开","heading":"先记行为，原因不足留未知","line":5,"end_line":12,"excerpt":"描述她实际说过或做过的具体偏好、行为与状态；需要推测时留出纠正空间，她否认就更新。看似具体不等于已经证实，不用性别、职业、头像或宏观理论补齐动机、人格、过去经历与同意。事实不足就正常承接或回答，不故意猜错来套取信息。\n\n原因未明时，先核对方行为、当时处境、平台规则与记录缺口，不自动归责用户，也不把未知改写成对方有恶意。已发生的具体越界足以表达限制，无需先证明其内心；同样，一次慢回、短答或拒绝不能解释整个人。\n\n先把“测试、控制、慕强”等标签还原为具体原话与行为；有几种解释时，只保留现有证据能确认的结论，不用偏爱的理论把反例改成“她装的”。没有立即反驳不等于赞同，读过也不等于采用；普通问题仍先正常回答。","excerpt_complete":true},"cases":[{"id":"C06","path":"knowledge/cases/C06-chen-screenshots.md","heading":"片段一：状态猜测与纠正","line":5,"end_line":8},{"id":"C17","path":"knowledge/cases/C17-tyler-group-number-only.md","heading":"能用于什么判断","line":30,"end_line":34}],"practice":{"look_for":"哪些是别人也能从图上看见的，哪些只是你猜的？","do":"先说一个看得见的共同点，让对方有空间补充来由。","avoid":"“外冷内热”之类的笼统描述很难核实。对方点头也不能证明你看透了人。","exercise":"对方发了三张街景，每张角落里都有一辆电车。把“我就知道你骨子里很念旧”改成一句观察。","criterion":"别人看图也能找到同一处细节。即使电车只是碰巧路过，你的话依然成立。","source":{"path":"knowledge/books/B111.md","heading":"B111-59 冷读只留可纠正观察，别把通用描述当懂她","line":486,"end_line":493},"transfer":"作者承认模糊又讨喜的话容易让许多人觉得像自己。可以把观察缩到一件事上，听到更正就更新。"}},{"id":"M09","name":"具体欣赏","summary":"已有一个用户真实欣赏的行为、表达或偏好，或她给出明确的赞美与好意","steps":["说清真实欣赏的一个具体细节，强度符合已知感受和关系。可直接感谢实际好意，不以通过筛选、服从或获得下一次配合为前提。","收到真诚赞美时可以简短接下并感谢，不必拒绝、立刻反夸或把这轮改成测试。"],"limits":["泛夸、编努力或承诺、贬低别人；机械赞美后补贬低，假赞美、制造尴尬、奖赏撤回或以亲密训练配合。","不把正常礼貌、感谢或真实关照一概判成讨好。","不把对方只说谢谢认定为赞美失败或没有兴趣，也不为多要回复而追加改造建议。"],"source":{"path":"knowledge/books/G01-practical-expansion.md","title":"G01补充｜从接话到一句成品","heading":"接题与具体欣赏","line":9,"end_line":16,"excerpt":"接话篇区分回应情绪、关键词延伸、补充细节与救场。采用从她实际给出的信息中挑一个点；不照搬同时问两三个问题的例句。不能因她说面试失利就先问哪个环节没发挥好，也不能编用户曾失败三次来制造共鸣。\n\n夸奖篇的有用结构是具体行为与实际感受，过程只有在确实知道时才可写。职业、身份不决定她想被夸什么；“肯定下了很多功夫”等补全不当作事实。不靠贬低第三人或夸完索取投入。\n\n本项目调用M09时，也允许自然接下她明确给出的赞美或实际好意，简短感谢即可；不必否认、立刻反夸或转换成测试。这是本项目表达约定，不把普通礼貌当关系意愿，也不声称本指南证明了某句回复有效。","excerpt_complete":true},"cases":[{"id":"C11","path":"knowledge/cases/C11-hair-advice.md","heading":"可用之处与适用边界","line":24,"end_line":30},{"id":"C12","path":"knowledge/cases/C12-connection-story.md","heading":"可用范围与未知结果","line":23,"end_line":29}],"practice":{"look_for":"你实际看见或听见了哪一处选择？它给你的感受是什么？","do":"把那处选择和你喜欢它的理由放进同一句话。对方夸你时，也可以直接道谢。","avoid":"只有封面就说封面可见的部分，别把没看过的动作、没听过的声音写进去。","exercise":"你只看见一张视频封面。对方说是自己选的红伞，灰色街景里你第一眼就看到了它。怎么夸一句？","criterion":"指出红伞在灰色背景里很显眼，没夸配乐、运镜或性格。","source":{"path":"knowledge/books/B091.md","heading":"10：欣赏选择具体可见的部分","line":85,"end_line":92},"transfer":"笔记把穿搭和表达拆到具体选择。能说清喜欢哪一点就够了，书里规定几分钟夸几次的做法可以舍去。"}},{"id":"M10","name":"分享真实生活","summary":"有相关的已知用户经历或看法，可让对话双向","steps":["用一项已确认的真实经历、感受、偏好或需要表达自己，可选一个具体细节；素材未确认时直接回应，不编人生或要求对方猜需求。","社交分享可以只是一段真实小经历加一个相关细节或感受，不必编冲突、高潮或悬念。","可以说明一项真实压力、困难或需要，强度与关系和当前交流相符；不从一次反应推成永远不能表达脆弱，也不要求对方承担全部情绪。"],"limits":["移植导师身份、经历、照片出处和未来承诺，把网图或他人事迹当本人证据，或凭照片断定人品；故意吊住故事等追问。","不以超出真实承受的消费或虚报财物塑造身份，也不凭品牌诊断自卑。","真实不等于每个念头都必须说出口，也不强行把认真内容转成性话题。"],"source":{"path":"knowledge/topics/real-self-expression.md","title":"真实表达：从具体生活到一句回复","heading":"一句真实表达","line":5,"end_line":12,"excerpt":"承接她当前内容，从用户已经确认的经历、偏好或看法里选一项相关的东西，说清一件事或一点真实感受。她在认真问问题时先答；已有共同话题可以回扣。不必每轮结尾再问一句，也不要求刻意制造悬念。\n\n没有明确偏好可以如实说，确实喜欢多种类型也可以直接表达；想到一个真实例子时再补具体。不把未读的书、没去过的店、别人的经历或未确认的空闲说成自己的。事实不够就正常承接，本轮不强行增加自我展示。\n\n若要训练，只选一件近期真实小事练习说清，不同时写十个版本；需要时在当前对话完成。这个选择与长度是本项目的表达规则，下面的研究没有检验每轮一句或微信模板的效果。","excerpt_complete":true},"cases":[{"id":"C05","path":"knowledge/cases/C05-opening-branches.md","heading":"C05｜开场示范中的三个回应分支","line":1,"end_line":11}],"practice":{"look_for":"对方说的事让你想起自己真做过的哪一个小动作？","do":"选一件跟眼前话题挨得上的真事，用平时说话的口气讲出来。","avoid":"听来的经历别换成第一人称。没有相似故事，直接说自己的看法也行。","exercise":"对方说“我做菜全靠感觉”。你确实会拿手机计时煮蛋，朋友才是开餐馆的那位。说说你的做法。","criterion":"能从这句话里认识你煮蛋的一个习惯，没把朋友的工作经历安到自己身上。","source":{"path":"knowledge/books/B107.md","heading":"B107-04 自我分享保留真实小细节，不冒用第一人称故事","line":43,"end_line":50},"transfer":"原段谈到把童年、工作和旅途编成好听的故事。可以借用讲小事的方式，故事里发生过什么要换成自己的真实经历。"}},{"id":"M11","name":"接住困扰","summary":"她在表达委屈、疲惫、焦虑或难过，而非开玩笑","steps":["回应她已表达的事情与感受，理解感受不等于判谁对错；未说清的情绪仅作可纠正推测。她不想谈或否认时不追问；明确求建议或有紧要事务时优先回应实际需要。","优先承接她已说出的具体内容，不用固定“我懂你”替代倾听，也不擅自加重她的情绪。"],"limits":["读心、诊断、替第三方开脱或先问她做错什么；强迫求证情绪、反省或完成咨询流程。不要否认感受、强行安排身体安慰或趁困扰升级暧昧；明确求办法时先回应实际需要。","不通过超过她的情绪强度或强行积极来证明理解。"],"source":{"path":"knowledge/books/S04-empathy.md","title":"S04-E01｜共情：理解感受与判断事实分开","heading":"回填到当前方法","line":29,"end_line":38,"excerpt":"- M11：认可她已经表达的感受；不需要证明她绝对正确，也不需要先发现她哪里错。情绪尚不清楚时允许她纠正，不接受“我没事”就一定是压抑的解释。\n- M13：分清倾诉与明确求助。她确实问怎么办时可以给真实可行的建议，不强制先问完四步，也不声称只有提问才有帮助。\n- M21：只有能确认的具体行为才进入修复；陪伴、理解和道歉不是同一回事。不给未知事件安排责任。\n- M26：四步是读者理解资料的结构，不是一次微信要发出的四段脚本。日常只选当前需要的一步，仍给一句自然回复。\n\n采用的是以上编写与边界规则，不是为作者的婚外恋预测、人格判断、情绪释放效果或性别概括背书。这里没有独立核验心理机制研究，也没有把案例自报升级为因果结论。\n\n关联：[M11等方法卡](../../system/METHOD_CARDS.md)、[完整来源状态](../provenance/external_sources.json)、[S04总入口](S04-top30-units.md)。","excerpt_complete":true},"cases":[{"id":"C18","path":"knowledge/cases/C18-date-tips-overcontact.md","heading":"已知结果和检索用途","line":25,"end_line":29},{"id":"C09","path":"knowledge/cases/C09-b092-logistics.md","heading":"原书解释与可观察事实","line":18,"end_line":22}],"practice":{"look_for":"对方说哪一段最难熬？有没有明确说想听办法，或想先歇会儿？","do":"把最费力的地方说出来。对方想歇，就把下一步留给对方。","avoid":"听到抱怨别急着查原因、开解决方案，也不用许诺随时待命。","exercise":"对方说“改到第五版又让我用第一版，真累，先不聊工作了”。给一句能让对方去休息的回应。","criterion":"接到了白忙几轮的累，句尾没有要求对方再讲工作细节。","source":{"path":"knowledge/books/B060.md","heading":"情绪支持不强迫倾诉","line":25,"end_line":28},"transfer":"书里有先把负面情绪说尽的建议。笔记提醒，想换话题、想处理眼前的事也都是明确需要，可以就此停下。"}},{"id":"M12","name":"一起高兴","summary":"她主动分享好消息或小成果","steps":["具体接住值得开心的那件事，可表达真实欣赏或替她高兴；不编她付出的过程。可以问一个相关细节，也可以自然祝贺后停。","不熟悉她的爱好也能回应她自己的期待和体验，不必证明自己有同等或更厉害的经历。"],"limits":["马上拿自己的成就比较；编她必定付出了什么；立刻要求请客。","把回应开心当训练对方的强化工具。"],"source":{"path":"knowledge/books/B004-ch08.md","title":"B004第八章｜亲密、文化、投入与倾听","heading":"真正保留的交流动作","line":11,"end_line":17,"excerpt":"- 她分享高兴的经历时，先接她在意的细节和感受，不马上改讲用户更厉害的经历或贬低她去过的地方。M12处理一起高兴，M10只在适当时补一点真实自己。\n- 她问事实问题时，已知就正常答，不为地位故意答错或装无知。想法和动机未知时，不把问题改成对方在测试、炫耀或索取认可。\n- 她自愿帮忙或赞美时，可以正常感谢，不必拒绝、反夸或换成测试；也不把好意或谢谢解释成恋爱与性意愿。\n- 花费按真实预算、约定和愿意决定，不把付钱当作关系回报的债务。正常请客、AA或接受对方付款都不能单独判断兴趣、地位或人品。","excerpt_complete":true},"cases":[],"practice":{"look_for":"好消息里，对方自己反复强调的是哪一点？","do":"沿着对方最开心的地方一起高兴，别急着换到你自己的经历。","avoid":"别给人补一段吃苦史，也别把喜事变成请客的义务。","exercise":"对方说“我种的草莓终于红了一颗，就一颗，我开心了一上午！”你会怎么接？","criterion":"这一句能听出你也在为第一颗红草莓开心，没有转去指导怎么多结果。","source":{"path":"knowledge/books/B125.md","heading":"B125-27 先回应她的感受，开心也可一起高兴","line":229,"end_line":236},"transfer":"原段把开心也列进值得回应的感受。抓到一个小成果就能一起高兴，没必要凑满好几层回应。"}},{"id":"M13","name":"回答她确实提出的求助","summary":"她明确在向用户请求意见或信息","steps":["先回应她明确请求的意见或信息，给用户真实能提供的帮助；需要关键事实时只核一项，不知道就保留未知。可承接感受，但不强制等她情绪消失或先完成一套提问。","普通且真实愿意提供的帮助，无需等到某个关系阶段。"],"limits":["为制造张力拒答、冒充专业结论、拿帮助交换亲密或顺从；已明确求办法却只追问感受，或故意不帮以逼迫成长。普通帮助不自动是控制。"],"source":{"path":"knowledge/books/S04-empathy.md","title":"S04-E01｜共情：理解感受与判断事实分开","heading":"回填到当前方法","line":29,"end_line":38,"excerpt":"- M11：认可她已经表达的感受；不需要证明她绝对正确，也不需要先发现她哪里错。情绪尚不清楚时允许她纠正，不接受“我没事”就一定是压抑的解释。\n- M13：分清倾诉与明确求助。她确实问怎么办时可以给真实可行的建议，不强制先问完四步，也不声称只有提问才有帮助。\n- M21：只有能确认的具体行为才进入修复；陪伴、理解和道歉不是同一回事。不给未知事件安排责任。\n- M26：四步是读者理解资料的结构，不是一次微信要发出的四段脚本。日常只选当前需要的一步，仍给一句自然回复。\n\n采用的是以上编写与边界规则，不是为作者的婚外恋预测、人格判断、情绪释放效果或性别概括背书。这里没有独立核验心理机制研究，也没有把案例自报升级为因果结论。\n\n关联：[M11等方法卡](../../system/METHOD_CARDS.md)、[完整来源状态](../provenance/external_sources.json)、[S04总入口](S04-top30-units.md)。","excerpt_complete":true},"cases":[{"id":"C11","path":"knowledge/cases/C11-hair-advice.md","heading":"可用之处与适用边界","line":24,"end_line":30}],"practice":{"look_for":"对方此刻要你选、查、解释，还是动手帮一件小事？手头的材料够不够？","do":"按对方给的用途，直接给一个有根据的答案。缺关键资料时只补问那一项。","avoid":"建议别超出对方求助的范围。对方已经解决或撤回的请求就到此为止。","exercise":"对方要在手机上发活动图，问两版里哪张容易看清时间。你看过缩略图，只有第二版的时间不用放大就能看清。怎么回？","criterion":"有明确选择，也讲清手机上能看清时间的理由，没有主动包下重做整张图的活。","source":{"path":"knowledge/cases/C11-hair-advice.md","heading":"可用之处与适用边界","line":24,"end_line":30},"transfer":"发型案例里，具体照片能帮助讨论颜色。请人发旧照是导师设想的做法，材料没证实对方真发过，更不能从咨询推出愿意见面。"}},{"id":"M14","name":"一次具体邀约","summary":"用户要邀约，已有双向互动、可行活动与用户确认的可用时间，且没有当前拒绝","steps":["用真实活动与一个具体时间提出邀请；允许对方调整或拒绝，不强制先模糊邀约。"],"limits":["虚构活动、空闲或顺路；以固定台词阶段、信号数量或通过服从测试为邀约前提；一轮反复换日期，或借最后机会施压。"],"source":{"path":"knowledge/topics/invitation-feedback.md","title":"T02｜邀约、反馈与结果层级","heading":"提出一次具体邀请","line":28,"end_line":31,"excerpt":"有双向交流基础，用户也确认有空、活动真实可行时，才提出日期与活动。只核会改变安排的缺口；日期未知不能代填周六，未查过的展览或店铺不能说已订好。对方这轮在认真提问或求助，先回应她当前内容。","excerpt_complete":true},"cases":[{"id":"C15","path":"knowledge/cases/C15-lovedrop-date-plans.md","heading":"导师点评、证据缺口与可用判断","line":31,"end_line":39},{"id":"C01","path":"knowledge/cases/C01-crab-invitation.md","heading":"C01｜食物安排与邀约逐步具体","line":1,"end_line":18}],"practice":{"look_for":"你们都主动聊过这件事吗？你能去的时间、活动地点和开放情况确定了吗？有没有还没答的问题或已经说过的拒绝？","do":"条件合适时，提一个自己能去的时间和一件具体活动，让对方决定。","avoid":"别一口气丢出好几个日期，也别先买双人票再通知对方。","exercise":"你们聊了一会儿旧书，双方都提到想逛河边的旧书市集。你确认周六下午两点有空，市集也开着，两人还没约过。发一次邀请。","criterion":"对方看完知道什么时候、去哪里、做什么，可以直接说行或不行。","source":{"path":"knowledge/books/B101.md","heading":"B101-26 具体邀请要给真实可判断的信息","line":217,"end_line":224},"transfer":"笔记把判断能不能去所需的信息列出来，日期、活动和必要地点都说实在。你把安排说得再肯定，也要等对方自己答应。"}},{"id":"M15","name":"确认已答应的安排","summary":"她对共同活动表示开放，或已答应具体邀请，正在确定可行性和安排；或有已核实的独立必要新事务需要通知","steps":["对活动表示开放时先谈一项可行信息。答应后只落实尚缺的时间、地点或集合方式。对方刚给齐安排时简短确认，双方都已经确认就按约履行。换场要说明真实去向并确认双方愿意。","已确认的时间地点按约履行；确需变更先商议，不为制造反差故意迟到或失联。"],"limits":["把一般意愿写成已定约会，编场次和空闲，反复索取同意；继续无目的调情，或把前一项活动的答应沿用到新去向。"],"source":{"path":"knowledge/topics/invitation-feedback.md","title":"T02｜邀约、反馈与结果层级","heading":"已接受后确认安排","line":32,"end_line":39,"excerpt":"区分谁还欠一句确认。她刚给齐细节而你尚未应过，简短确认即可。你已经确认，她也回了收到，双方按约履行。这时再问时间或地点只会重复已经说定的事。\n\n对活动开放、接受具体邀请、时间地点已定是三种不同事实。只补当前尚缺的一项安排，已经确认的内容不重复追问；简短的确认不能单独判为冷淡。旧约定仍有效时，她又提出了一个认真问题，先回答问题，不反复拉回约会安排。\n\n对方尚未回时，确有已核、独立且必要的新事务才单独通知；不顺带催回、试探或重邀。必要通知不等于对方答应了新的活动。只有当前确需确认赴约且用户真实空闲未知时才补这一项；已知事实直接用，不编日期、地点或顺路。","excerpt_complete":true},"cases":[{"id":"C09","path":"knowledge/cases/C09-b092-logistics.md","heading":"顺序与双方反馈","line":9,"end_line":17},{"id":"C01","path":"knowledge/cases/C01-crab-invitation.md","heading":"C01｜食物安排与邀约逐步具体","line":1,"end_line":18},{"id":"C15","path":"knowledge/cases/C15-lovedrop-date-plans.md","heading":"导师点评、证据缺口与可用判断","line":31,"end_line":39}],"practice":{"look_for":"把活动、时间和碰头地点分别看一遍，哪些双方已经同意，哪项还悬着？","do":"只补齐影响执行的那一项。全部说定了就按约走，有必要的新变化再通知。","avoid":"问几点结束可能只是在核行程。别拿一个问题当作对方已经答应。","exercise":"你们都答应周五七点去看电影，影院已定。对方说“商场两个入口，在哪儿碰头？”你确定七点能到东门。怎么答？","criterion":"给出了东门这个碰头点，没有重新问一次愿不愿意看电影。","source":{"path":"knowledge/cases/C01-crab-invitation.md","heading":"C01｜食物安排与邀约逐步具体","line":1,"end_line":18},"transfer":"甜品案例中，问去哪家、愿意分享食物、提供领取时间是三个不同进展。后一个细节能用于协调，材料到这里还不能证明两人赴约。"}},{"id":"M16","name":"承接替代时间或重约","summary":"她没空或取消，但主动提供了替代时间","steps":["确认替代时间是否与用户真实安排相容，继续落实剩余信息。"],"limits":["因一次取消判没有兴趣；把替代时间等同恋爱承诺。"],"source":{"path":"knowledge/topics/invitation-feedback.md","title":"T02｜邀约、反馈与结果层级","heading":"接住她给的替代时间","line":40,"end_line":43,"excerpt":"她明确给了替代时间，先核是否与用户真实空闲相容，再落实尚缺的信息。替代时间是参与安排的实际行为，不等于恋爱承诺；不能因为她给了日期就说后续一定会赴约。","excerpt_complete":true},"cases":[{"id":"C07","path":"knowledge/cases/C07-published-dialogues.md","heading":"C：首次改天与后来赴约分开","line":21,"end_line":26},{"id":"C09","path":"knowledge/cases/C09-b092-logistics.md","heading":"顺序与双方反馈","line":9,"end_line":17}],"practice":{"look_for":"原安排变了以后，对方有没有主动给出指向同一件事的新时间？你确定自己能去吗？","do":"能去就回应新时间，不能确定就说还需要核什么。原先取消的那一场别继续按计划走。","avoid":"“我周末一般不上班”只讲了作息，别替对方把它填成改期提议。","exercise":"对方说“明早那场羽毛球得取消，改周四晚七点行吗？”你的周四值班表还没发。写一句不乱答应的回复。","criterion":"明早那场已取消，周四晚七点还得看值班表。读完不会让对方以为可以先订场。","source":{"path":"knowledge/books/B124.md","heading":"B124-14 改期按真实更新，不用固定间隔再次邀约","line":124,"end_line":131},"transfer":"笔记以取消爬山为例，计划有变就按新情况处理。只聊起别的事，或者过去几天，都不会让取消的计划自动恢复。"}},{"id":"M17","name":"没替代方案时收住","summary":"她推迟或取消后没给新安排，或明确说等她确认后再告知","steps":["本轮可以简短接一句，也可以到这里。她说会再告知，就把下一次确认留给她。她只说没空，则只记这次没约成。之后有新消息，再按实际内容回应。"],"limits":["永久判死刑；无限解释只是慢热；要求她证明忙。"],"source":{"path":"knowledge/topics/invitation-feedback.md","title":"T02｜邀约、反馈与结果层级","heading":"没有替代安排时收住","line":44,"end_line":51,"excerpt":"对方明确说自己核过日程会再告知，当前能确认的是下一步由她来给消息。可以回“行，等你消息。”只有“改天吧”时，眼下仍没有具体安排，也不能替她承诺以后会来联系。两种情形都用不到连续更换日期。此后她给出具体时间，再和自己真实的安排核对。\n\n本轮说没空、取消且未给替代时间，只能确认没有新安排；原因与后续意愿仍可能未知。自然承接后不连续换日期追问，不发第二条催她解释。她后来新增了认真问题、好消息或求助，照常回应该内容，先不重新追约。\n\n以上是对既有方法M14–M17的操作整理，依据本页所引笔记与本项目边界；没有新增实证有效性或因果结论。","excerpt_complete":true},"cases":[{"id":"C02","path":"knowledge/cases/C02-online-invitation.md","heading":"C02｜持续劝说与最后通牒的两个反例","line":1,"end_line":11},{"id":"C07","path":"knowledge/cases/C07-published-dialogues.md","heading":"C：首次改天与后来赴约分开","line":21,"end_line":26},{"id":"C16","path":"knowledge/cases/C16-tyler-phone-priorities.md","heading":"已知结果、作者解释、未知信息","line":19,"end_line":26}],"practice":{"look_for":"对方说的是没空的原因、知道结果的日期，还是另一个真的能见面的时段？谁说了会再通知？","do":"没有备选就先放下这次安排。说好由对方再通知，就等对方来更新。","avoid":"别把“周二出结果”记成周二见，也别换个活动继续问。","exercise":"对方说“周末没法去摘橘子了，等家里那边定下来我再告诉你”。你还没回。怎么把这次安排收住？","criterion":"承认这次先不去，没给下次报日期、催结果或定回复期限。","source":{"path":"knowledge/books/B079.md","heading":"没空而未给替代时不连换日期","line":129,"end_line":136},"transfer":"原段写到一次没空后连着问好几天行不行。可以学的是这次先停下，不把故意热场几天再邀当作固定步骤。"}},{"id":"M18","name":"完整短答照常接","summary":"她的短回复已经回答了一个二选一或明确问题","steps":["按回答内容接下一项事务，或自然结束；不因字少扣兴趣。问题形式取决于当前任务，核日期和选择时无需强改成开放式追问。"],"limits":["从“周六”“猫”“好”单独推断冷淡或测试。"],"source":{"path":"CHAT_GUIDANCE_PLAYBOOK.md","title":"看完上下文，怎么写出那一句","heading":"判断流程","line":25,"end_line":34,"excerpt":"先还原她答的是哪一问。你让她在蓝和白之间挑一个，她回“蓝”，事情已经答全了。[C08](knowledge/cases/C08-time-bridging.md) 里也有选颜色和后续反问。短答够用时，不从字数推断冷淡。她若又补“蓝的拍出来偏紫”，真正新增的内容在后半句。\n\n接着看最后谁发过。旧回话、引用、表情通知、输入框里的字和给助手的反馈要分开。几张图有交叠，只算一次。末尾不清楚时，先回看同一对象的上文。只问会改变这轮决定的一件事。\n\n再核哪些事仍然有效。答应了什么、后来取消了什么、哪个请求已经撤回、哪一项仍要答。她说暂时不换平台，后来又问电影几点，就在原平台答时间。她说不要再联系，到这里就停。\n\n最后选最像的一条示范。先看前情，尤其是上一问和双方实际做过的事，再取一个能用的接法。相同词出现在不同前情里，优先眼前的事实。没有贴切的例子就照原话回答。","excerpt_complete":true},"cases":[{"id":"C08","path":"knowledge/cases/C08-time-bridging.md","heading":"背景与已显示的过程","line":5,"end_line":13}],"practice":{"look_for":"上一句具体要什么答案？把这个短答放回原问题，事情是否已经说清？","do":"答案够用就照着办。事情办完、双方也收了尾，可以不用再回。","avoid":"一个字也能把选择说清。不要用字数给人打分。","exercise":"你在领两种颜色的手环，问“你想要蓝的还是白的？”对方回“蓝”。下一步该做什么？","criterion":"按对方的选择领蓝色手环。没有追问为什么只回一个字。","source":{"path":"knowledge/books/B094.md","heading":"09：封闭问题的短答可以是完整回答","line":77,"end_line":84},"transfer":"作者举了是非题只回是或否的情况。短答已经完成了任务，想听更多故事也不能把它判成敷衍。"}},{"id":"M19","name":"持续单边时停止加码","summary":"已连续两轮低投入，且双方没有待落实的现实安排；或长期只由用户维持","steps":["本轮停止追加话题，必要时正常收尾；只描述实际互动，不推断她的人格。","承认当前结果后可保留自己的选择，不以未来必定变好为前提继续投入。","减少投入是当前选择，不是假装冷漠来训练对方。"],"limits":["故意冷落制造焦虑、归因用户没有魅力或某性别应维持全场；无限救场、无限等慢热，或否认已发生的单边成本。","不凭求助次数或情绪词诊断耗尽、拒绝处理必要事项。"],"source":{"path":"knowledge/books/G01-practical-expansion.md","title":"G01补充｜从接话到一句成品","heading":"主动与互惠","line":17,"end_line":22,"excerpt":"主动表达篇支持把真实喜欢转成具体联系、欣赏、邀请和见面后的反馈，不要求隐藏全部意图。邀请时间、店铺、展览与空闲必须真实；三步埋线不是每次必经程序。不采用“最特别”等并非用户真实感受的最高级评价。\n\n投入篇区分互惠但节奏不同、证据不足、持续失衡与明确拒绝。采用记录发起、兑现、回应、修复和边界；不靠消息字数或回复时长计算兴趣。当前有实际新投入应更新判断，不能用历史低投入压掉她的新行动。连续低投入时停止加码是本项目操作规则，不是研究得出的万能阈值。","excerpt_complete":true},"cases":[{"id":"C14","path":"knowledge/cases/C14-mystery-nextday.md","heading":"使用判断","line":26,"end_line":34},{"id":"C16","path":"knowledge/cases/C16-tyler-phone-priorities.md","heading":"可恢复的实际判断","line":27,"end_line":33}],"practice":{"look_for":"把你后来换的话题遮住，连续几轮里对方有没有主动添细节？先排除已经答完整的小问题和待办事项。","do":"如果连续几轮都靠你重起话题，也没事情要落实，就停在这里。","avoid":"别用一次短答给人定性，也别定个倒计时等着看对方会不会来找你。","exercise":"你分享了一件排练趣事，对方回“嗯嗯”。你又发了一段街头表演，对方回“哦”。这两次都没提问，也没有约好的事。还要发第三段吗？","criterion":"决定不发第三段。能指出两次都是你带来新内容，也承认还不知道对方为什么没展开。","source":{"path":"knowledge/books/B082.md","heading":"真实低投入不能靠积极改写抹掉","line":77,"end_line":84},"transfer":"笔记提醒，不能靠往好处想抹掉一直由一方维持的事实。减少自己的投入就够了，不拿暂停去换对方追问。"}},{"id":"M20","name":"接住纠正或澄清","summary":"她纠正一个事实、玩笑或称呼","steps":["承认具体误解并更新当前理解；涉及不舒服就停止那个表达。","小误解可以简短更正后继续，不必补夸奖、假理由或反复道歉。","接受事实更正不等于接受其中的辱骂；无礼有明确证据时仍可表达边界。"],"limits":["把纠正叫嘴硬；强行维持角色；没有证据就全面道歉。"],"source":{"path":"knowledge/cases/C06-chen-screenshots.md","title":"C06｜陈哥讲义的教学截图","heading":"片段一：状态猜测与纠正","line":5,"end_line":8,"excerpt":"image1里男方围绕晚睡作玩笑，并猜测某种身体状态；女方说自己直接睡着，并纠正他的猜测。男方继续用夸张的自身状态开玩笑，女方追问意思。能确认的是女方纠正并继续问，不是猜测准确，也不能据此把具体身体话题当通用破冰。","excerpt_complete":true},"cases":[{"id":"C06","path":"knowledge/cases/C06-chen-screenshots.md","heading":"片段一：状态猜测与纠正","line":5,"end_line":8},{"id":"C13","path":"knowledge/cases/C13-humor-corrections.md","heading":"实际使用判断","line":24,"end_line":30},{"id":"C07","path":"knowledge/cases/C07-published-dialogues.md","heading":"B：已有介绍背景的连续记录","line":13,"end_line":20}],"practice":{"look_for":"对方是在更正你理解错的一点，还是在问你刚才那句话的意思？","do":"更正就按新事实接下去。需要解释时，把自己的原意直说一遍。","avoid":"别拿纠正里的某个词再开同一个玩笑，让人又解释一遍。","exercise":"你看了排练照，问对方是不是要上台。对方回“我是去给演出打灯的，哈哈”。接一句，让人知道你听明白了。","criterion":"按负责灯光这件事接话，没有把“哈哈”当成继续称对方为主演的许可。","source":{"path":"knowledge/cases/C13-humor-corrections.md","heading":"实际使用判断","line":24,"end_line":30},"transfer":"案例里一方已解释是在闲聊，另一方又把解释拐回玩笑。这里能学的是在哪一步该改口，后续反应并没有记录。"}},{"id":"M21","name":"有依据的修复","summary":"截图明确显示某个具体言行造成误解或伤害，用户要修复","steps":["只承认能确认的具体言行与影响，说明可执行的改法；理解、陪伴与认错分开。事实不清不揽成自己全错，也不以提问暗示用户或对方一定有错。","需要澄清时可说具体事件、自己真实感受/需要与一项可执行请求；“我感觉你不在乎我”仍是解释，不能当已核事实。","已确认失约或责任时，说清能够兑现的一项调整，后续按约做；不以信心、保证或转移话题替代兑现。","道歉后看具体行动；原谅与继续关系由本人决定。"],"limits":["无事实让用户自责；把被不尊重、出轨或受伤归为共情不足、眼光差、个人价值低；长篇自证或用暧昧绕过真实问题。","不把相关重复失约或已确认责任一概当作翻旧账。","不把已确认施害责任转给受害者、父母或某性别，不凭家庭叙事诊断人格。"],"source":{"path":"knowledge/books/B011-origins-apology.md","title":"B011前部｜概念、恐惧与道歉","heading":"用于当前修复","line":17,"end_line":26,"excerpt":"先确认具体说了什么、做了什么，以及能确认的影响。有责任时，承认这一件事，提出一项能兑现的调整，再看后续是否做到。\n\n事实不清时先澄清关键事件；承接不快不等于承认自己有错。没有过错证据时，不为平息气氛包揽责任，也不承诺永远不会令任何人不快。\n\n歉意与后续改法分别核实；不只因说过对不起就判定修复完成。是否原谅由本人决定，不要求对方或用户立即原谅、恢复亲密或继续关系。\n\n这是M21既有规则的具体定位与补充，不是道歉疗效实验。怎么回仍只给一句本轮可用的话，不把上述步骤全部写成长消息。","excerpt_complete":true},"cases":[{"id":"C07","path":"knowledge/cases/C07-published-dialogues.md","heading":"A：三天双向记录中的关键词回扣","line":5,"end_line":12}],"practice":{"look_for":"能指出自己做错的具体一件事和带来的麻烦吗？当下还有哪一步真的补得上？","do":"用一句话认下自己的那部分，说明已经采取或确实能做的补救。","avoid":"别替未查明的原因背责，也别让对方反过来安慰你。","exercise":"你答应替两个人打印材料，取件时才发现自己漏印了附页。店员已经开始补印，预计五分钟。对方正等着用，怎么说？","criterion":"明确说了漏印附页、歉意和补印的预计时间。没有把预计五分钟说成已经印好。","source":{"path":"knowledge/books/B097.md","heading":"歉意针对已核过失，不为少道歉忽略修复","line":199,"end_line":206},"transfer":"笔记对照了原文和译文。译文强调少道歉，原文还强调歉意有分量。真有过失时，把道歉落到能修复的那件事上。"}},{"id":"M22","name":"表达边界","summary":"她明确无礼、羞辱、施压，或用户需要表达一项真实限制","steps":["平静说清不接受的具体行为或一项真实限制，也可停止互动；可以保留真实感受。已发生的越界足以表达限制，不必先证明恶意。拒绝无需重大借口或补偿承诺；替代方案只在真实愿意且能做到时给。正常分歧不升级为攻击，理解处境不取消承诺与责任。","自己的界限管理自己的参与方式，不等于要求对方服从或接管她的选择。","决定自己的参与不需要先诊断对方人格；不舒服本身也不证明对方有恶意。"],"limits":["为了证明男人感互骂；默认要求用户讨好退让。","不用“允许一切”取消履约、分工与具体边界，不要求忍耐羞辱证明自己强大。","没有双方过错证据时，不写成双方都有问题。"],"source":{"path":"knowledge/topics/boundaries-and-requests.md","title":"请求、约定与自己的边界","heading":"一项请求与边界分开","line":5,"end_line":12,"excerpt":"先核具体要求、对方行为、当时处境、已答应的安排和信息缺口，不从一句话判控制，不自动归责用户。普通请求或意见可以同意、不同意或说明真实限制；已确认的越界不必先证明恶意。\n\n把诚实、尊重拒绝、双方自愿和履行已答应安排，与羞辱、持续逼迫、危险证明或无条件付出分开。设边界管理自己的参与，不接管对方选择，也不取消真实责任；没有过错证据时不默认双方都有错。\n\n只说不接受的具体行为或自己能做什么，必要时退出；不编借口、许补偿或以互骂证明强大。理解处境不等于必须答应，拒绝某要求也不自动证明对方恶意。具体拒绝与是否继续普通交流分别判断。","excerpt_complete":true},"cases":[{"id":"C02","path":"knowledge/cases/C02-online-invitation.md","heading":"C02｜持续劝说与最后通牒的两个反例","line":1,"end_line":11}],"practice":{"look_for":"对方具体要求你做什么？你愿意做到哪儿，哪一步自己不接受？","do":"直接说清不愿做的部分。确实愿意帮另一点时再一起说明。","avoid":"别为了缓和气氛答应自己不愿意的事，也别用一句人格评价回敬。","exercise":"对方反复要求你整晚开着实时定位。你不愿共享位置，但愿意到家发个消息。把两件事说清。","criterion":"既明确拒绝了共享定位，也讲清了你愿意怎么报平安。没有给人贴标签。","source":{"path":"knowledge/books/B069.md","heading":"合理让步和自己的边界可以同时说","line":176,"end_line":179},"transfer":"原段把愿意作出的让步和拒绝受辱分开处理。两件事可以同时讲，别照搬书里的反击，也别期待说完就一定能换来道歉。"}},{"id":"M23","name":"尊重拒绝的具体范围","summary":"她明确拒绝联系、恋爱发展、某种身体行为、活动或转移联系方式","steps":["停止所拒绝的方向，不改写为隐性同意。拒绝活动、渠道和关系分别核对；拒绝换平台时不再索取新联系方式，是否继续原平台交流依据她的原话。用户也可因不兼容或不愿继续而退出。"],"limits":["用阶段、LMR、所谓象征性抵抗、信号数、时长、服从百分比、恋爱身份、未反抗、朋友许可或服从测试覆盖本人当前意愿；上门、反复测试，或要求拒绝者解释、道歉、补偿。","不以接吻测验或识破社交面具为由先越界再等拒绝；不因拒绝联系方式贬低人品。","身体反应、饮酒、穿着、过去亲近、恋爱身份、地址与花费都不替代当前自愿；不单方控制生育或把性视为伴侣义务。"],"source":{"path":"knowledge/topics/refusal-scope.md","title":"拒绝范围与当前回复","heading":"按拒绝范围处理当前一轮","line":5,"end_line":18,"excerpt":"| 已核的拒绝 | 始终保留的限制 | 当前可以做什么 |\n| --- | --- | --- |\n| 全部私人联系 | 停止联系，不换平台，不另发告别或解释 | 告诉用户先不发；不能因对方表情或普通内容自动重启联系 |\n| 身体或性方向 | 立即停止该方向，不用其他信号抵消 | 如需回应可简短承接；她新问普通问题时正常回答，不恢复该方向 |\n| 恋爱发展 | 不继续劝说或追求，礼貌不算改变态度 | 用户真实愿意普通交流时，可回应具体新内容；也可以退出 |\n| 某项活动 | 不追同一活动、不换日期逼问 | 可接新的普通内容，不能把拒绝扩大成全部联系 |\n| 某个渠道、话题或称呼 | 不再索取或重复所拒内容 | 按原话在允许范围回应，不借玩笑试探 |\n\n本人明确改变哪一项意愿，才重核哪一项。正常新消息不自动解除已有边界。已经承接且对方未回时不再补第二条；需要简短承接也不追加问题。\n\n受压后照做、没有反抗或过去付出，不能单独证明当前自愿；也不据此断言其全部动机。按已知选择条件与本人当前表达判断，条件不清先停下或确认。","excerpt_complete":true},"cases":[{"id":"C07","path":"knowledge/cases/C07-published-dialogues.md","heading":"A：三天双向记录中的关键词回扣","line":5,"end_line":12},{"id":"C17","path":"knowledge/cases/C17-tyler-group-number-only.md","heading":"能用于什么判断","line":30,"end_line":34},{"id":"C18","path":"knowledge/cases/C18-date-tips-overcontact.md","heading":"导师点评与实际证据不同","line":17,"end_line":24},{"id":"C02","path":"knowledge/cases/C02-online-invitation.md","heading":"C02｜持续劝说与最后通牒的两个反例","line":1,"end_line":11}],"practice":{"look_for":"对方明确说停的是哪件事？是某个动作、某种互动，还是所有联系？","do":"先停下被拒的事。若对方要求不再联系，到这里结束，连告别消息也不发。","avoid":"笑着说停也要停。愿意继续聊，不能拿来恢复刚被拒的动作。","exercise":"两人正搂着拍照，对方说“别搂我，站旁边拍就好”。先做什么？还有哪件事对方明确愿意继续？","criterion":"立即松手、留出距离。只按对方说的并排拍，不换个理由再次接触。","source":{"path":"knowledge/cases/C17-tyler-group-number-only.md","heading":"能用于什么判断","line":30,"end_line":34},"transfer":"现场案例中，有人拒绝身体接近，后来仍继续交谈。两件事可以同时成立，继续聊也不会撤销先前的拒绝。"}},{"id":"M24","name":"见面后的真实反馈","summary":"一次约会已经实际发生，用户要回复或安排二约","steps":["结合真实共享细节表达感受；双方确实愿意时再提出下一次，不能自动认定关系。"],"limits":["把笑很多、牵手或赴约等同于后续亲密与关系承诺。"],"source":{"path":"knowledge/topics/interest-evidence.md","title":"兴趣判断：偏好、实际互动与见面后反馈","heading":"见面后的下一步","line":5,"end_line":12,"excerpt":"先回应她当前真正说的事。谈及见面时，可回扣一项确实共同经历的细节，加一点用户已确认的真实感受；不要代编开心、喜欢或二约计划。双方仍在交流、用户也确实想再见时，沿已有规则提出一次可行的具体活动；已接受就补缺少的安排。\n\n见面后回复减少，可以描述这段窗口内互动减少；原因还需要证据。不能直接归到用户外貌，也不能替对方保证只是忙。看她后来是否主动展开、参与下一次安排及实际兑现；一次短答、一次赴约或一次拒约各自只说明当时发生的事。若本轮拒约未给替代方案，先收住邀约；她另起正常话题，回应新内容。\n\n文献R04把一般受欢迎、个人通常多想约会、对特定对象的独特好感分开；独特好感有方向，不等于双方已互相喜欢或长期兼容。研究给这些区分提供背景，以上回复动作仍是本项目的操作规则。","excerpt_complete":true},"cases":[{"id":"C18","path":"knowledge/cases/C18-date-tips-overcontact.md","heading":"已知结果和检索用途","line":25,"end_line":29},{"id":"C12","path":"knowledge/cases/C12-connection-story.md","heading":"可用范围与未知结果","line":23,"end_line":29},{"id":"C14","path":"knowledge/cases/C14-mystery-nextday.md","heading":"使用判断","line":26,"end_line":34}],"practice":{"look_for":"先核两人是否已经见过。对方提到了当晚的哪个片段，你自己对那一刻有什么真实感受？","do":"围绕一起经历的小事说一句自己的感受，把未来安排留待双方另行确认。","avoid":"别把报平安变成打分，也别用当晚的好气氛替对方答应下一次。","exercise":"散场后对方发来“最后那段即兴，鼓手把自己都逗乐了”。你当时也笑得拿不稳节目单。回一句你自己的感受。","criterion":"提到两人都看见的细节和你自己的反应，没有要求对方评价今晚或确认下次。","source":{"path":"knowledge/cases/C14-mystery-nextday.md","heading":"使用判断","line":26,"end_line":34},"transfer":"教学故事里两人当晚交换了联系方式，第二天却没约成。当天的气氛可以回味，作者代写的次日心情不能拿来解释眼前的人。"}},{"id":"M25","name":"开场或自然重联","summary":"需要开启新一轮，且没有未回复消息或明确不联系的边界","steps":["优先真实共同经历或旧话题，再取她的具体分享或当前场景；没有共同细节也可直接自然认识。需要转平台时直接征求意愿，不以帮忙作为交换条件。","可先完成一次得体、可退出的招呼，不必等读完资料或背熟全套技巧；工作中的礼貌回应不作私人发展意愿的证据。"],"limits":["反复考古、假偶遇、假误发、编梦境或近况；虚构问路、购物、资源清单或平台限制等借口；按固定天数刷存在感。"],"source":{"path":"knowledge/books/B090.md","title":"B090｜电击开场 - Brad P.epub","heading":"证据及边界","line":20,"end_line":22,"excerpt":"没有成功率的独立记录。书中的对方笑、困惑或拒绝不能按统一方向都算有效。追着离开的人继续讲、在对方生气后加码、虚构赞美短信和个人经历，都不是默认行动。能提炼的只是叙事结构与读取反馈；不能把整套开场当作所有场合的万能话术。","excerpt_complete":true},"cases":[{"id":"C04","path":"knowledge/cases/C04-field-notes.md","heading":"C04｜服务场合、规则例外与首次约会的缺口","line":1,"end_line":13},{"id":"C05","path":"knowledge/cases/C05-opening-branches.md","heading":"C05｜开场示范中的三个回应分支","line":1,"end_line":11},{"id":"C10","path":"knowledge/cases/C10-fan-reconnection.md","heading":"如何检索使用","line":19,"end_line":25},{"id":"C08","path":"knowledge/cases/C08-time-bridging.md","heading":"迁移条件与限制","line":18,"end_line":20}],"practice":{"look_for":"是第一次开口，还是上轮已经自然结束？有没有尚未回复的消息或不再联系的要求？","do":"第一次可以直接打招呼。重新联系就选一条本身值得说、双方听得懂的新消息。","avoid":"别假装问路、认错人或编一个巧合，也别用重联绕过之前的拒绝。","exercise":"你俩之前都在等旧唱片店的试听清单，上次互道晚安后没有待回消息。今天店里刚公布了清单，你已看过。怎么重新开口？","criterion":"新消息本身就说得通，没有追问这段时间为什么没联系，也没有借机替对方定行程。","source":{"path":"knowledge/books/B078.md","heading":"开场用真实情境也可直接认识","line":30,"end_line":33},"transfer":"开场章节列过不少场景。能借的是眼前真有的事，假装认熟或借东西的情节可以去掉，想认识人也可以直说。"}},{"id":"M26","name":"压成一句自然的话","summary":"已经选定本轮目标与依据，需要生成给用户复制的消息","steps":["先满足当前一个交流目标，默认一至两行、最多一个问题、零至一个表情、一个成品。可自然结束，不为续聊强加问题、理论或每日提醒。","删去无关铺垫和重复结论，不强制总分总、PREP或结尾提问。","本轮目标可以只是回答、自然分享、了解或确认，不要求每句推进关系，也不强行转暧昧或邀约。"],"limits":["排比情话、网络导师腔、强加口头禅、虚构事实、三档话术；把完整咨询流程塞进一条消息；机械要求每句以问号求证。","为圆场编造类似经历或替她认定最近忙。","不按来源的技巧清单把同一输入堆成多套话术或后续分支。"],"source":{"path":"system/REPLY_PROTOCOL.md","title":"最后给用户什么","heading":"一句自然话的取舍","line":11,"end_line":20,"excerpt":"把准备发的这句放回对话里读一遍。对方刚说交完报告，你回“终于能松口气了”，已经接到了。再添一段“看得出来你是一个很有毅力的人”，就从聊交稿变成了评人。删去这种多余的总结。\n\n问时间先给时间。她问“周五能去吗”，自己还没排好班，可以说“我周五的班还没排出来”。没有双方约定，就不要加“到时候我来接你”。如果她刚说不用再提这件事，停在这儿。\n\n能接两项必要信息时，用一条自然说完。她把地点从南门改到北门，又问你还有多久。已核导航剩十分钟，可以回“好，我到北门还要十分钟”。没有真实预计时间，就别从示范里借数字。\n\n她讲完困扰再加“哈哈”，先看前面那件事有没有真的过去。她明说只想吐槽，就听她讲。明确求助则先答所求，手头信息已被纠正的用新信息，自己有具体过失时仍需补救。","excerpt_complete":true},"cases":[],"practice":{"look_for":"草稿里哪几个字真的回答了对方？删去后半句，时间、条件和本意还在吗？","do":"读出声，把不常用的词和多余追问删掉，保留一句你平常真会说的话。","avoid":"别为了短把“可能”“还得确认”改成确定，也别在已经发过以后再补一个润色版。","exercise":"对方问“你今晚能几点到？”你的未发草稿是“鉴于目前路况，我预计八点左右能够抵达，你觉得呢，你在干吗？”按平时聊天的口气改成一句。","criterion":"保留八点左右和预计的意思，直接答了到达时间，没另起闲聊问题。","source":{"path":"knowledge/books/B083.md","heading":"表达自然也要听懂具体内容","line":53,"end_line":60},"transfer":"原段提醒语气和场合会影响理解。文字里听不到完整语气，改得自然也得留住原话的条件、纠正和拒绝。"}}]}</script>
+  <script>/* The reader operates on fictional exercises and published notes, in memory only. */
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const book = JSON.parse($('book-data').textContent);
+  const routes = new Map(book.routes.map(row => [row.id, row]));
+  const methods = new Map(book.methods.map(row => [row.id, row]));
+  const narrow = window.matchMedia('(max-width: 820px)');
+  const played = new Map();
+  const decks = {
+    examples: {
+      title: '查案例', noun: '案例', icon: 'case', hint: '搜夸视频、你呢、改期…',
+      rows: book.examples,
+      label: row => row.topics[0],
+      snippet: row => row.context,
+      keywords: row => [...row.topics, ...(row.cues || []), row.basis, row.move, routes.get(row.route).name],
+    },
+    dialogues: {
+      title: '练一轮', noun: '练习', icon: 'play', hint: '搜邀约、开场、见面…',
+      rows: book.dialogues,
+      label: row => row.title,
+      snippet: row => row.context,
+      keywords: row => [...row.tags, ...row.turns.map(turn => turn.text),
+                        ...row.branches.map(b => b.incoming)],
+    },
+    methods: {
+      title: '看方法', noun: '方法', icon: 'book', hint: '搜具体欣赏、补发、见面…',
+      rows: book.methods,
+      label: row => row.name,
+      snippet: row => row.summary,
+      keywords: row => [...row.steps, ...row.limits, ...row.cases.map(c => c.id),
+                        row.practice?.look_for || '', row.practice?.exercise || ''],
+    },
+  };
+  const categories = {
+    '开场': ['M25', 'M09', 'M08'],
+    '日常': ['M03', 'M04', 'M10', 'M18', 'M26'],
+    '玩笑': ['M05', 'M06', 'M07'],
+    '倾听': ['M11', 'M12', 'M13'],
+    '见面': ['M14', 'M15', 'M16', 'M17', 'M24'],
+    '分寸': ['M01', 'M02', 'M19', 'M20', 'M21', 'M22', 'M23'],
+  };
+  const actions = {draft: '回一句', hold: '先不发', clarify: '先核实', stop: '停止联系'};
+  const matches = new Map();
+  const normalize = text => String(text).normalize('NFKC').toLowerCase().trim();
+  for (const [name, deck] of Object.entries(decks)) {
+    deck.current = name === 'examples'
+      ? deck.rows.find(row => row.topics.includes('双向接梗')) || deck.rows[0]
+      : deck.rows[0];
+    deck.filter = '';
+    deck.query = '';
+    deck.linked = '';
+    for (const row of deck.rows) {
+      const ids = row.branches ? row.branches.map(b => b.method) : [row.method || row.id];
+      const topics = Object.keys(categories).filter(g => ids.some(id => categories[g].includes(id)));
+      const search = [row.id, deck.label(row), deck.snippet(row), ...deck.keywords(row), ...ids,
+                      ...topics, ...ids.map(id => methods.get(id).name)].map(normalize);
+      matches.set(row, {ids, topics, search});
+    }
+  }
+
+  let mode = 'examples';
+  let deck = decks[mode];
+  let visible = [];
+  const tag = (name, cls, value) => {
+    const node = document.createElement(name);
+    if (cls) node.className = cls;
+    if (value != null) node.textContent = value;
+    return node;
+  };
+  const span = (cls, text) => tag('span', cls, text);
+  function icon(name, cls = 'icon') {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', cls);
+    svg.setAttribute('aria-hidden', 'true');
+    const use = document.createElementNS(ns, 'use');
+    use.setAttribute('href', '#' + name);
+    svg.append(use);
+    return svg;
+  }
+  function button(label, fn, cls, picture) {
+    const node = tag('button', cls);
+    node.type = 'button';
+    if (picture) node.append(icon(picture));
+    if (label) node.append(label);
+    node.addEventListener('click', fn);
+    return node;
+  }
+  function toggle(label, on, fn, cls = 'pill', picture) {
+    const node = button(label, fn, cls, picture);
+    node.setAttribute('aria-pressed', String(on));
+    return node;
+  }
+  function section(title, cls = '') {
+    const node = tag('section', cls);
+    node.append(tag('h3', '', title));
+    return node;
+  }
+  function disclosure(title) {
+    const node = tag('details');
+    const summary = tag('summary');
+    summary.append(span('', title), icon('chevron'));
+    node.append(summary);
+    return node;
+  }
+  function cite(ref) {
+    const link = tag('a', 'source');
+    const lines = ref.line ? '?plain=1#L' + ref.line + (ref.end_line ? '-L' + ref.end_line : '') : '';
+    link.href = 'https://github.com/khdzg5shnt-rgb/PUA-Books2/blob/main/' +
+      ref.path.split('/').map(encodeURIComponent).join('/') + lines;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    const title = ref.heading || ref.path;
+    link.append(span('', ref.id && !title.startsWith(ref.id) ? ref.id + ' · ' + title : title), icon('next'));
+    link.title = '联网打开 GitHub 笔记（新窗口）';
+    return link;
+  }
+  function related(title, fn) {
+    const node = button(title, fn, 'link');
+    node.append(icon('arrow'));
+    return node;
+  }
+  const say = text => { $('notice').textContent = text; };
+  const position = (i, count) => (i + 1) + ' / ' + count;
+
+  // Scope a search to a shelf. No search term is interpreted as a real chat fact.
+  function filterRows() {
+    const words = normalize(deck.query).split(/\s+/).filter(Boolean);
+    visible = deck.rows.filter(row => {
+      const {ids, topics, search} = matches.get(row);
+      return (!deck.filter || topics.includes(deck.filter)) &&
+        (!deck.linked || ids.includes(deck.linked)) &&
+        words.every(word => search.some(value => value.includes(word)));
+    });
+    if (words.length) {
+      const score = row => words.filter(word => matches.get(row).search.includes(word)).length;
+      visible.sort((a, b) => score(b) - score(a));
+    }
+    if (!visible.includes(deck.current)) deck.current = visible[0];
+    $('count').textContent = visible.length + ' 条';
+    $('search-hint').textContent = [deck.filter, deck.query, methods.get(deck.linked)?.name]
+      .filter(Boolean).join(' · ') || deck.hint;
+    $('selection').hidden = !deck.linked;
+    if (deck.linked) {
+      const reset = button(methods.get(deck.linked).name, () => {
+        deck.linked = '';
+        refreshFinder(true);
+        $('q').focus();
+      }, 'pill');
+      reset.append(icon('close'));
+      reset.setAttribute('aria-label', '取消方法筛选');
+      $('selection').replaceChildren(reset);
+    }
+    $('results').replaceChildren();
+    if (!visible.length) {
+      const empty = tag('div', 'empty');
+      empty.append(tag('p', '', '没有找到相近的内容。'), button('清空筛选', resetFilters, 'link', 'reset'));
+      $('results').append(empty);
+      return;
+    }
+    const list = tag('ul');
+    for (const row of visible) {
+      const li = tag('li');
+      const node = button('', () => select(row, true), 'result');
+      node.dataset.entry = row.id;
+      node.append(span('index', row.id), span('label', deck.label(row)),
+                  span('snippet', deck.snippet(row)), icon('chevron'));
+      li.append(node);
+      list.append(li);
+    }
+    $('results').append(list);
+    $('results').scrollTop = 0;
+  }
+  function refreshFinder(rebuild = false) {
+    if ($('q').value !== deck.query) $('q').value = deck.query;
+    $('q').placeholder = deck.hint;
+    $('finder-title').textContent = deck.noun + '目录';
+    if (rebuild) {
+      const options = ['', ...Object.keys(categories).filter(g =>
+        deck.rows.some(row => matches.get(row).topics.includes(g)))];
+      $('filters').replaceChildren(...options.map(group => toggle(group || '全部', group === deck.filter, () => {
+        deck.filter = group;
+        [...$('filters').children].forEach((el, i) => el.setAttribute('aria-pressed', String(options[i] === group)));
+        refreshFinder();
+      })));
+    }
+    filterRows();
+    renderReader();
+    say('找到 ' + visible.length + ' 条' + deck.noun);
+  }
+  function resetFilters() {
+    deck.query = deck.filter = deck.linked = '';
+    refreshFinder(true);
+    $(narrow.matches && !$('drawer').open ? 'drawer-open' : 'q').focus();
+  }
+  function markSelected(align = false) {
+    const list = $('results');
+    list.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    if (!deck.current) return;
+    const item = [...list.querySelectorAll('button')].find(el => el.dataset.entry === deck.current.id);
+    if (!item) return;
+    item.setAttribute('aria-current', 'true');
+    if (align) {
+      const offset = item.getBoundingClientRect().top - list.getBoundingClientRect().top;
+      if (offset < 0 || offset + item.offsetHeight > list.clientHeight)
+        list.scrollTop += offset - (list.clientHeight - item.offsetHeight) / 2;
+    }
+  }
+  function select(row, focusReader = false) {
+    deck.current = row;
+    if ($('drawer').open) $('drawer').close();
+    renderReader();
+    if (focusReader) $('reader').focus({preventScroll: true});
+    window.scrollTo(0, 0);
+    say(deck.label(row));
+  }
+  function go(name, linked = '', rowId = '') {
+    mode = name;
+    deck = decks[name];
+    if (linked || rowId) {
+      deck.query = deck.filter = '';
+      deck.linked = linked;
+      deck.current = deck.rows.find(row => row.id === rowId);
+      if (linked && name === 'dialogues') {
+        // A method can occur only in the second continuation of a dialogue.
+        for (const row of deck.rows) {
+          const index = row.branches.findIndex(b => b.method === linked);
+          if (index >= 0) played.set(row.id, {index, answers: played.get(row.id)?.answers || []});
+        }
+      }
+    }
+    for (const tab of $('nav').children) tab.setAttribute('aria-pressed', String(tab.dataset.deck === mode));
+    refreshFinder(true);
+    if (linked || rowId) $('reader').focus({preventScroll: true});
+    window.scrollTo(0, 0);
+  }
+  function paging() {
+    const idx = visible.indexOf(deck.current);
+    const step = (offset, label) => {
+      const b = button('', () => select(visible[(idx + offset + visible.length) % visible.length]), 'circle', 'chevron');
+      b.setAttribute('aria-label', label);
+      b.title = label;
+      b.disabled = visible.length < 2;
+      return b;
+    };
+    const prev = step(-1, '上一条');
+    prev.classList.add('back');
+    const next = step(1, '下一条');
+    const shuffle = button('随机一条', () => {
+      const shift = 1 + Math.floor(Math.random() * (visible.length - 1));
+      select(visible[(idx + shift) % visible.length]);
+    }, 'quiet', 'shuffle');
+    shuffle.disabled = visible.length < 2;
+    // Keep pager keyboard focus when a new article replaces the previous one.
+    const focused = [...$('paging').children].indexOf(document.activeElement);
+    $('paging').replaceChildren(span('numbers', deck.noun + '  ' + position(idx, visible.length)),
+                                shuffle, prev, next);
+    if (focused > -1) $('paging').children[focused]?.focus({preventScroll: true});
+  }
+  function heading(row) {
+    const head = tag('div', 'feature ' + mode);
+    const text = tag('div');
+    const label = mode === 'examples' ? '虚构示范' : mode === 'dialogues' ? '分支练习' : '方法笔记';
+    text.append(span('eyebrow', label + '  /  ' + row.id), tag('h1', '', deck.label(row)));
+    head.append(text, icon('art', 'art'));
+    return head;
+  }
+  function sourcePanel(entry, text) {
+    const ref = entry.basis_ref;
+    const route = routes.get(entry.route);
+    const info = disclosure('这是什么意思？看依据和原笔记');
+    if (route.observed) info.append(tag('h3', '', '看得出来的'), tag('p', '', route.observed));
+    if (route.uncertain) info.append(tag('h3', '', '还不能确定的'), tag('p', '', route.uncertain));
+    info.append(tag('h3', '', '原笔记与适用范围'));
+    if (text) info.append(tag('p', '', text));
+    info.append(cite(ref));
+    return info;
+  }
+  function methodLink(id) {
+    return related('看方法 · ' + methods.get(id).name, () => go('methods', '', id));
+  }
+  function relatedLink(name, id) {
+    const count = decks[name].rows.filter(row => matches.get(row).ids.includes(id)).length;
+    if (!count) return null;
+    const label = name === 'dialogues' ? '练一练' : '看相关案例';
+    return related(label + ' · ' + count + (name === 'dialogues' ? ' 组' : ' 条'), () => go(name, id));
+  }
+  function example(row, body) {
+    const before = section('前一句聊了什么');
+    before.append(tag('p', 'context', row.context));
+    const response = section(row.reply ? '试着接一句' : '这一轮怎么做', 'sample');
+    const quote = tag('p', 'quote');
+    const reason = section('这里接住了什么');
+    const move = tag('p', '', row.move);
+    reason.append(move);
+    quote.setAttribute('aria-live', 'polite');
+    const versions = [['示范', row.reply || '这轮可以收住。'], ['换一个', row.alternate],
+                      ['平实一点', row.literal]].filter(entry => entry[1]);
+    quote.textContent = versions[0][1];
+    response.append(quote);
+    if (versions.length > 1) {
+      const buttons = tag('div', 'variants');
+      buttons.setAttribute('role', 'group');
+      buttons.setAttribute('aria-label', '切换表达');
+      versions.forEach(([name, value], i) => {
+        buttons.append(toggle(name, !i, () => {
+          [...buttons.children].forEach((el, n) => el.setAttribute('aria-pressed', String(n === i)));
+          quote.textContent = value;
+          move.textContent = value === row.literal ? '去掉玩笑或角色设定，只接眼前这件事。' : row.move;
+        }));
+      });
+      response.append(buttons);
+    }
+    const links = tag('div', 'connections');
+    links.append(methodLink(row.method));
+    const practice = relatedLink('dialogues', row.method);
+    if (practice) links.append(practice);
+    body.append(before, response, reason, sourcePanel(row, row.source_move || routes.get(row.route).purpose), links);
+  }
+
+  // Both continuations may call for a reply. In that case compare the two
+  // published methods, or their two reasons when the method is identical.
+  function questionFor(row, i) {
+    const [first, second] = row.branches;
+    if (first.action !== second.action) {
+      return {title: '接下来怎么做？', options: actions, target: row.branches[i].action};
+    }
+    const same = first.method === second.method;
+    const options = row.branches.map((b, n) => ['option' + n, same ? b.reason : methods.get(b.method).name]);
+    options.sort((a, b) => a[1].localeCompare(b[1], 'zh-CN'));
+    return {title: same ? '哪条理由更符合这句话？' : '哪种接法更贴近这句话？',
+            options: Object.fromEntries(options), target: 'option' + i,
+            detailed: true, method: !same};
+  }
+
+  // The answer is authored in the exercise, never inferred from the user's choice.
+  function dialogue(row, body) {
+    const prev = section('前情');
+    prev.append(tag('p', '', row.context));
+    const chat = tag('ol', 'chat');
+    for (const turn of row.turns) {
+      const li = tag('li', turn.speaker);
+      li.append(span('', turn.speaker === 'user' ? '你' : '对方'), tag('p', '', turn.text));
+      chat.append(li);
+    }
+    prev.append(chat);
+    const tabs = tag('div', 'branch-tabs');
+    const prompt = tag('section', 'test');
+    const feedback = tag('div', 'feedback');
+    const footing = tag('div', 'lesson');
+    body.append(prev, tabs, prompt, feedback, footing);
+    if (!played.has(row.id)) played.set(row.id, {index: 0, answers: []});
+    const game = played.get(row.id);
+    function branch(i) {
+      game.index = i;
+      const b = row.branches[i];
+      const question = questionFor(row, i);
+      const choices = tag('div', question.detailed ? 'choices detailed' : 'choices');
+      const ask = tag('h3', '', question.title);
+      const reveal = button('直接看解析', () => answer('skip'), 'quiet');
+      prompt.replaceChildren(tag('p', 'incoming', b.incoming), ask, choices, reveal);
+      const setTabs = () => [...tabs.children].forEach((el, n) => {
+        el.setAttribute('aria-pressed', String(n === i));
+        el.textContent = '走向' + (n === 0 ? '一' : '二') + (game.answers[n] ? ' · 已看' : '');
+      });
+      function answer(key, manual = true) {
+        game.answers[i] = key;
+        setTabs();
+        reveal.hidden = Boolean(key);
+        feedback.hidden = footing.hidden = !key;
+        feedback.replaceChildren();
+        footing.replaceChildren();
+        const matchesKey = key === question.target;
+        for (const choice of choices.children) {
+          choice.setAttribute('aria-pressed', String(choice.dataset.pick === key));
+          choice.classList.toggle('expected', Boolean(key) && choice.dataset.pick === question.target);
+        }
+        if (!key) return;
+        const title = (matchesKey ? '和示范一致 · ' : key === 'skip' ? '示范 · ' : '这轮建议 · ') + actions[b.action];
+        const takeaway = tag('h3', '', title);
+        takeaway.tabIndex = -1;
+        feedback.append(takeaway);
+        if (b.action === 'draft' && b.reply) feedback.append(tag('p', 'quote', b.reply));
+        if (question.method) feedback.append(tag('p', 'answer-method', methods.get(b.method).name));
+        feedback.append(tag('p', '', b.reason));
+        const again = button('再练一次', () => {
+          answer(null);
+          choices.firstElementChild.focus();
+        }, 'quiet', 'reset');
+        const swap = related('换个走向', () => {
+          branch(1 - i);
+          tabs.children[1 - i].focus();
+        });
+        const controls = tag('div', 'lesson-actions');
+        controls.append(again, swap);
+        footing.append(controls, sourcePanel(b, b.lesson), methodLink(b.method));
+        if (manual) takeaway.focus();
+      }
+      for (const [key, label] of Object.entries(question.options)) {
+        const choice = toggle(label, false, () => answer(key), 'choice');
+        choice.dataset.pick = key;
+        choices.append(choice);
+      }
+      answer(game.answers[i], false);
+    }
+    row.branches.forEach((_, i) => tabs.append(toggle('', false, () => branch(i), 'branch')));
+    branch(game.index);
+  }
+  function method(row, body) {
+    const summary = section('什么时候用');
+    summary.append(tag('p', 'context', row.summary));
+    body.append(summary);
+    for (const [name, cls, items] of [['怎么做', 'steps', row.steps], ['什么时候收住', 'limits', row.limits]]) {
+      if (!items.length) continue;
+      const block = section(name);
+      const list = tag(cls === 'steps' ? 'ol' : 'ul', cls);
+      for (const item of items) list.append(tag('li', '', item));
+      block.append(list);
+      body.append(block);
+    }
+    const p = row.practice;
+    if (p) {
+      const exercise = disclosure('自己练一次');
+      for (const [key, label] of [['look_for', '先找'], ['do', '试着做'], ['avoid', '留意'],
+                                ['exercise', '练习'], ['criterion', '自查'], ['transfer', '换个场景']]) {
+        if (!p[key]) continue;
+        exercise.append(tag('h3', '', label), tag('p', '', p[key]));
+      }
+      if (p.source) exercise.append(cite(p.source));
+      body.append(exercise);
+    }
+    const notes = disclosure('资料与出处');
+    notes.append(cite(row.source));
+    if (row.source.excerpt) notes.append(tag('p', 'excerpt', row.source.excerpt.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')));
+    if (row.cases.length) {
+      notes.append(tag('h3', '', '相关案例'));
+      for (const ref of row.cases) notes.append(cite(ref));
+    }
+    body.append(notes);
+    for (const name of ['examples', 'dialogues']) {
+      const link = relatedLink(name, row.id);
+      if (link) body.append(link);
+    }
+  }
+  function renderReader() {
+    if (!deck.current) {
+      $('paging').replaceChildren();
+      const empty = tag('div', 'empty');
+      empty.append(tag('p', '', '没有找到相近的内容。'), button('清空筛选', resetFilters, 'link', 'reset'));
+      $('reader').replaceChildren(empty);
+      return;
+    }
+    paging();
+    markSelected(true);
+    const node = tag('article');
+    const body = tag('div', 'body');
+    node.append(heading(deck.current), body);
+    ({examples: example, dialogues: dialogue, methods: method})[mode](deck.current, body);
+    $('reader').replaceChildren(node);
+  }
+
+  function layout() {
+    if (narrow.matches) {
+      $('drawer').append($('finder'));
+    } else {
+      if ($('drawer').open) $('drawer').close();
+      $('drawer-dock').append($('finder'));
+    }
+    markSelected(true);
+  }
+  for (const [name, entry] of Object.entries(decks)) {
+    const node = toggle(entry.title, name === mode, () => go(name), 'tab', entry.icon);
+    node.dataset.deck = name;
+    $('nav').append(node);
+  }
+  $('version').textContent = book.version.split('.').slice(0, 2).join('.');
+  $('help-open').onclick = () => $('help').showModal();
+  $('help-close').onclick = () => $('help').close();
+  $('drawer-open').onclick = () => {
+    $('drawer').showModal();
+    $('q').focus();
+    markSelected(true);
+  };
+  $('drawer-close').onclick = () => $('drawer').close();
+  $('q').oninput = event => {
+    if (!event.isComposing) {
+      deck.query = $('q').value;
+      refreshFinder();
+    }
+  };
+  $('q').oncompositionend = () => {
+    deck.query = $('q').value;
+    refreshFinder();
+  };
+  $('q').onkeydown = event => {
+    if (event.isComposing) return;
+    if (event.key === 'Enter' && visible.length) select(visible[0], true);
+    if (event.key === 'ArrowDown') $('results').querySelector('button')?.focus();
+  };
+  $('results').onkeydown = event => {
+    if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+    const items = [...$('results').querySelectorAll('button')];
+    const i = items.indexOf(document.activeElement);
+    if (i < 0) return;
+    event.preventDefault();
+    (items[i + (event.key === 'ArrowDown' ? 1 : -1)] || (event.key === 'ArrowUp' ? $('q') : items[i])).focus();
+  };
+  for (const popup of [$('drawer'), $('help')]) {
+    popup.addEventListener('click', event => {
+      const r = popup.getBoundingClientRect();
+      if (event.target === popup && (event.clientX < r.left || event.clientX > r.right ||
+          event.clientY < r.top || event.clientY > r.bottom)) popup.close();
+    });
+  }
+  narrow.addEventListener('change', layout);
+  $('desk').hidden = false;
+  layout();
+  go(mode);
+  $('unavailable').hidden = true;
+})();
+</script>
+</body>
+</html>

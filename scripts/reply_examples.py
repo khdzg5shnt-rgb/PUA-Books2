@@ -3,6 +3,8 @@ import json
 import re
 from collections import defaultdict
 
+from example_match import (choose_variant, find_example, load_index, validate_index,
+                           validate_used_variants)
 from knowledge import ROOT, KnowledgeCatalog, citation_headings
 
 DATA = 'system/reply_examples.json'
@@ -40,43 +42,44 @@ def basis_for(row, catalog):
     return {'id': basis, **{k: section[k] for k in ('path', 'heading', 'line', 'end_line')}}
 
 
-def pick_example(decision, focus, constraints, catalog):
-    """Only post-routing facts may select a subgroup. Focus breaks ties locally."""
-    rid = decision['route_id']
-    mid = decision['primary_method']['id']
-    facts = decision['draft_context']
-    eligible = [r for r in load_examples(catalog.root)
-                if r['route'] == rid and r['method'] == mid and
-                all(facts[k] == v for k, v in r.get('when', {}).items())]
-    if not eligible:
-        raise ValueError('Missing default example for reply route')
-    # More specific verified conditions always win. Stable order supplies the default.
-    row = max(eligible, key=lambda r: (r.get('when', {}).get('urgent_practical_need', False),
-                                     len(r.get('when', {})), focus.strip() in r['topics']))
-    guide = {'kind': KIND, 'topic': row['topics'][0], 'context': row['context'],
-             'match': 'topic' if focus.strip() in row['topics'] else 'route_only',
-             'move': row['move'], 'basis': basis_for(row, catalog),
+def pick_example(decision, focus, constraints, catalog, *, used_variants=(), media='unknown'):
+    """Offer at most one fictional exercise, without creating new facts."""
+    rows, entries = load_examples(catalog.root), load_index(catalog.root)
+    validate_used_variants(used_variants, rows)
+    row, reason, visibility = find_example(decision, rows, entries, focus, media, used_variants)
+    guide = {'kind': KIND, 'match': 'route_only', 'reason': reason,
              'instruction': '只借接话方式，先核前提，再用本轮的事实和口吻重写。情境不符就舍弃。'
                             '不向对方输出例句标签、来源或教学说明。'}
-    if 'source_move' in row:
-        guide['source_move'] = row['source_move']
     if decision['acknowledgement_only']:
         guide['instruction'] += '可以不回，若回只简短承接。'
+    if 'different' in constraints:
+        guide['instruction'] += '保留同一事实，换一个回应角度，别只改语气词。'
+    if row is None:
+        mid = decision['primary_method']['id']
+        topic = '事实纠正' if decision['route_id'] == 'R12' else decision['scenario']
+        guide.update(topic=topic, context='没有可直接对照的前情。', move=decision['purpose'],
+                     basis=basis_for({'basis': mid, 'method': mid}, catalog))
+        guide['instruction'] += '只按已核内容处理，不补示范情节。'
+        return guide
+
+    if reason in ('exact_topic', 'paired_cues', 'phrase'):
+        guide['match'] = 'topic'
+    else:
+        guide['instruction'] += '这是同场景的虚构练习，未核实为本轮细节。'
+    guide.update(example_id=row['id'], topic=row['topics'][0], context=row['context'],
+                 move=row['move'], basis=basis_for(row, catalog))
+    if 'source_move' in row:
+        guide['source_move'] = row['source_move']
+    if row.get('playful') and {'no_teasing', 'plain'} & set(constraints):
+        guide['move'] = '只接原话的字面意思，去掉调侃与角色设定。'
     if row['reply'] is None:
         return guide
-    lines = [row['reply']]
-    if 'alternate' in row:
-        lines.append(row['alternate'])
-    if 'different' in constraints:
-        lines = lines[1:]
-        guide['instruction'] += '保留同一事实，换一个回应角度，别只改语气词。'
-    if row.get('playful') and {'no_teasing', 'plain'} & set(constraints):
-        guide.update(move='只接原话的字面意思，去掉调侃与角色设定。')
-        lines = [row['literal']]
-    if 'no_question' in constraints or decision['acknowledgement_only']:
-        lines = [line for line in lines if not re.search(r'[?？]', line)]
-    if lines:
-        guide['illustration'] = min(lines, key=len) if 'shorter' in constraints else lines[0]
+    key = choose_variant(row, entries[row['id']], constraints, used_variants, visibility,
+                         decision['acknowledgement_only'])
+    if key:
+        guide.update(illustration=row[key], variant_id=row['id'] + '.' + key)
+    else:
+        guide['instruction'] += '没有符合要求的新例句。只学接法，不重复旧句或换一个故事。'
     return guide
 
 
@@ -86,9 +89,11 @@ def render_examples(catalog, router):
     groups = defaultdict(list)
     seen = set()
     defaults = set()
-    required = {'route', 'method', 'topics', 'context', 'reply', 'move', 'basis'}
+    required = {'id', 'route', 'method', 'topics', 'context', 'reply', 'move', 'basis'}
     optional = {'alternate', 'playful', 'when', 'literal', 'source_move'}
-    for row in load_examples(catalog.root):
+    rows = load_examples(catalog.root)
+    validate_index(rows, load_index(catalog.root))
+    for row in rows:
         if not required <= set(row) <= required | optional:
             raise ValueError('Invalid example fields')
         rid = row['route']
@@ -139,7 +144,7 @@ def render_examples(catalog, router):
            '已发等回复、已经收尾、要求停止联系、关键信息待核时，直接按[当前一轮](../system/CURRENT_TURN.md)处理。'
            '本页只供拟稿时参考。用户只要一句时，别把依据和其他版本也发出去。', '',
            '在手机里可以直接搜“你呢”“夸视频”“她调侃你”“改期”。'
-           '第一列有同一场景内的检索词。C 开头的链接是原案例笔记，M 开头的链接是对话判断笔记。', '',
+           '第一列有示范编号和检索词，见[怎么选例子](example-matching.md)。C 开头的链接是原案例笔记，M 开头的链接是对话判断笔记。', '',
            ' · '.join('[' + draft[rid]['name'] + '](#' + rid.lower() + '-' +
                       draft[rid]['name'] + ')' for rid in groups), '']
     for rid, items in groups.items():
@@ -148,12 +153,12 @@ def render_examples(catalog, router):
         for r, ref in items:
             link = f'[{ref["id"]}](../{ref["path"]}?plain=1#L{ref["line"]}-L{ref["end_line"]})'
             lesson = r['source_move'] if 'source_move' in r else r['move']
-            out.append('| ' + ' | '.join((' / '.join(r['topics']), r['context'],
+            out.append('| ' + ' | '.join((r['id'] + ' · ' + ' / '.join(r['topics']), r['context'],
                        r['reply'] or '（可以收住）', lesson, link)) + ' |')
         out.append('')
     out += ['[回实战工作页](../CHAT_GUIDANCE_PLAYBOOK.md) · [案例索引](../knowledge/cases/README.md)'
             ' · [同一句话的两种前情](conversation-practice.md)', '',
-            '维护时修改 `system/reply_examples.json`，再运行 `python scripts/reply_examples.py --write`。'
+            '维护时同步修改 `system/reply_examples.json` 和 `system/example_match.json`，再运行 `python scripts/reply_examples.py --write`。'
             '本页只显示首例。同稿改写时有些行另有一个不同角度，运行时最多取一句。', '']
     return '\n'.join(out)
 

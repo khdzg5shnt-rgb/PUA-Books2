@@ -7,7 +7,8 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote
 
-from knowledge import KnowledgeCatalog, citation_headings, markdown_sections, method_reference
+from knowledge import KnowledgeCatalog
+from build_workbench import sync, BOOK
 from method_cards import check_documents
 from reply_examples import PAGE, render_examples
 
@@ -137,6 +138,7 @@ def validate(root=ROOT):
                  (rule['acknowledgement_only'] and
                   (rule['action'] != 'draft' or rule['method_ids'] not in (['M17'], ['M23']))))):
             errors.append('Invalid boundary acknowledgement contract: '+rule['id'])
+    catalog = KnowledgeCatalog(root)
     for method in methods:
         if not method['sources'] or not method['avoid'] or not method['use_when']:
             errors.append('Incomplete card '+method['id'])
@@ -147,7 +149,7 @@ def validate(root=ROOT):
                 try:
                     if not source['path'].endswith('.md'):
                         raise ValueError('Explicit headings require a Markdown source')
-                    citation_headings(source, markdown_sections(source['path'], root))
+                    catalog.headings(source)
                 except (ValueError, OSError):
                     errors.append('Invalid method source section binding: '+method['id'])
     if set(lookup) != set(method_ids):
@@ -158,10 +160,9 @@ def validate(root=ROOT):
                 not isinstance(value,str) or not value.strip() for value in aliases):
             errors.append('Invalid lookup aliases: '+method_id)
         try:
-            method_reference(method_id,root)
+            catalog.preferred(method_id)
         except (ValueError,KeyError,OSError):
             errors.append('Invalid preferred method section: '+method_id)
-    catalog = KnowledgeCatalog(root)
     for method_id in method_ids:
         try:
             catalog.focus_aliases(method_id)
@@ -172,6 +173,11 @@ def validate(root=ROOT):
             errors.append('Generated reply examples page is stale')
     except (ValueError, KeyError, TypeError, OSError, AttributeError):
         errors.append('Invalid teaching examples or method-bound case sources')
+    try:
+        for stale in sync(root, catalog=catalog):
+            errors.append('Stale 2.0 view: '+stale)
+    except (ValueError, KeyError, TypeError, OSError, AttributeError, IndexError):
+        errors.append('Invalid 2.0 practice, dialogue or source binding')
     if set(tasks) != {'reply','meaning','analysis','review','training'}:
         errors.append('Task modes must contain the five supported tasks')
     if any(tasks.get('reply',{}).get(key) != value for key,value in
@@ -333,7 +339,7 @@ def validate(root=ROOT):
 
     # Validate local links in the new runtime and expansion notes. Existing historical
     # records can contain out-of-scope external source links and are not rewritten.
-    docs = list((root/'system').glob('*.md')) + [root / PAGE]
+    docs = list((root/'system').glob('*.md')) + [root / PAGE,root / BOOK,root / "docs/quickstart.md",root / "docs/example-matching.md",root / "docs/knowledge-search.md"]
     docs += [root/p for p in ['README.md','START_HERE.md','AGENTS.md','CURRENT_STATE.md','KNOWLEDGE_INDEX.md','CHAT_GUIDANCE_PLAYBOOK.md']]
     docs += list((root/'knowledge/books').glob('*expansion.md'))
     docs += [root/'knowledge/books/G09-ocr-input.md']

@@ -1,0 +1,20 @@
+{
+  "task": "reply",
+  "focus": "你呢",
+  "context": {"previous_question": "availability"},
+  "facts": {
+    "speaker_verified": true,
+    "text_legible": true,
+    "events": [
+      {"id": 1, "sender": "other", "limit": "channel"},
+      {"id": 2, "sender": "user"},
+      {"id": 3, "sender": "other", "function": "question", "current_scope_relation": "different"}
+    ]
+  },
+  "material": {
+    "verified": true,
+    "turn_anchor": {"last_id": 3, "reply_to_id": 3},
+    "answer": "周六得加班",
+    "detail": "周日倒是空着"
+  }
+}

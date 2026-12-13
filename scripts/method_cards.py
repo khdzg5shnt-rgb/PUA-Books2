@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from knowledge import ROOT, KnowledgeCatalog, citation_headings
+from knowledge import ROOT, KnowledgeCatalog
 
 
 def label(text):
@@ -34,6 +34,8 @@ def render_documents(root=ROOT):
             f'按该标题定位；运行入口会返回实际行段。', '',
             f'全部出处：[{len(method["sources"])}处](METHOD_SOURCES.md#{mid.lower()})。', '',
             '依据范围：' + method['evidence_level'], ''])
+        if (catalog.root / 'system/method_practice.json').is_file():
+            cards.extend([f'[做这张卡的练习](../docs/practice.md#{mid.lower()})', ''])
         if method.get('example') is not None:
             if method.get('example_kind') != 'synthetic_not_user_chat':
                 raise ValueError('Only explicitly synthetic examples belong in method views')
@@ -44,7 +46,7 @@ def render_documents(root=ROOT):
             cards.extend([f'虚构例：她说“{example["other"]}”；草稿：“{example["reply"]}”', ''])
         sources.extend([f'## {mid}', '', method['name'] + f'；共{len(method["sources"])}处。', ''])
         for source in method['sources']:
-            headings = citation_headings(source, catalog.sections(source['path']))
+            headings = catalog.headings(source)
             entry = f'- [{label(source.get("locator", source["path"]))}](../{source["path"]})'
             if not headings:
                 entry += '；旧定位，仅追溯，未绑定整份正文。'

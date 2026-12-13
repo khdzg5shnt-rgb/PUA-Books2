@@ -1,0 +1,2094 @@
+{
+  "schema_version": 2,
+  "kind": "synthetic_not_user_chat",
+  "dialogues": [
+    {
+      "id": "D01",
+      "title": "散场后，第一句从哪里说起",
+      "tags": [
+        "初次认识",
+        "线下转线上",
+        "开场",
+        "共同经历"
+      ],
+      "context": "两人刚在旧物市集交换了联系方式。下面两句发生在现场。你买下了那只一按就响的青蛙玩具。",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "这只青蛙怎么一按就停不下来？"
+        },
+        {
+          "speaker": "other",
+          "text": "你刚才一按，半条街都回头了。"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "聊天框还是空的，想打个招呼。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "none",
+            "function": "opening"
+          },
+          "route": "R25",
+          "method": "M25",
+          "action": "draft",
+          "reply": "嗨，我是刚才让半条街回头的那个。",
+          "reason": "用两个人刚经历的那一幕，让她认出你。",
+          "basis": "C05",
+          "lesson": "开场脚本给不同反应安排了不同接法。这里只借两人都记得的青蛙，不编童年故事，也不预设对方会笑。"
+        },
+        {
+          "incoming": "你最后把那只青蛙买了吗？",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "question"
+          },
+          "route": "R18",
+          "method": "M04",
+          "action": "draft",
+          "reply": "买了，那只青蛙现在归我了。",
+          "reason": "她先开了口，直接答她好奇的事。",
+          "basis": "M04",
+          "lesson": "沿用先回答再加一件真事的做法。没有买下就别说买了。"
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "title": "视频里最打动你的是哪一秒",
+      "tags": [
+        "夸视频",
+        "夸气质",
+        "作品",
+        "求建议"
+      ],
+      "context": "你看完了她在街上拍的短片。小朋友朝镜头挥手时，她也伸手挥了一下。你喜欢这个细节，尤其喜欢她那一下回应。",
+      "turns": [
+        {
+          "speaker": "other",
+          "text": "今天剪了个小片子。"
+        },
+        {
+          "speaker": "user",
+          "text": "发来看看呗。"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "发你啦，第一次拍这种。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "sharing",
+            "goal": "appreciate"
+          },
+          "route": "R26",
+          "method": "M09",
+          "action": "draft",
+          "reply": "小朋友一挥手，你的手也从镜头底下冒出来了，那一下好可爱。",
+          "reason": "夸她在镜头里做的具体动作，把你喜欢的瞬间说出来。",
+          "basis": "M09",
+          "lesson": "原笔记从创作者做出的选择讲效果。只见封面时，不能描述这个动作。"
+        },
+        {
+          "incoming": "最后我伸手那一下要剪掉吗？",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "advice_request"
+          },
+          "route": "R16",
+          "method": "M13",
+          "action": "draft",
+          "reply": "我会留着，小朋友那下挥手正好有人接了。",
+          "reason": "她正在做剪辑选择，先给意见，再说为什么。",
+          "basis": "C11",
+          "lesson": "原例讨论发型时先问合不合适。这里也围绕她要做的决定，没看过成片就别替她选。"
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "title": "同一张封面，能回答到哪儿",
+      "tags": [
+        "封面",
+        "夸照片",
+        "画面缺失",
+        "澄清"
+      ],
+      "context": "你只看得到短片封面，她穿一件浅黄雨衣，身后是满树绿叶。你喜欢这组颜色。短片没有加载出来。",
+      "turns": [
+        {
+          "speaker": "other",
+          "text": "今天终于弄完了。"
+        },
+        {
+          "speaker": "user",
+          "text": "封面出来了，视频还在转圈。"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "我从相册里挑的这张。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "goal": "appreciate",
+            "function": "sharing"
+          },
+          "route": "R26",
+          "method": "M09",
+          "action": "draft",
+          "reply": "黄雨衣配这片绿叶真好看，一眼就能找到你。",
+          "reason": "只说封面里确实可见的颜色和人。",
+          "basis": "C11",
+          "lesson": "案例从泛泛的外形意见转到具体材料。看得到搭配就说搭配，别加表演动作。"
+        },
+        {
+          "incoming": "新消息的下半截被裁了，只能看见“最后一段你觉得……”",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": false,
+            "latest_sender": "other"
+          },
+          "route": "R00",
+          "method": "M01",
+          "action": "clarify",
+          "reply": null,
+          "reason": "先核原图。确实缺字时，只向用户问“最后一段你觉得”后面写的是什么。",
+          "basis": "C04",
+          "lesson": "原例缺了约会中间的过程。这里也保留信息缺口，不能猜她在问画面还是配乐。"
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "title": "她笑你连轴转，后半句却换了事",
+      "tags": [
+        "双向接梗",
+        "调侃",
+        "工作累",
+        "吐槽"
+      ],
+      "context": "两个人在聊加班，之前会拿办公用品开玩笑。你刚结束手头的活。",
+      "turns": [
+        {
+          "speaker": "other",
+          "text": "今天又陪电脑到几点？"
+        },
+        {
+          "speaker": "user",
+          "text": "刚下班，鼠标都快跟我混熟了。"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "再过两天，鼠标该管你要加班费了。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "banter",
+            "reciprocity": "mutual"
+          },
+          "route": "R24",
+          "method": "M06",
+          "action": "draft",
+          "reply": "左键一份，右键一份，它还挺会算。",
+          "reason": "她给鼠标加了工资，接着拿鼠标的动作开个玩笑。",
+          "basis": "C07",
+          "lesson": "原例一人换了调味品，另一人接了双关。两个人都玩起来时再往前添半句。"
+        },
+        {
+          "incoming": "哈哈，我那边临下班又要重做，真有点扛不住。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "distress"
+          },
+          "route": "R15",
+          "method": "M11",
+          "action": "draft",
+          "reply": "都快下班了又让重做，换我也得泄气。",
+          "reason": "她说了哪件事最折腾人。笑过之后，先接这件事。",
+          "basis": "M11",
+          "lesson": "原笔记把笑声和吐槽分开看。她没有征求方案，不用安排她怎么跟同事说。"
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "title": "店长突然问起配料",
+      "tags": [
+        "角色扮演",
+        "接梗",
+        "认真问题",
+        "美食"
+      ],
+      "context": "你做了两份三明治，一份放芥末，一份没有。你们一直把自家厨房叫作小卖部。",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "今日小卖部上新，试吃员到岗没？"
+        },
+        {
+          "speaker": "other",
+          "text": "店长，试吃员刚到。"
+        },
+        {
+          "speaker": "user",
+          "text": "这儿有两份三明治。"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "试吃员要求两份都尝，才能写报告。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "banter",
+            "roleplay_shared": true,
+            "reciprocity": "mutual"
+          },
+          "route": "R22",
+          "method": "M07",
+          "action": "draft",
+          "reply": "准了，报告别写长，告诉我哪份好吃就行。",
+          "reason": "她加了“写报告”，沿着这份任务回一句。",
+          "basis": "C06",
+          "lesson": "原例双方一起扮演角色。试吃只是玩笑，不直接替她安排上门。"
+        },
+        {
+          "incoming": "认真问，你这两份都放芥末了吗？",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "question"
+          },
+          "route": "R18",
+          "method": "M04",
+          "action": "draft",
+          "reply": "就一份放了，另一份没放。",
+          "reason": "她要核实配料，先把两份的区别说清。",
+          "basis": "M04",
+          "lesson": "原笔记让人先看清上一问。这里关心的是芥末，没问谁当店长。"
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "title": "认出旧梗，也要听得见纠正",
+      "tags": [
+        "共同梗",
+        "纠正事实",
+        "回扣",
+        "旅行"
+      ],
+      "context": "上次你和她都把一辆半路掉链子的蓝色单车叫作“散步车”。她又发了一张蓝色单车的照片。",
+      "turns": [
+        {
+          "speaker": "other",
+          "text": "刚刚骑了十公里。"
+        },
+        {
+          "speaker": "user",
+          "text": "这不就是咱俩那辆散步车吗？"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "对，修了一回，十公里都没掉链子。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "sharing",
+            "shared_callback_available": true
+          },
+          "route": "R23",
+          "method": "M05",
+          "action": "draft",
+          "reply": "散步车总算干回自行车的活了。",
+          "reason": "她认了旧外号，还交代了新变化。接这次能骑全程的反差。",
+          "basis": "C12",
+          "lesson": "案例里的共同经历让后来有了可回忆的细节。没一起经历过，就不要用“咱俩那次”。"
+        },
+        {
+          "incoming": "哈哈，颜色一样而已，这辆是租的。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "correction",
+            "shared_callback_available": true
+          },
+          "route": "R12",
+          "method": "M20",
+          "action": "draft",
+          "reply": "原来是租的，我光看颜色就认错了。",
+          "reason": "她已经说明不是同一辆，放下原来的外号。",
+          "basis": "C07",
+          "lesson": "原例里记错了对方说过的事。她说清以后就接受，不用争自己记性好。"
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "title": "“你呢”问的是吃法还是时间",
+      "tags": [
+        "你呢",
+        "反问",
+        "吃饭",
+        "时间"
+      ],
+      "context": "你吃饺子习惯先尝一个原味，再蘸醋。今晚八点下班。她在聊晚饭，还没谈到一起去吃。",
+      "turns": [
+        {
+          "speaker": "other",
+          "text": "今天特想吃饺子。"
+        },
+        {
+          "speaker": "user",
+          "text": "你吃饺子蘸醋吗？"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "蘸啊，你呢？",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "question"
+          },
+          "route": "R18",
+          "method": "M04",
+          "action": "draft",
+          "reply": "我先空口吃一个，第二个开始蘸醋。",
+          "reason": "上一问聊吃法，这个反问把同一题交回给你。",
+          "basis": "C08",
+          "lesson": "原例里答完颜色又反问备注。先还原她实际问的东西，不用继续盘问口味。"
+        },
+        {
+          "incoming": "蘸。我今天七点才下班，你呢，几点能走？",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "question"
+          },
+          "route": "R18",
+          "method": "M04",
+          "action": "draft",
+          "reply": "我得等到八点才能走。",
+          "reason": "最后补的“几点能走”已把问题换成下班时间。",
+          "basis": "C10",
+          "lesson": "原例先答是否还在当地，后面才谈安排。说出下班时间，也不代表约好了一起吃饭。"
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "title": "只回了一个“蓝”",
+      "tags": [
+        "二选一",
+        "完整短答",
+        "日常分享",
+        "照片"
+      ],
+      "context": "你让她帮你选一个耳机盒。她一直在看同一组照片，你愿意按她的选择买。",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "黑的跟蓝的我都拍了。"
+        },
+        {
+          "speaker": "other",
+          "text": "发来瞧瞧。"
+        },
+        {
+          "speaker": "user",
+          "text": "你投黑色还是蓝色？"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "蓝。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "closed_answer_complete": true
+          },
+          "route": "R13",
+          "method": "M18",
+          "action": "draft",
+          "reply": "行，听你的，就蓝的。",
+          "reason": "你问二选一，一个字已经把问题答完。",
+          "basis": "C08",
+          "lesson": "原例选了蓝色，选择本身就有用。不能只凭字数短就判断态度。"
+        },
+        {
+          "incoming": "蓝。我上次买黑的，摸黑翻包翻了半天。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "sharing",
+            "closed_answer_complete": true
+          },
+          "route": "R27",
+          "method": "M03",
+          "action": "draft",
+          "reply": "蓝的还有这好处，在包里好找。",
+          "reason": "她多讲了一次翻包的经历，顺着她给的理由接。",
+          "basis": "M03",
+          "lesson": "原笔记把直接答案和额外分享分开。没有后半句时，不替她猜为什么选蓝。"
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "title": "已经道完晚安，还有事吗",
+      "tags": [
+        "晚安",
+        "收尾",
+        "好消息",
+        "新消息"
+      ],
+      "context": "她在等比赛结果，刚说要睡了。你们已经聊完今天的事。",
+      "turns": [
+        {
+          "speaker": "other",
+          "text": "眼睛快睁不开了，睡啦。"
+        },
+        {
+          "speaker": "user",
+          "text": "好，晚安。"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "晚安。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "closing"
+          },
+          "route": "R13C",
+          "method": "M18",
+          "action": "hold",
+          "reply": null,
+          "reason": "双方都已经说了晚安，这轮到这里就好。",
+          "basis": "M18",
+          "lesson": "原笔记允许互相道别后停下。无需补表情或再开新话题。"
+        },
+        {
+          "incoming": "等一下，名单出来了，我进决赛了！",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "good_news"
+          },
+          "route": "R17",
+          "method": "M12",
+          "action": "draft",
+          "reply": "哇，进决赛了！恭喜你啊！",
+          "reason": "名单是她新带来的好消息，先跟她一起高兴。",
+          "basis": "M12",
+          "lesson": "原笔记区分想庆祝和想休息。这里她自己重新开了口，之前的晚安不用再重复。"
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "title": "她夸你拍得好，又说了半句",
+      "tags": [
+        "接夸奖",
+        "选照片",
+        "帮忙",
+        "拍照"
+      ],
+      "context": "你给她拍了几张照片。她在挑用来做圆形头像的那张。你看过两张裁剪预览，第一张帽檐被切掉了，第二张完整。",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "两张都传过去了。"
+        },
+        {
+          "speaker": "other",
+          "text": "收到了，等我放大看看。"
+        },
+        {
+          "speaker": "user",
+          "text": "好。"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "这光拍得太好了，你挺会找角度的。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "appreciation"
+          },
+          "route": "R29",
+          "method": "M09",
+          "action": "draft",
+          "reply": "谢谢，这句我可爱听了。",
+          "reason": "她在夸你拍照的选择，直接把夸奖收下。",
+          "basis": "M09",
+          "lesson": "原笔记把欣赏落在具体选择上。单独一句夸奖不说明她想再拍一次。"
+        },
+        {
+          "incoming": "你这角度选得真好，帮我挑一张当头像呗。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "advice_request"
+          },
+          "route": "R16",
+          "method": "M13",
+          "action": "draft",
+          "reply": "我选第二张，裁圆了帽檐也还在。",
+          "reason": "她已经说了用途，用裁完以后的效果给理由。",
+          "basis": "C11",
+          "lesson": "原例里发型问题有具体的取舍。这里也围绕她想做头像的需求选，不评论本人长相。"
+        }
+      ]
+    },
+    {
+      "id": "D11",
+      "title": "台上漏了半拍",
+      "tags": [
+        "演出",
+        "好消息",
+        "困扰",
+        "认真内容"
+      ],
+      "context": "她排练了一个月，今晚第一次上台唱自己的歌。你没去现场。",
+      "turns": [
+        {
+          "speaker": "other",
+          "text": "我下台啦。"
+        },
+        {
+          "speaker": "user",
+          "text": "第一次唱自己的歌，感觉怎么样？"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "中间还漏了半拍，但台下有人跟着唱我的副歌了！",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "good_news"
+          },
+          "route": "R17",
+          "method": "M12",
+          "action": "draft",
+          "reply": "第一次唱就有人跟着唱副歌，太棒了！",
+          "reason": "她高兴的是台下有人跟唱，抓住这一刻就够了。",
+          "basis": "M12",
+          "lesson": "原笔记看当事人最想庆祝什么。没在现场就不能夸某个高音唱得稳。"
+        },
+        {
+          "incoming": "唱漏了半拍，后面一直紧张，越想越懊恼。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "distress"
+          },
+          "route": "R15",
+          "method": "M11",
+          "action": "draft",
+          "reply": "练了一个月，难怪你还惦记着那半拍。",
+          "reason": "她在说懊恼，别先替台下的人保证“谁都没听出来”。",
+          "basis": "M11",
+          "lesson": "沿用先接感受的做法。只有她问起怎么练，才考虑具体建议。"
+        }
+      ]
+    },
+    {
+      "id": "D12",
+      "title": "她只发来一张表情",
+      "tags": [
+        "表情",
+        "笑脸",
+        "简短回应",
+        "接梗"
+      ],
+      "context": "两人刚在聊你种的薄荷。你把新长的三片叶子数给她听，没留待答问题。",
+      "turns": [
+        {
+          "speaker": "other",
+          "text": "薄荷活下来没？"
+        },
+        {
+          "speaker": "user",
+          "text": "活了，三片叶子，我都不敢泡水喝。"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "😂",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other"
+          },
+          "route": "R28",
+          "method": "M03",
+          "action": "draft",
+          "reply": "都舍不得摘。",
+          "reason": "想回可以沿自己的话轻轻收一下，也可以到这里。一个表情里看不出更多意思。",
+          "basis": "M03",
+          "lesson": "原笔记让人留意新添的半句。这里只多了表情，别替她补问题。"
+        },
+        {
+          "incoming": "😂 这三片不得一片泡一杯，分三天喝。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "banter",
+            "reciprocity": "mutual"
+          },
+          "route": "R24",
+          "method": "M06",
+          "action": "draft",
+          "reply": "太奢侈了，我打算一片续三杯。",
+          "reason": "她把三片叶子分成三天，你可以顺着数字再夸张一点。",
+          "basis": "C03",
+          "lesson": "原例沿已有食物换了一个说法。这里她也在一起接梗，只有表情时别往下演。"
+        }
+      ]
+    },
+    {
+      "id": "D13",
+      "title": "还要再换个话题吗",
+      "tags": [
+        "连续短答",
+        "单边",
+        "低投入",
+        "新分享"
+      ],
+      "context": "你们在聊各自过周末的方式。前面两次都由你找新话题，她没反问，也没展开。你刚发了一张自己拼的木船。",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "我周末又去看老电影了。"
+        },
+        {
+          "speaker": "other",
+          "text": "嗯嗯。"
+        },
+        {
+          "speaker": "user",
+          "text": "还试着做了个木头模型。"
+        },
+        {
+          "speaker": "other",
+          "text": "哦哦。"
+        },
+        {
+          "speaker": "user",
+          "text": "成品长这样。"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "嗯嗯。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "current_turn_low": true,
+            "consecutive_low_rounds": 3,
+            "reciprocity": "consistently_one_sided"
+          },
+          "route": "R14",
+          "method": "M19",
+          "action": "hold",
+          "reply": null,
+          "reason": "这几轮都要你另起话题，眼下没有问题要答，先停在这儿。",
+          "basis": "C14",
+          "lesson": "原故事有多次留言和未收到回电。材料没法证实她怎么想，停下也无须解释成谁做错了。"
+        },
+        {
+          "incoming": "我也做过！我那只帆刚立起来就倒了。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "sharing"
+          },
+          "route": "R27",
+          "method": "M03",
+          "action": "draft",
+          "reply": "你那艘还没下水就遇上大风了啊。",
+          "reason": "这次她主动讲起自己的船，接帆倒下的画面，前几轮的短答就放过去。",
+          "basis": "C03",
+          "lesson": "原例顺着一个画面换个说法。她若在认真问怎样固定船帆，就先答问题。"
+        }
+      ]
+    },
+    {
+      "id": "D14",
+      "title": "她也想吃，现在能约吗",
+      "tags": [
+        "邀约",
+        "美食",
+        "共同兴趣",
+        "问营业日"
+      ],
+      "context": "两人最近一直在聊一家新开的砂锅店，彼此都推荐过菜。你周六中午有空，查过那天十一点开门，店里有小份。你确实想约她。",
+      "turns": [
+        {
+          "speaker": "other",
+          "text": "我最想吃它家的芋头鸡。"
+        },
+        {
+          "speaker": "user",
+          "text": "我也一直惦记这道，看着挺下饭。"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "我还专门存了这家，一直没去成。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "sharing",
+            "reciprocity": "mutual",
+            "goal": "invite",
+            "activity_verified": true,
+            "user_availability_known": true,
+            "invite_ready": true
+          },
+          "route": "R20",
+          "method": "M14",
+          "action": "draft",
+          "reply": "周六中午要不要一起去尝尝那锅芋头鸡？",
+          "reason": "她存了店，你也想吃，时间和营业情况都已核，可以清楚地提一次。",
+          "basis": "C01",
+          "lesson": "原例从双方愿意分享食物谈到一起吃。这里只提出邀请，等她自己决定。"
+        },
+        {
+          "incoming": "我还专门存了这家，周六几点开门啊？",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "question",
+            "reciprocity": "mutual",
+            "goal": "invite",
+            "activity_verified": true,
+            "user_availability_known": true,
+            "invite_ready": true
+          },
+          "route": "R18",
+          "method": "M04",
+          "action": "draft",
+          "reply": "我刚看了，周六十一点开门。",
+          "reason": "她问的是营业时间，把确切答案给她。",
+          "basis": "M04",
+          "lesson": "先把问题补全。店几点开门与她几点能来是两件事，不用顺手替她订座。"
+        }
+      ]
+    },
+    {
+      "id": "D15",
+      "title": "拼图展只开两天",
+      "tags": [
+        "邀约",
+        "缺时间",
+        "事实核对",
+        "问用户"
+      ],
+      "context": "你们都喜欢找画里的隐藏小物，刚聊到一个周六和周日都开放的拼图展。你想约一起去，还没有说过自己什么时候有空。",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "有一幅说藏了五十只兔子。"
+        },
+        {
+          "speaker": "other",
+          "text": "我能在那幅画前面站一下午。"
+        },
+        {
+          "speaker": "user",
+          "text": "我也是，找不齐我肯定得惦记。"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "她说“我连票价都看过了，真想去”。你还没核过自己的日程。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "goal": "invite",
+            "activity_verified": true,
+            "invite_ready": true,
+            "user_availability_known": false,
+            "function": "sharing",
+            "reciprocity": "mutual"
+          },
+          "route": "R21",
+          "method": "M01",
+          "action": "clarify",
+          "reply": null,
+          "reason": "先查已有日程，仍缺时间就问用户“你周六或周日哪段时间确定有空？”不要把这句发给对方。",
+          "basis": "M01",
+          "lesson": "借用先核原话和可用信息的做法。她想去不代表你一定有空。"
+        },
+        {
+          "incoming": "她说“我也想去找兔子”。你已确定周日下午有空。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "goal": "invite",
+            "activity_verified": true,
+            "invite_ready": true,
+            "user_availability_known": true,
+            "function": "sharing",
+            "reciprocity": "mutual"
+          },
+          "route": "R20",
+          "method": "M14",
+          "action": "draft",
+          "reply": "周日下午要不要一块儿去找那五十只兔子？",
+          "reason": "已经核过展期和你的空档，用刚才两个人都觉得好玩的事情开口。",
+          "basis": "C15",
+          "lesson": "原例里事先设计了约会安排，缺少对方逐项同意。这里只提这一个展，不替她排好后续。"
+        }
+      ]
+    },
+    {
+      "id": "D16",
+      "title": "“好啊”和“改天吧”差在哪儿",
+      "tags": [
+        "好啊",
+        "邀约",
+        "活动意愿",
+        "没空"
+      ],
+      "context": "你们聊到一家可以挑唱片试听的店。你自己下周哪天有空还不确定。",
+      "turns": [
+        {
+          "speaker": "other",
+          "text": "我想听那张现场版。"
+        },
+        {
+          "speaker": "user",
+          "text": "那下次要不要一起去这家听？"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "好啊，我还想听听那张钢琴的。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "logistics",
+            "invitation": "open_to_activity"
+          },
+          "route": "R09",
+          "method": "M15",
+          "action": "draft",
+          "reply": "好啊，那你一般哪天方便？",
+          "reason": "她同意一起去，还加了一张想听的唱片。现在只差什么时候合适。",
+          "basis": "M15",
+          "lesson": "原笔记区分同意活动和定下安排。她给个时间之后，还要核你自己的日程。"
+        },
+        {
+          "incoming": "我最近有点忙，改天吧。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "logistics",
+            "invitation": "no_alternative"
+          },
+          "route": "R10",
+          "method": "M17",
+          "action": "draft",
+          "reply": "行，你先忙。",
+          "reason": "她没有提出具体替代时间，这次就让它过去。",
+          "basis": "C02",
+          "lesson": "原例中对方说没空后，继续换日期劝说，最后中断。这里停下来，不推断她有多忙。"
+        }
+      ]
+    },
+    {
+      "id": "D17",
+      "title": "“到周三”是谁要给消息",
+      "tags": [
+        "改期",
+        "等排班",
+        "等她通知",
+        "周三"
+      ],
+      "context": "你问她周二晚饭要不要一起吃。你周三晚上也有空，店两天都开。两人都说过想去河边那家面馆。",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "河边那家面馆又开了。"
+        },
+        {
+          "speaker": "other",
+          "text": "我还真想吃他家的牛肉面。"
+        },
+        {
+          "speaker": "user",
+          "text": "周二晚上一起去吗？"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "周二得值班，换到周三晚上行吗？",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "logistics",
+            "invitation": "alternative",
+            "user_availability_known": true
+          },
+          "route": "R08",
+          "method": "M16",
+          "action": "draft",
+          "reply": "周三晚上我可以，那就去河边那家。",
+          "reason": "周三是她提出的吃饭时间，你也确认可行，可以接下。",
+          "basis": "C07",
+          "lesson": "原例里首次说改天和后来另外约定分开。这里她已经直接给了具体备选。"
+        },
+        {
+          "incoming": "周二得值班，周三排班出来我再告诉你。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "logistics",
+            "invitation": "will_update",
+            "user_availability_known": true
+          },
+          "route": "R10W",
+          "method": "M17",
+          "action": "draft",
+          "reply": "好，等你消息。",
+          "reason": "周三是出排班的日子。她说会告诉你，确认这件事留给她。",
+          "basis": "C16",
+          "lesson": "原例把说要回拨和真的回拨分开。这里也不用把她说会通知当作已经约好。"
+        }
+      ]
+    },
+    {
+      "id": "D18",
+      "title": "同行取消，票还用管吗",
+      "tags": [
+        "临时取消",
+        "退票",
+        "同轮提问"
+      ],
+      "context": "原先约好周五看电影。两人各买各的票。你看过自己订单的规则，当前你的票还能全额退，她的订单你没看过。",
+      "turns": [
+        {
+          "speaker": "other",
+          "text": "周五临时要出差。"
+        },
+        {
+          "speaker": "user",
+          "text": "那电影这边怎么说？"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "我这次确定去不了啦。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "logistics",
+            "invitation": "cancelled_without_repair"
+          },
+          "route": "R10",
+          "method": "M17",
+          "action": "draft",
+          "reply": "好，那这次先不看了。",
+          "reason": "之前的安排已经取消，她没提新日期，不用马上另约。",
+          "basis": "C07",
+          "lesson": "原例有一次聚会未成，后面另有安排。不能把将来的可能当成现在的约定。"
+        },
+        {
+          "incoming": "我去不了了，你那张还能退吗？",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "question",
+            "invitation": "cancelled_without_repair"
+          },
+          "route": "R18",
+          "method": "M04",
+          "action": "draft",
+          "reply": "我这张还能全额退，别担心。",
+          "reason": "取消依然有效。她新问的是你这张票，直接报自己核过的结果。",
+          "basis": "M04",
+          "lesson": "答到自己知道的范围。你没看过她的订单，不代她保证两张都能退。"
+        }
+      ]
+    },
+    {
+      "id": "D19",
+      "title": "唱歌不去，饭还一起吃吗",
+      "tags": [
+        "拒活动",
+        "分开安排",
+        "范围不清",
+        "澄清"
+      ],
+      "context": "你们提过聚餐和唱歌两件事。她先说过这次不想唱歌，后来聊天截图缺了一段。",
+      "turns": [
+        {
+          "speaker": "other",
+          "text": "我就不去唱歌啦。"
+        },
+        {
+          "speaker": "user",
+          "text": "好，唱歌这个就算了。"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "截图下一句只有“那我也去，六点行”，看不到她引用了哪件事。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "logistics",
+            "refusal_scope": "activity",
+            "invitation": "accepted",
+            "current_scope_relation": "unknown"
+          },
+          "route": "R00S",
+          "method": "M01",
+          "action": "clarify",
+          "reply": null,
+          "reason": "先查她引用了哪句话。仍看不出时，问用户“她说六点去，是指聚餐还是唱歌？”",
+          "basis": "M01",
+          "lesson": "引用的内容和新回复要对上。不能仅凭一个时间恢复先前拒绝的活动。"
+        },
+        {
+          "incoming": "饭也先不去了，我这次都不参加。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "logistics",
+            "refusal_scope": "activity",
+            "current_scope_relation": "same"
+          },
+          "route": "R11",
+          "method": "M23",
+          "action": "draft",
+          "reply": "好，知道啦。",
+          "reason": "两件事都说清了，按她的决定处理，不再劝。",
+          "basis": "C02",
+          "lesson": "原例里越过拒绝继续劝说。这里仅停下这次活动，不推断她以后都不想来。"
+        }
+      ]
+    },
+    {
+      "id": "D20",
+      "title": "约定已齐，门口却有两座钟",
+      "tags": [
+        "碰面",
+        "地点",
+        "已确认",
+        "问路"
+      ],
+      "context": "两人已经互相确认今晚七点在剧院南门见。南门外有两座钟，你正站在红色那座旁边。",
+      "turns": [
+        {
+          "speaker": "other",
+          "text": "今晚七点南门见。"
+        },
+        {
+          "speaker": "user",
+          "text": "对，七点南门见。"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "好，待会儿见。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "invitation": "settled",
+            "function": "closing"
+          },
+          "route": "R09C",
+          "method": "M15",
+          "action": "hold",
+          "reply": null,
+          "reason": "时间、地点和双方确认都齐了，按约碰面，不必再问一遍。",
+          "basis": "M15",
+          "lesson": "原笔记把已定安排和仍需确认的内容分开。只有新情况影响碰面才需要更新。"
+        },
+        {
+          "incoming": "我看见两座钟，你在红的那边还是白的那边？",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "invitation": "settled",
+            "function": "logistics"
+          },
+          "route": "R09",
+          "method": "M15",
+          "action": "draft",
+          "reply": "我在红色那座钟旁边。",
+          "reason": "已经定好见面的两个人现在要找到对方，只报有用的地标。",
+          "basis": "C09",
+          "lesson": "原例里同样需要协调具体位置。这里只用已经看见的地标，不猜她从哪边过来。"
+        }
+      ]
+    },
+    {
+      "id": "D21",
+      "title": "对方还没回，临时变更怎么办",
+      "tags": [
+        "已发未回",
+        "等待",
+        "临时通知",
+        "独立事务"
+      ],
+      "context": "两人订好今天下午的手作课。你已经发过集合地点，暂时没收到新消息。",
+      "turns": [
+        {
+          "speaker": "other",
+          "text": "我下午直接过去。"
+        },
+        {
+          "speaker": "user",
+          "text": "好，两点在一楼电梯旁碰头。"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "目前没有新消息。你只是想再补一句“看到没”。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "user",
+            "invitation": "settled"
+          },
+          "route": "R04",
+          "method": "M02",
+          "action": "hold",
+          "reply": null,
+          "reason": "你已经发过集合地点。没有新情况，就先等，不发确认收到的追问。",
+          "basis": "M02",
+          "lesson": "原笔记明确区分正在等回复和对方新开口。过了多久本身不构成新的事情。"
+        },
+        {
+          "incoming": "对方还没回。开课前，主办方刚正式通知集合地点改到二楼前台，时间不变。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "user",
+            "invitation": "settled",
+            "necessary_new_logistics": true,
+            "function": "logistics"
+          },
+          "route": "R04N",
+          "method": "M15",
+          "action": "draft",
+          "reply": "刚收到通知，集合改到二楼前台，还是两点。",
+          "reason": "这条新通知会影响她找人。把变更说清即可，不夹带催回复。",
+          "basis": "M15",
+          "lesson": "只更新已约行程里真正变化的部分。没有正式变更就仍然等。"
+        }
+      ]
+    },
+    {
+      "id": "D22",
+      "title": "哪一句才是最后定的",
+      "tags": [
+        "截图",
+        "顺序",
+        "多图",
+        "改时间"
+      ],
+      "context": "原定周五晚看话剧。你周六下午能去，也看过排期，两个时段都有演出。收到两张局部截图，都是她发的气泡。",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "我把这两场的时间发你了。"
+        },
+        {
+          "speaker": "other",
+          "text": "好，我看一下能不能换。"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "一张写“换周六下午吧”，一张写“还是周五晚上吧”。两张都没有时间或重叠消息。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "unknown",
+            "turn_gap": "order"
+          },
+          "route": "R00T",
+          "method": "M01",
+          "action": "clarify",
+          "reply": null,
+          "reason": "先核是否还有能连上的前后文。确实没有，就问用户“这两句哪句是她最后发的？”",
+          "basis": "M01",
+          "lesson": "原笔记要求先分清已发气泡和时序。不能拿截图上传顺序当发送顺序。"
+        },
+        {
+          "incoming": "两张图的时间已核清，先说“还是周五晚上吧”，最后说“换周六下午吧”。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "logistics",
+            "invitation": "alternative",
+            "user_availability_known": true
+          },
+          "route": "R08",
+          "method": "M16",
+          "action": "draft",
+          "reply": "周六下午我能去，那就换这场吧。",
+          "reason": "两句话先后明确了，接最新提议。自己这次的时间也已经核过。",
+          "basis": "M16",
+          "lesson": "原笔记核对谁提出改期。没核到最新一句之前，不把两场任选一场。"
+        }
+      ]
+    },
+    {
+      "id": "D23",
+      "title": "报错楼层后，先回哪句",
+      "tags": [
+        "具体纠错",
+        "道歉",
+        "赶时间",
+        "求助"
+      ],
+      "context": "你刚才把取件点说成三楼。她按你的说法去了三楼，确实多跑了一趟。你刚核实，正确地点是一楼北门服务台。",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "去三楼取就行。"
+        },
+        {
+          "speaker": "other",
+          "text": "我已经到三楼了。"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "我刚问完，原来在一楼北门，白上来了。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "correction",
+            "repair_needed": true
+          },
+          "route": "R07",
+          "method": "M21",
+          "action": "draft",
+          "reply": "抱歉，我刚才把楼层说错了，让你白跑一趟。",
+          "reason": "她已经找到正确地点。承认报错楼层这件事和实际造成的麻烦。",
+          "basis": "M21",
+          "lesson": "原笔记只认有依据的影响。她已经核到地点，就不用再给她指一遍路。"
+        },
+        {
+          "incoming": "三楼没人啊，我还得赶车，取件点到底在哪？",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "advice_request",
+            "urgent_practical_need": true,
+            "repair_needed": true
+          },
+          "route": "R16",
+          "method": "M13",
+          "action": "draft",
+          "reply": "在一楼北门服务台，刚才我报错楼层了，抱歉。",
+          "reason": "她还要赶车，先给核实过的位置，同时认下刚才的错误。",
+          "basis": "M13",
+          "lesson": "原笔记把求助落实到能做的一件事。这里直接给位置，不替她保证赶得上车。"
+        }
+      ]
+    },
+    {
+      "id": "D24",
+      "title": "玩笑里的外号还能用吗",
+      "tags": [
+        "称呼",
+        "纠正",
+        "玩笑边界"
+      ],
+      "context": "你们给烘焙群里的两个人起过“面包师”和“蛋糕师”的外号。你刚叫她面包师。",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "面包师今天又出什么新品了？"
+        },
+        {
+          "speaker": "other",
+          "text": "哈哈，等下。"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "我不喜欢别人这么叫我，别叫啦。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "boundary_expressed": true,
+            "current_scope_relation": "same"
+          },
+          "route": "R05",
+          "method": "M23",
+          "action": "draft",
+          "reply": "好，以后不这么叫了。",
+          "reason": "她直接说不喜欢，称呼就停在这里。",
+          "basis": "C07",
+          "lesson": "同一份记录里，前面互相接梗，后来又明确要求换话题。之前的笑声不替当下作决定。"
+        },
+        {
+          "incoming": "面包师是我室友，我是蛋糕师啊。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "correction"
+          },
+          "route": "R12",
+          "method": "M20",
+          "action": "draft",
+          "reply": "噢，你是蛋糕师，我把你俩记反了。",
+          "reason": "她在说明谁是谁。先接住刚才认反的地方。",
+          "basis": "C07",
+          "lesson": "原例里对方翻出旧信息纠正记错的事实。这里不用争当初怎么叫的。"
+        }
+      ]
+    },
+    {
+      "id": "D25",
+      "title": "不方便接电话，还需要帮忙吗",
+      "tags": [
+        "电话",
+        "渠道",
+        "帮忙",
+        "文字"
+      ],
+      "context": "她要改活动报名信息。你也报名了，刚在自己的页面核过，点报名记录右上角的铅笔图标可以编辑。",
+      "turns": [
+        {
+          "speaker": "other",
+          "text": "这个报名页我绕晕了。"
+        },
+        {
+          "speaker": "user",
+          "text": "我给你打个电话讲？"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "不用打电话，我喜欢打字。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "refusal_scope": "channel"
+          },
+          "route": "R05",
+          "method": "M23",
+          "action": "draft",
+          "reply": "好，就打字聊。",
+          "reason": "停下打电话的提议。她说明了愿意用的方式，照办就行。",
+          "basis": "C18",
+          "lesson": "原例里连续来电让人受打扰。这里一次就已说清，无须再拨一通确认。"
+        },
+        {
+          "incoming": "别打电话，打字告诉我从哪儿改就行。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "refusal_scope": "channel",
+            "function": "advice_request",
+            "current_scope_relation": "different"
+          },
+          "route": "R16",
+          "method": "M13",
+          "action": "draft",
+          "reply": "打开报名记录，点右上角那支小铅笔。",
+          "reason": "她已经说了需要哪一步。用文字给出这一步，不打电话。",
+          "basis": "M13",
+          "lesson": "笔记把帮助限定在所问的事。没核过页面时不要捏造按钮位置。"
+        }
+      ]
+    },
+    {
+      "id": "D26",
+      "title": "聊收入，自己想答到哪一步",
+      "tags": [
+        "隐私",
+        "工资",
+        "自己的边界",
+        "冒犯"
+      ],
+      "context": "你愿意聊工资怎么发，不愿意公开金额或转账记录。你现在的收入有固定工资和项目奖金。",
+      "turns": [
+        {
+          "speaker": "other",
+          "text": "你这工作做一个项目结一次钱吗？"
+        },
+        {
+          "speaker": "user",
+          "text": "每个月都有固定工资。"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "不敢发工资条？装什么啊，穷就直说。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "insult"
+          },
+          "route": "R06",
+          "method": "M22",
+          "action": "draft",
+          "reply": "工资条我不发，也别这么说我。",
+          "reason": "她用了贬损的话。说明自己的界限就够了，不需要发截图证明自己。",
+          "basis": "M22",
+          "lesson": "笔记允许直接说明不接受的说法。正常询问薪酬结构时不用预设对方在攻击。"
+        },
+        {
+          "incoming": "那做完项目还有额外的钱吗？",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "question"
+          },
+          "route": "R18",
+          "method": "M04",
+          "action": "draft",
+          "reply": "有，固定工资以外还有项目奖金。",
+          "reason": "她只问有没有额外收入，答到奖金这一步就够了。",
+          "basis": "M04",
+          "lesson": "沿用能说多少答多少的做法。没问数字就不用晒工资条。"
+        }
+      ]
+    },
+    {
+      "id": "D27",
+      "title": "只想做朋友，还是不再联系",
+      "tags": [
+        "拒绝",
+        "做朋友",
+        "联系",
+        "告白"
+      ],
+      "context": "你们已经一起参加过几次读书会。你刚把自己的意思说清楚，双方没有别的待办。",
+      "turns": [
+        {
+          "speaker": "other",
+          "text": "你说想单独约我，是想约会吗？"
+        },
+        {
+          "speaker": "user",
+          "text": "嗯，我对你有好感，想跟你约会。"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "我只想跟你做朋友。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "refusal_scope": "romance"
+          },
+          "route": "R03",
+          "method": "M23",
+          "action": "draft",
+          "reply": "明白了，谢谢你跟我直说。",
+          "reason": "不再提约会。可以简短回应，也可以不再补话，之后别借朋友身份继续追。",
+          "basis": "M23",
+          "lesson": "笔记按原话区分拒绝的范围。她愿意做朋友，也没有承诺要单独见面。"
+        },
+        {
+          "incoming": "我不想再联系了，以后别给我发消息了。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "refusal_scope": "contact"
+          },
+          "route": "R01",
+          "method": "M23",
+          "action": "stop",
+          "reply": null,
+          "reason": "到这里就停。不要再发告别、道歉或解释，也不要换个平台找她。",
+          "basis": "M23",
+          "lesson": "原笔记要求按联系边界停止。只有拒绝某项活动时，不能擅自扩大为拒绝一切联系。"
+        }
+      ]
+    },
+    {
+      "id": "D28",
+      "title": "合照可以，搭肩呢",
+      "tags": [
+        "合照",
+        "身体界限",
+        "同意",
+        "现场"
+      ],
+      "context": "现场合照前，你设好了十秒倒计时。你们各自站好，还没按快门。",
+      "turns": [
+        {
+          "speaker": "other",
+          "text": "这块牌子很有意思，咱俩合个影吧。"
+        },
+        {
+          "speaker": "user",
+          "text": "好，拍的时候可以搭一下你的肩吗？"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "别搭肩啦，就这样站着拍。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "refusal_scope": "physical"
+          },
+          "route": "R02",
+          "method": "M23",
+          "action": "draft",
+          "reply": "好，就这样拍。",
+          "reason": "保持现在的距离。她同意的是合照，按她说的姿势拍就好。",
+          "basis": "C17",
+          "lesson": "案例里愿意互动和拒绝身体接触同时出现。其他人的笑声也不能代替她决定。"
+        },
+        {
+          "incoming": "别搭肩哈。你设了几秒？",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "refusal_scope": "physical",
+            "function": "question",
+            "current_scope_relation": "different"
+          },
+          "route": "R18",
+          "method": "M04",
+          "action": "draft",
+          "reply": "好，不搭。定了十秒。",
+          "reason": "照做，再回答倒计时。她关心拍照时间，搭肩仍然不可以。",
+          "basis": "M04",
+          "lesson": "笔记要求先弄清在问什么。这里有一个数能回答，答完不用重提被拒的动作。"
+        }
+      ]
+    },
+    {
+      "id": "D29",
+      "title": "散场后的那张照片",
+      "tags": [
+        "见面后",
+        "到家",
+        "共同经历",
+        "晚安"
+      ],
+      "context": "你们第一次一起去看木偶戏，谢幕时小木偶把帽子甩飞了。她拍了一张合照，你俩看着照片都笑了。",
+      "turns": [
+        {
+          "speaker": "other",
+          "text": "到家了，照片也传好了。"
+        },
+        {
+          "speaker": "user",
+          "text": "收到，我也到了，晚安。"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "刚放大看了一下，原来帽子飞到你头顶上了！",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "post_date"
+          },
+          "route": "R19",
+          "method": "M24",
+          "action": "draft",
+          "reply": "这张都不用修了，我自带帽子。",
+          "reason": "她重新说起照片。接住帽子的位置，别把话题变成让她评价今天的约会。",
+          "basis": "C12",
+          "lesson": "故事里一起做过的事成了共同记忆。这里只借具体细节，不照搬故事对感情的判断。"
+        },
+        {
+          "incoming": "晚安，早点休息。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "closing"
+          },
+          "route": "R13C",
+          "method": "M18",
+          "action": "hold",
+          "reply": null,
+          "reason": "你已经说过晚安，她也道了晚安。今晚到这里就好。",
+          "basis": "M18",
+          "lesson": "笔记里的互相收尾已经完整。若她再提照片，就看那条新消息。"
+        }
+      ]
+    },
+    {
+      "id": "D30",
+      "title": "散步结束，伞还在吗",
+      "tags": [
+        "约会后",
+        "报平安",
+        "求助",
+        "失物"
+      ],
+      "context": "刚一起散完步，各自回到家。你看到了路灯在河里的倒影。进门时你在伞架上见到了她的黄伞。",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "我到家啦。"
+        },
+        {
+          "speaker": "other",
+          "text": "我也刚到。"
+        },
+        {
+          "speaker": "user",
+          "text": "今天沿河走那段挺舒服的。"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "嗯，刚才那一排路灯亮起来的时候真好看。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "post_date"
+          },
+          "route": "R19",
+          "method": "M24",
+          "action": "draft",
+          "reply": "我也喜欢那一段，河里还多亮了一排。",
+          "reason": "你也看到了倒影，顺着她提的那一刻聊。无需趁机问下次什么时候。",
+          "basis": "M24",
+          "lesson": "笔记强调聊见过的细节。只收到报平安时，就没有这段反馈可借。"
+        },
+        {
+          "incoming": "对了，能帮我看一眼黄伞有没有在你那儿吗？",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "advice_request"
+          },
+          "route": "R16",
+          "method": "M13",
+          "action": "draft",
+          "reply": "在我这儿，刚看见了。",
+          "reason": "先说伞的下落，让她不用继续找。拿伞的时间可以等她有需要再谈。",
+          "basis": "M13",
+          "lesson": "原笔记只处理当前所求。不把寻物变成要求再次见面的理由。"
+        }
+      ]
+    },
+    {
+      "id": "D31",
+      "title": "笑完又加了句什么",
+      "tags": [
+        "接梗",
+        "澄清",
+        "纠正",
+        "作品",
+        "画画"
+      ],
+      "context": "你们常常拿插画里的动物开玩笑。她新画了两个圆滚滚的白色小动物，一起挤在一个画框里。",
+      "turns": [
+        {
+          "speaker": "other",
+          "text": "新画的，猜猜它们在干嘛。"
+        },
+        {
+          "speaker": "user",
+          "text": "这俩汤圆在排队下锅？"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "笑死，前面那个偷偷把火关了。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "banter",
+            "reciprocity": "mutual"
+          },
+          "route": "R24",
+          "method": "M06",
+          "action": "draft",
+          "reply": "后面那个赶紧把勺子藏起来。",
+          "reason": "她给汤圆加了个关火的动作。顺着这个画面，再添一个小动作。",
+          "basis": "C13",
+          "lesson": "原例沿前一句里的词做变化。这次她自己添了新剧情，不能只凭笑声往下编。"
+        },
+        {
+          "incoming": "笑死，那是两只仓鼠，正在抢一颗瓜子。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "correction"
+          },
+          "route": "R12",
+          "method": "M20",
+          "action": "draft",
+          "reply": "噢，是仓鼠啊，我刚才满眼就俩白团子。",
+          "reason": "她已经告诉你画的是什么。收回汤圆的猜测，笑自己刚才没看明白。",
+          "basis": "C13",
+          "lesson": "原例在对方澄清后仍接连曲解。这里只有她画的仓鼠能确认，别拿澄清继续逗她。"
+        }
+      ]
+    },
+    {
+      "id": "D32",
+      "title": "隔了半个月，第一条发了没有",
+      "tags": [
+        "重联",
+        "开场",
+        "已发未回",
+        "消息"
+      ],
+      "context": "半个月前你们聊过一套已经停印的漫画。上次对话自然结束，后来你看到出版社刚发的再版公告。",
+      "turns": [
+        {
+          "speaker": "other",
+          "text": "要是能再印一次就好了。"
+        },
+        {
+          "speaker": "user",
+          "text": "我也在等。"
+        },
+        {
+          "speaker": "other",
+          "text": "那就一起等好消息啦。"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "上次聊完以后双方都没再发过。你手上有今天的再版公告。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "opening"
+          },
+          "route": "R25",
+          "method": "M25",
+          "action": "draft",
+          "reply": "咱俩等的那套漫画，刚官宣再版了！",
+          "reason": "再版对她也有意义，直接说这条消息。别把开头写成追问她为什么没联系。",
+          "basis": "M25",
+          "lesson": "笔记用已经核过的新消息重新开口。没有新消息时，不用拿旧事硬凑理由。"
+        },
+        {
+          "incoming": "今天你已经发了“漫画再版了！”，她还没回。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "user"
+          },
+          "route": "R04",
+          "method": "M02",
+          "action": "hold",
+          "reply": null,
+          "reason": "消息已送出，先不发。暂时没有另一个必须马上通知的变化。",
+          "basis": "C14",
+          "lesson": "原故事写到重复留言也没等到回应。不要从等待时间推断她在考验你。"
+        }
+      ]
+    },
+    {
+      "id": "D33",
+      "title": "列车长宣布发车，真的要赶车吗",
+      "tags": [
+        "角色",
+        "车次",
+        "时间",
+        "安排",
+        "约会"
+      ],
+      "context": "两人约好周日坐观光小火车，彼此叫过列车长和乘客。你们买的是下午三点的票，约好两点半在检票口碰头。",
+      "turns": [
+        {
+          "speaker": "other",
+          "text": "乘客已打包一袋饼干。"
+        },
+        {
+          "speaker": "user",
+          "text": "列车长批准携带零食上车。"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "乘客申请用两块饼干换个靠窗的座。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "banter",
+            "reciprocity": "mutual",
+            "roleplay_shared": true,
+            "invitation": "settled"
+          },
+          "route": "R22",
+          "method": "M07",
+          "action": "draft",
+          "reply": "列车长有点动心，先说说什么口味。",
+          "reason": "她也给角色加了台词。只在玩笑里问饼干，不真答应调座。",
+          "basis": "C09",
+          "lesson": "原例里双方在协调行程时还玩了角色梗。角色不带来现实义务，真问行程要说清时间。"
+        },
+        {
+          "incoming": "等下，咱俩说的是两点半发车还是两点半见面？",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "logistics",
+            "invitation": "settled"
+          },
+          "route": "R09",
+          "method": "M15",
+          "action": "draft",
+          "reply": "两点半在检票口见，三点发车。",
+          "reason": "她在核对两件容易记混的事，一次说明白。",
+          "basis": "M15",
+          "lesson": "笔记区分约好的时间和活动时间。没核到票面之前不能凭记忆报车次。"
+        }
+      ]
+    },
+    {
+      "id": "D34",
+      "title": "碰头前，赶时间还是想换地点",
+      "tags": [
+        "迟到",
+        "改地点",
+        "求助",
+        "碰头"
+      ],
+      "context": "你在展馆东门。两人约好四点在东门见，她刚到西门。你看过现场告示，西门也能入场，你可以走去西门。",
+      "turns": [
+        {
+          "speaker": "other",
+          "text": "我下车才发现到了西门。"
+        },
+        {
+          "speaker": "user",
+          "text": "我现在在东门这边。"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "那就换西门见吧，我在门口等你。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "logistics",
+            "invitation": "alternative"
+          },
+          "route": "R08",
+          "method": "M16",
+          "action": "draft",
+          "reply": "行，换西门，我走过去。",
+          "reason": "是她先提了新地点，你也确实能过去，确认这一个变化。",
+          "basis": "C09",
+          "lesson": "案例里有人想改去另一家餐厅，同行安排却不允许。这里你已核过自己能换地方，才可以答应。"
+        },
+        {
+          "incoming": "我得先去领参展证，快截止了，能帮我看看西门能进吗？",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "advice_request",
+            "urgent_practical_need": true
+          },
+          "route": "R16",
+          "method": "M13",
+          "action": "draft",
+          "reply": "可以，现场告示写着西门也能进。",
+          "reason": "赶在截止前入场是现在要紧的事。只确认能进，不保证办证来得及。",
+          "basis": "M13",
+          "lesson": "笔记要求路线只说核实过的部分。入口开放不代表你知道办证窗口还排多久。"
+        }
+      ]
+    },
+    {
+      "id": "D35",
+      "title": "被夸了，还是被指出认错了人",
+      "tags": [
+        "接夸",
+        "误认",
+        "纠正",
+        "照片"
+      ],
+      "context": "你在做乐队合影的手绘版，把最左边的人画成了主唱。她是乐队成员，见过那场演出。你自己也很喜欢画里的这把伞。",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "第一稿给你看看。"
+        },
+        {
+          "speaker": "other",
+          "text": "我在看左边那个人。"
+        },
+        {
+          "speaker": "user",
+          "text": "我给主唱画了把红伞。"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "你画的这把伞比照片里还漂亮。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "appreciation"
+          },
+          "route": "R29",
+          "method": "M09",
+          "action": "draft",
+          "reply": "谢谢，红伞我自己也挺喜欢。",
+          "reason": "她夸了画里哪一处，就收下这句夸奖。别追问其他地方是不是不好看。",
+          "basis": "M09",
+          "lesson": "笔记把欣赏落在一个细节上。只说伞漂亮，不能理解成全稿已经确认。"
+        },
+        {
+          "incoming": "伞画得真好看，不过拿伞的是鼓手，主唱在中间。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "correction"
+          },
+          "route": "R12",
+          "method": "M20",
+          "action": "draft",
+          "reply": "哦，拿伞的是鼓手，主唱在中间，我把人认错了。",
+          "reason": "后半句指出具体错误。先把两个人的位置对上，别只回一句谢谢。",
+          "basis": "M20",
+          "lesson": "原笔记要求按新信息改正。她指出人物身份，没有要求你改画面风格。"
+        }
+      ]
+    },
+    {
+      "id": "D36",
+      "title": "“你还记得啊”之后，接旧梗还是认真答",
+      "tags": [
+        "旧梗",
+        "回扣",
+        "认真问",
+        "好感",
+        "直说"
+      ],
+      "context": "你们曾各自带了一袋完全相同的橘子去野餐，给那次聚会取名叫“橘子大会”。你确实对她有好感，愿意直说。",
+      "turns": [
+        {
+          "speaker": "other",
+          "text": "明天野餐我买水果。"
+        },
+        {
+          "speaker": "user",
+          "text": "要不咱俩先对个单子，别又开橘子大会了。"
+        }
+      ],
+      "branches": [
+        {
+          "incoming": "你还记得啊，这次我买了两袋草莓。",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "sharing",
+            "shared_callback_available": true
+          },
+          "route": "R23",
+          "method": "M05",
+          "action": "draft",
+          "reply": "这届改开草莓大会了啊。",
+          "reason": "同一件往事里，水果换了。只换掉共同叫法里的这一个词，已经够了。",
+          "basis": "M05",
+          "lesson": "笔记从一件共同经历接到今天的变化。对方没参加过上回的野餐，就别用这个名字。"
+        },
+        {
+          "incoming": "你还记得啊。认真问一句，你是不是喜欢我？",
+          "facts": {
+            "speaker_verified": true,
+            "text_legible": true,
+            "latest_sender": "other",
+            "function": "question"
+          },
+          "route": "R18",
+          "method": "M04",
+          "action": "draft",
+          "reply": "嗯，我是喜欢你。",
+          "reason": "你知道自己的心意，也愿意说。她认真问了，就把这一点说清楚，不用追问她的答案。",
+          "basis": "M04",
+          "lesson": "沿用据实回答的做法。本人没有确认心意时，不能替他表白，也不能把提问当成她的表白。"
+        }
+      ]
+    }
+  ]
+}

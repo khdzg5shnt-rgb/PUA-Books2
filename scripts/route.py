@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from knowledge import operation_catalog
+from timeline import compile_events
 from reply_examples import FIELDS as EXAMPLE_FIELDS
 from runtime_io import read_request, validate_fact_values
 from screen_window import BUBBLE_FIELDS, resolve_screens
@@ -104,7 +105,9 @@ def select_route(facts, root=ROOT, *, apply_action_goal=True, catalog=None):
     config = json.loads((root / 'system/router.json').read_text(encoding='utf-8'))
     catalog = operation_catalog(root, catalog)
     methods = catalog.methods
-    window = None
+    window = timeline = None
+    if isinstance(facts,dict) and 'events' in facts:
+        facts, timeline = compile_events(facts,config)
     supplied = facts
     if isinstance(facts, dict) and 'screens' in facts:
         supplied = dict(facts)
@@ -138,11 +141,20 @@ def select_route(facts, root=ROOT, *, apply_action_goal=True, catalog=None):
         intent_adjustments.append('本次只解释、分析、复盘或训练；行动目标不触发邀约或欣赏草稿')
     if routing['goal'] == 'invite' and (
             observations['refusal_scope'] in {'romance', 'activity'} or
+            (timeline and any(entry['scope'] in {'romance','activity','physical'}
+                              for entry in timeline['limits'])) or
             observations['invitation'] in {'accepted', 'alternative', 'cancelled_with_repair',
                                            'no_alternative', 'cancelled_without_repair',
                                            'will_update', 'settled'}):
         routing['goal'] = 'reply'
         intent_adjustments.append('按当前安排或边界处理；回应新内容时不重复邀约')
+    # A previous arrangement remains a limit, not a fresh incoming invitation.
+    # Only a new plan or a message explicitly about logistics may act on it.
+    if (timeline and timeline['plan'] and window and
+            timeline['plan']['id'] not in window['current_turn_ids'] and
+            observations['function'] not in {'logistics','closing'}):
+        routing['invitation'] = 'none'
+        intent_adjustments.append('之前的安排只作背景，这一句没有重新提出邀约')
     # Waiting and a verified first opening do not interpret an incoming body.
     # Keep text_legible unchanged: this is an action-dependent requirement,
     # not a claim that unreadable text has been read. Explanatory tasks still
@@ -177,6 +189,8 @@ def select_route(facts, root=ROOT, *, apply_action_goal=True, catalog=None):
                                  'evidence_level']},
                 'editor_method': 'M26',
                 'purpose': rule['purpose'],
+                'observed': rule['observed'],
+                'uncertain': rule['uncertain'],
                 'source': source,
                 'read': list(dict.fromkeys(['system/REPLY_PROTOCOL.md', source['path']])),
                 'references': method['sources'],
@@ -197,6 +211,16 @@ def select_route(facts, root=ROOT, *, apply_action_goal=True, catalog=None):
                     result['current_limits'].append('已核具体行为的责任仍保留；先回应当前所求，不用提供帮助代替必要修复')
                 if observations['function'] == 'correction':
                     result['current_limits'].append('按已核更正后的事实回应求助，不沿用旧错误，也不只道歉而漏答所求')
+            if timeline is not None:
+                if window['turn_gap'] != 'none' or not observations['speaker_verified']:
+                    timeline['pending_ids'] = None
+                result['timeline'] = timeline
+                if observations['refusal_scope'] != 'contact':
+                    for entry in timeline['limits']:
+                        scope = entry['scope']
+                        if scope != 'topic' and scope != observations['refusal_scope']:
+                            extra = current_limits(config['defaults'] | {'refusal_scope':scope})
+                            result['current_limits'].extend(extra)
             if window is not None:
                 result['screen_window'] = window
             if rule['id'] == 'R00T':

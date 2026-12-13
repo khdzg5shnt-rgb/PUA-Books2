@@ -64,6 +64,20 @@ consecutive_low_rounds只统计可见连续轮次。认真提问、求助、明�
 
 ## 请求格式
 
+### 按已知顺序处理多轮
+
+时间顺序已经核准时，`facts.events` 从最早到最近写 1 至 500 条已发消息。编号是不重复的正整数，先后看列表位置。示例见 [EXAMPLE_TIMELINE](EXAMPLE_TIMELINE.json)。顺序或发件人不确定时改用下方 `screens`。两种输入互斥。保留 `speaker_verified`、`text_legible`；末端被裁掉用 `turn_gap`，不能自己猜结果。
+
+- 自己已发只记 `id` 和 `sender=user`。对方已发用 `sender=other`，直接附本条的 `function`、`advice_requested`、`current_scope_relation` 等字段。不要在最外层重复填写这些字段、最后方向、待回与限制。
+- `invitation` 只写已核实的安排变化。旧安排跨轮保留，后来取消覆盖旧确认。新的日常闲聊不自动重提旧约。一次只处理同一个安排。
+- `limit` 可选 `contact / physical / romance / channel / activity / topic`。不同项分别保留。只有对方明确改变同一范围时才填 `reopen`，不能填 `contact`。一句普通新话不能解除先前的明确拒绝。同类多条限制不能单独区分时，保留限制并人工核对。
+- `resolves` 只能指向同一轮较早的待答请求。自己发过以后重开一轮。`reply_to_id` 在外层指定本轮主要回应内容，具体用法同截图。
+- 返回的 `timeline` 只记条数、有效限制、安排和未处理请求编号。本轮存在缺口时不把待答编号当成定论。没有会话数据库。
+
+### 作品和前一问
+
+请求层 `context.media` 可选 `unknown / unavailable / cover / photo / muted / video`。`context.previous_question` 可选 `unknown / availability / preference / work / location`。多对象输入请带同一个 `case_key`。见[匹配说明](../docs/example-matching.md)。仅新入口 `books2.py run` 接受[已核实的写作片段](../docs/quickstart.md)，旧入口不接收私人聊天原文。
+
 ### 多张图的临时输入
 
 在当前对象的 `facts` 中可附 `screens`。每个子列表按单张图里可见的先后排列。已发气泡使用正整数 `id` 和已核的 `sender`。编号大小没有时间含义。只给同一条已核气泡复用编号。草稿、旧引文、系统行可省略，也可仅记 `kind` 为 `draft`、`quote` 或 `notice`。不放原话、图片、昵称或账号。见[可运行的重叠截图示例](EXAMPLE_REQUEST.json)。
@@ -125,13 +139,15 @@ consecutive_low_rounds只统计可见连续轮次。认真提问、求助、明�
 
 可选`focus`是至多160字符的检索短词组，由助手按当前内容需要使用，不是另一个事实字段。它只在已选主方法的精确绑定段落里缩小到一处；不改变主方法或行动。一份笔记被引用不代表其所有段落自动适用，未对齐标题的旧页码定位只保留追溯。无需检索时省略或给空字符串，不填null；未命中保留首选，结果不回显词组。不要用它放聊天原文或个人信息。
 
-拟稿时，`focus` 还可精确匹配[示范表](../docs/reply-examples.md)第一列中的单个词组。由助手按上下文选词，只用在本路由、本方法、条件相同的几条示范之间。比如“改期”要先核自己的时间，即使写了“能赴约”也不等于时间已经确认。详见[日常流程](RUNBOOK.md#案例怎么进到回复里)。
+拟稿时，`focus` 还可通过词组或共现线索匹配[示范表](../docs/reply-examples.md)第一列对应的情境。由助手按上下文选词，只用在本路由、本方法、条件相同的几条示范之间。比如“改期”要先核自己的时间，即使写了“能赴约”也不等于时间已经确认。详见[日常流程](RUNBOOK.md#案例怎么进到回复里)。
 
 方法映射中的可选`focus_aliases`只保存通用检索说法和一个精确`reference`（`path`与`heading`）；每组`phrases`为非空、无重复且最多80字符的短词组。仅固定主方法且字面未命中时采用，不能写真实聊天、身份或对象状态。不同目标同时命中时不自动取一个；恢复首选，不推测动机。它不属于请求事实字段，也不能给当前对象建立档案。
 
 维护来源时，`locator`若与唯一现有Markdown标题完全相同，自动作为该段绑定；旧页码式描述可另附非空、无重复的`section_headings`标题列表。首选段落也属于精确绑定。不存在或重复的显式标题会使检查失败，不退化为整本检索。全库检索仍可发现未绑定笔记，但不能据文件级引用直接执行其中任一段。
 
 ### 修改同一条未发草稿
+
+可在 `revision.used_variants` 传同一条示范最多三个不同的既有表达编号。只允许实际存在的 `E编号.reply`、`.alternate`、`.literal`，不可传旧稿正文。旧绑定失效就不再套用，合适表达用尽就只留接法。
 
 `revision`是请求层的可选字段，不是聊天事实。只用于`task=reply`且助手已核草稿尚未发送；修改后仍只交付一个版本。
 

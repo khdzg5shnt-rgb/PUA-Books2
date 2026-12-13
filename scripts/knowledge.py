@@ -1,8 +1,9 @@
 """Resolve curated method references to actual Markdown sections, locally."""
 import json
 import re
-from collections import Counter
 from pathlib import Path
+
+from catalog_index import CatalogIndex, citation_headings
 
 ROOT = Path(__file__).resolve().parents[1]
 HEADING = re.compile(r'^(#{1,6})\s+(.+?)\s*#*\s*$')
@@ -42,21 +43,6 @@ def markdown_sections(path, root=ROOT):
     return result
 
 
-def citation_headings(reference, sections):
-    """Resolve only exact headings; a page locator does not bind an entire file."""
-    counts = Counter(item['heading'] for item in sections)
-    if 'section_headings' in reference:
-        headings = reference['section_headings']
-        if (not isinstance(headings, list) or not headings or
-                any(not isinstance(item, str) or not item.strip() for item in headings) or
-                len(headings) != len(set(headings)) or
-                any(counts[item] != 1 for item in headings)):
-            raise ValueError('Source section bindings must identify unique existing headings')
-        return list(headings)
-    locator = reference.get('locator')
-    return [locator] if isinstance(locator, str) and counts[locator] == 1 else []
-
-
 def _resolve_from_sections(reference, sections, excerpt_limit=1600):
     found = [item for item in sections if item['heading'] == reference['heading']]
     if len(found) != 1:
@@ -88,6 +74,17 @@ class KnowledgeCatalog:
         self.lookup = load_lookup(self.root)
         self._sections = {}
         self._preferred = {}
+        self._index = None
+
+    @property
+    def index(self):
+        # Merely routing a turn should not build a search index.
+        if self._index is None:
+            self._index = CatalogIndex(self.methods, self.lookup)
+        return self._index
+
+    def headings(self, reference):
+        return self.index.headings(reference, self.sections(reference['path']))
 
     def sections(self, path):
         if path not in self._sections:
@@ -132,7 +129,7 @@ class KnowledgeCatalog:
             bound = set()
             for source in self.methods[method_id]['sources']:
                 if source['path'] == ref['path']:
-                    bound.update(citation_headings(source, self.sections(ref['path'])))
+                    bound.update(self.headings(source))
             primary = self.lookup['methods'][method_id]['preferred']
             if primary['path'] == ref['path']:
                 bound.add(primary['heading'])

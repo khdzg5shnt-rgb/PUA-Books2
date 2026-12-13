@@ -1,7 +1,8 @@
 {
   "schema_version": 1,
   "updated": "2026-12-14",
-  "scope": "内部输出约定，不自动生成分析或消息",
+  "version": "2.0.0",
+  "scope": "五种任务共用本轮判断。coach 只给提纲，books2 run 可用已核片段组合一条草稿。所有入口都不发送消息。",
   "tasks": {
     "reply": {
       "label": "怎么回",
