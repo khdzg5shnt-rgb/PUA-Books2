@@ -1,10 +1,10 @@
 # 聊天与约会课
 
-**2027 年 1 月 1 日｜已讲第 22 课。第 23 题已跳过，无需补答。**
+**2027 年 1 月 1 日｜已讲第 22 课。第 23、33 题已跳过，无需补答。**
 
-**当前练习**　[第 33 题 · 两根烤肠可没忘](practice.md#q33)（待答）。先练前 22 课，每次接一句。
+**当前练习**　[第 34 题 · 第一次语音](practice.md#q34)（待答）。先练前 22 课，每次接一句。
 
-**商场练习回看**　[第 32 题](practice.md#q32) · [第 31 题](practice.md#q31) · [第 30 题](practice.md#q30) · [第 29 题](practice.md#q29) · [第 28 题](practice.md#q28) · [第 27 题两版原答与点评](practice.md#q27)
+**商场练习回看**　[第 33 题（已跳过）](practice.md#q33) · [第 32 题](practice.md#q32) · [第 31 题](practice.md#q31) · [第 30 题](practice.md#q30) · [第 29 题](practice.md#q29) · [第 28 题](practice.md#q28) · [第 27 题两版原答与点评](practice.md#q27)
 
 **照相馆练习已完成**　[第 26 题原答与点评](practice.md#q26) · [第 25 题原答与点评](practice.md#q25) · [第 24 题原答与点评](practice.md#q24)
 
