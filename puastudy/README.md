@@ -2,7 +2,9 @@
 
 **2027 年 1 月 1 日｜已讲第 22 课。第 23、33 题已跳过，无需补答。**
 
-**当前练习**　[第 36 题 · 今晚验收](practice.md#q36)（待答） · [第 35 题原答与点评](practice.md#q35) · [第 34 题提示、原答与点评](practice.md#q34)。先练前 22 课，每次接一句。
+**当前练习**　[第 37 题 · 还剩一分钟](practice.md#q37)（待答）。先练前 22 课，每次接一句。
+
+**语音练习回看**　[第 36 题原答与点评](practice.md#q36) · [第 35 题原答与点评](practice.md#q35) · [第 34 题提示、原答与点评](practice.md#q34)
 
 **商场练习回看**　[第 33 题（已跳过）](practice.md#q33) · [第 32 题](practice.md#q32) · [第 31 题](practice.md#q31) · [第 30 题](practice.md#q30) · [第 29 题](practice.md#q29) · [第 28 题](practice.md#q28) · [第 27 题两版原答与点评](practice.md#q27)
 
