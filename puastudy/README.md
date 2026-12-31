@@ -2,6 +2,8 @@
 
 **2027 年 1 月 1 日｜已讲第 22 课。第 23 题已跳过，无需补答。**
 
+[第 1 至 22 课回顾 · 从军师接单到第一次见面](review-01-22.md)
+
 [第二十二课 · 把好感说得具体又自然](lessons.md#l22) · [第二十一课 · 从聊一件事聊到彼此](lessons.md#l21) · [第二十课 · 她主动换了时间，怎么把见面定下来](lessons.md#l20) · [第十九课 · 怎样顺着玩笑提出见面](lessons.md#l19) · [第十八课 · 她反过来调侃你，怎么接](lessons.md#l18) · [第十七课 · 顺着她新加的细节往下聊](lessons.md#l17) · [第十六课 · 怎么拿自己开个玩笑](lessons.md#l16) · [第十五课 · 隔天怎么接着聊](lessons.md#l15) · [第十四课 · 怎样顺着玩笑自然收尾](lessons.md#l14) · [第十三课 · 什么时候可以主动提议帮忙](lessons.md#l13) · [第十二课 · 她说紧张时怎样关心她](lessons.md#l12) · [第十一课 · 从玩笑转回日常](lessons.md#l11) · [第十课 · 话题回扣](lessons.md#l10) · [第九课 · 画面感](lessons.md#l09) · [第八课 · 角色扮演](lessons.md#l08) · [第七课 · 夸张曲解](lessons.md#l07) · [第六课 · 幽默自夸](lessons.md#l06) · [第五课 · 推拉](lessons.md#l05) · [第 9 题](practice.md#q09) · [前八题原答和点评](practice.md#q01) · [学习进度](progress.md)
 
 [九本书的学习范围与回查方法](coverage.md) · [逐条索引](coverage.csv)
