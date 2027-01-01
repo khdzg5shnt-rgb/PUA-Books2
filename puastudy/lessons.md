@@ -766,6 +766,48 @@
 
 [原书对照](coverage.md#lesson26) · [40 章进度](coverage.md#roadmap) · [分享一件真事](../docs/practice.md#m10) · [研究范围和参考文献](#refs26)
 
+<a id="l27"></a>
+
+## 第 27 课　一次只约一件事
+
+接着[上节课](#l26)的散步。过了几天，她发来一张照片。
+
+> **她**　快看，咱俩差点给它上了两个户口的橘猫又来了哈哈哈
+
+你想再约她出来，写了一句草稿。
+
+> **草稿**　周六下午一起去看猫，逛完去吃火锅，晚上再看个电影咋样？
+
+假设她想看猫，晚上已经有安排。她想答应第一件事，还得把后两件单独摘出来说。试着留住时间、地点和最想一起做的那件事。
+
+> **你**　周六下午三点，咱俩去面馆那条街回访一下它？
+>
+> **她**　好呀，不过我四点就得走
+>
+> **你**　行呀，三点面馆门口见，咱俩就溜达一小圈。
+
+### 怎么判断自己约了几件事？
+
+**想象她只回“好呀”，你能说清她答应了什么吗？**
+
+“三点”和“面馆门口”让这次散步更具体。“吃火锅”和“看电影”各自都可以单独答应或拒绝。草稿里只有一个问号，却有三件要决定的事。
+
+如果两个人之前就商量好要吃饭看电影，当然可以一句话确认整晚的安排。要是看电影需要提前买票，提议时就把场次、时间和费用说清，等双方确认再买。
+
+### 换到线上
+
+> **你**　今晚八点一起打一把吗？
+>
+> **她**　行啊，不过我室友睡了，开不了麦
+>
+> **你**　行，咱俩打字就好。
+
+她愿意玩一局，也说了不能开麦。可以照这个范围一起玩。约好散步也一样，她说“今天就到这儿吧”，就好好告别，不擅自跟着送她回去。
+
+**记一句，时间地点说清楚，一次只约一件事。**
+
+[原书对照](coverage.md#lesson27) · [提出具体邀请](../docs/practice.md#m14) · [确认安排](../docs/practice.md#m15) · [研究范围和参考文献](#refs27)
+
 ## 课堂研究参考
 
 以下是课堂讨论用到的研究。具体对话属于教学示范，没有经过逐句效果验证。
@@ -845,3 +887,15 @@
 - Chen, Q., Zhang, Q., Zhao, S., & Li, C. (2024). Trusting strangers: The benefits of reciprocal self-disclosure during online computer-mediated communication and mediating role of interpersonal liking. *International Journal of Psychology, 59*(1), 143–154. [https://doi.org/10.1002/ijop.12957](https://doi.org/10.1002/ijop.12957)
 
   陌生人线上交流实验比较了轮流分享、先后集中分享和单向分享。课上取轮流说话的思路。研究中的人际喜欢和信任与是否愿意约会是不同的问题。两篇研究都没有测试“嫌远又嫌短”这句示范。
+
+<a id="refs27"></a>
+
+### 第 27 课　问题怎么问，回答的范围有多大
+
+- Menold, N. (2020). Double barreled questions: An analysis of the similarity of elements and effects on measurement quality. *Journal of Official Statistics, 36*(4), 855–886. [https://doi.org/10.2478/jos-2020-0041](https://doi.org/10.2478/jos-2020-0041)
+
+  两项随机问卷实验比较用一个回答评价两件事与分别只问其中一件的版本。回答者对多个要点的理解可能不同。这给“好呀到底答应了什么”提供了思路，实验没有研究微信约会。
+
+- Schlund, R., Sommers, R., & Bohns, V. K. (2024). Giving people the words to say no leads them to feel freer to say yes. *Scientific Reports, 14*, Article 576. [https://doi.org/10.1038/s41598-023-50532-3](https://doi.org/10.1038/s41598-023-50532-3)
+
+  两项实验考察了在一般请求中提供具体拒绝措辞对自主感的影响。课程借用尊重选择的思路，接纳对方说出的时间和沟通限制。两篇研究均未检验本课的例句或赴约率。
