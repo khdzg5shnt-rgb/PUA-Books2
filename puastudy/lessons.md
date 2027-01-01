@@ -702,6 +702,38 @@
 
 [原书对照](coverage.md#lesson24) · [旧梗与新变化](../docs/practice.md#m05) · [双向接梗](../docs/practice.md#m06) · [研究范围和参考文献](#refs24)
 
+<a id="l25"></a>
+
+## 第 25 课　她笑着问你想不想见她，怎么接
+
+接着[上节课](#l24)的“猫口普查”。你想再见她，提议周末去那条路上散散步。
+
+> **她**　老惦记着去回访，你到底是想看猫，还是想见我呀😁
+>
+> **你**　想见你啊，猫来不来都行😂
+
+### 这句话怎么想出来的？
+
+把猫暂时拿掉。剩下的“想见我呀”，你可以照实答“想见你啊”。再把猫放回来，顺嘴接一句“猫来不来都行”。
+
+试着只回“那得看橘猫周末有没有空”。这个梗接上了，你想不想见她，还得她猜。
+
+**发之前，把逗她笑的那半句遮住。剩下的话，答没答她？**
+
+### 换到微信上
+
+还记得你俩互相发歌的“深夜电台”吗？假设你今晚确实想跟她多聊一会儿。
+
+> **她**　你天天来点歌，到底是想听歌还是想找我聊天啊
+>
+> **你**　想找你聊天啊，今晚停播我也来
+
+如果她只问“今晚想听啥”，直接点一首想听的歌就好。她说“今天真困了，电台打烊”，顺着道晚安。她问你怎么想，你就说自己的想法。她的心意留给她自己说。
+
+**真话在前，玩笑在后。** 后半句想不出来，单说“想见你啊”就够了。
+
+[原书对照](coverage.md#lesson25) · [第 3 课](#l03) · [先答她问的事](../docs/practice.md#m04) · [笑完还剩什么](../docs/practice.md#m06) · [研究范围和参考文献](#refs25)
+
 ## 课堂研究参考
 
 以下是课堂讨论用到的研究。具体对话属于教学示范，没有经过逐句效果验证。
@@ -757,3 +789,15 @@
 - Rossignac-Milon, M., Bolger, N., Zee, K. S., Boothby, E. J., & Higgins, E. T. (2021). Merged minds: Generalized shared reality in dyadic relationships. *Journal of Personality and Social Psychology, 120*(4), 882–911. [https://doi.org/10.1037/pspi0000266](https://doi.org/10.1037/pspi0000266)
 
   研究者在伴侣对话中记录了只有两人明白的笑话、回忆和联想。“给事起名”是据此设计的课堂练法。研究没有测试这些微信例句，也不能凭一次接梗推断恋爱意愿。
+
+<a id="refs25"></a>
+
+### 第 25 课　说出口的心意和对方听懂的内容
+
+- Vorauer, J. D., Cameron, J. J., Holmes, J. G., & Pearce, D. G. (2003). Invisible overtures: Fears of rejection and the signal amplification bias. *Journal of Personality and Social Psychology, 84*(4), 793–812. [https://doi.org/10.1037/0022-3514.84.4.793](https://doi.org/10.1037/0022-3514.84.4.793)
+
+  四项研究发现，担心被拒绝的人有时会高估自己传达出多少恋爱兴趣。课堂借用这个发现设计了“遮住玩笑看答案”的自查办法。不能凭某句玩笑推断说话者害怕被拒绝。
+
+- McFarland, D. A., Broska, D., Prabhakaran, V., & Jurafsky, D. (2024). Coming into relations: How communication reveals and persuades relational decisions. *Social Networks, 79*, 57–75. [https://doi.org/10.1016/j.socnet.2024.05.003](https://doi.org/10.1016/j.socnet.2024.05.003)
+
+  研究分析了 947 次速配交流，区分了表达自身意愿和影响对方决定。两篇论文都没有比较微信里真话与玩笑的先后顺序。课堂示范用来练习清楚表达，无法据此预测对方会不会答应。
