@@ -734,6 +734,38 @@
 
 [原书对照](coverage.md#lesson25) · [第 3 课](#l03) · [先答她问的事](../docs/practice.md#m04) · [笑完还剩什么](../docs/practice.md#m06) · [研究范围和参考文献](#refs25)
 
+<a id="l26"></a>
+
+## 第 26 课　用前后变化说好感
+
+回到[数猫那晚](#l24)。假设你来面馆时是一个人从地铁站走来的，一路嫌远。吃完面，你俩沿同一条路走回去。
+
+> **她**　哎，怎么这么快就到地铁站了？
+>
+> **你**　我来的时候还嫌路远呢，跟你一块儿走又嫌短了。
+
+### 为什么“跟你”这两个字值得留着？
+
+“来的时候嫌远，回去又嫌短”，说的是同一条路。加上“跟你”，她就知道你喜欢刚才一起走的那段时间。这里最有用的两个词是“嫌远”和“嫌短”，听的人自己就能听出你还想多走一会儿。
+
+想说的时候，心里过一遍 **“我本来……跟你一……又……”**。发出去时用自己的口气，把多余的字删掉。
+
+> **她**　你刚才不是说听完这首就睡吗？
+>
+> **你**　本来都困了，跟你聊着聊着又有点舍不得睡了。
+
+她要是说“可我真困啦”，就接“好呀，晚安”。你可以舍不得，也可以让她安心去睡。
+
+### 想不到反差的时候
+
+如果来的时候没嫌路远，直接说“刚才跟你聊得还没尽兴呢”就好。别为了凑一句好听的去编经历。
+
+“今晚还想跟你多聊两句”表达的是当下心情。“以后每天我都等你睡了再睡”成了长期承诺。先想清楚你真正想说的是哪一件事。说完自己的感受，就让她按自己的意思接。
+
+**记一句，原来什么样，跟你一起又怎样。**
+
+[原书对照](coverage.md#lesson26) · [40 章进度](coverage.md#roadmap) · [分享一件真事](../docs/practice.md#m10) · [研究范围和参考文献](#refs26)
+
 ## 课堂研究参考
 
 以下是课堂讨论用到的研究。具体对话属于教学示范，没有经过逐句效果验证。
@@ -801,3 +833,15 @@
 - McFarland, D. A., Broska, D., Prabhakaran, V., & Jurafsky, D. (2024). Coming into relations: How communication reveals and persuades relational decisions. *Social Networks, 79*, 57–75. [https://doi.org/10.1016/j.socnet.2024.05.003](https://doi.org/10.1016/j.socnet.2024.05.003)
 
   研究分析了 947 次速配交流，区分了表达自身意愿和影响对方决定。两篇论文都没有比较微信里真话与玩笑的先后顺序。课堂示范用来练习清楚表达，无法据此预测对方会不会答应。
+
+<a id="refs26"></a>
+
+### 第 26 课　表达感受和轮流分享
+
+- Laurenceau, J.-P., Barrett, L. F., & Pietromonaco, P. R. (1998). Intimacy as an interpersonal process: The importance of self-disclosure, partner disclosure, and perceived partner responsiveness in interpersonal exchanges. *Journal of Personality and Social Psychology, 74*(5), 1238–1251. [https://doi.org/10.1037/0022-3514.74.5.1238](https://doi.org/10.1037/0022-3514.74.5.1238)
+
+  第二项日记研究中，分享情绪比单纯分享事实更能预测当次交往中的亲近感。日记记录无法证明某个句式会使对方产生恋爱好感。
+
+- Chen, Q., Zhang, Q., Zhao, S., & Li, C. (2024). Trusting strangers: The benefits of reciprocal self-disclosure during online computer-mediated communication and mediating role of interpersonal liking. *International Journal of Psychology, 59*(1), 143–154. [https://doi.org/10.1002/ijop.12957](https://doi.org/10.1002/ijop.12957)
+
+  陌生人线上交流实验比较了轮流分享、先后集中分享和单向分享。课上取轮流说话的思路。研究中的人际喜欢和信任与是否愿意约会是不同的问题。两篇研究都没有测试“嫌远又嫌短”这句示范。
