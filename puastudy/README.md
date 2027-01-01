@@ -1,10 +1,10 @@
 # 聊天与约会课
 
-**2027 年 1 月 2 日｜已讲至[第 32 课](lessons.md#l32)，她问“你这是夸我还是损我”，怎么把话接回来？第 23、33 题已跳过，无需补答。**
+**2027 年 1 月 2 日｜已讲至[第 33 课](lessons.md#l33)，随堂练习[第 46 题 · 密室兼职](practice.md#q46)待答。第 23、33 题已跳过，无需补答。**
 
 [九份原书 · 40 章教学进度](coverage.md#roadmap) · [逐条核对](coverage.csv)
 
-**最近练习**　[周末加练](practice.md#weekend)（第 1 至 4 题已点评，第 5 题跳过） · [第 45 题原答与点评](practice.md#q45) · [第 44 题原答与点评](practice.md#q44) · [第 43 题两版原答与点评](practice.md#q43) · [第 42 题原答与点评](practice.md#q42)。
+**最近练习**　[第 46 题 · 密室兼职（待答）](practice.md#q46) · [周末加练](practice.md#weekend)（第 1 至 4 题已点评，第 5 题跳过） · [第 45 题原答与点评](practice.md#q45) · [第 44 题原答与点评](practice.md#q44) · [第 43 题两版原答与点评](practice.md#q43) · [第 42 题原答与点评](practice.md#q42)。
 
 **下班路上**　[第 41 题 · 门口的两只拖鞋](practice.md#q41)（暂放，未作答） · [第 40 题原答与点评](practice.md#q40) · [第 39 题原答与点评](practice.md#q39) · [第 38 题提示、示范与解析](practice.md#q38)。
 
@@ -14,11 +14,11 @@
 
 **照相馆练习已完成**　[第 26 题原答与点评](practice.md#q26) · [第 25 题原答与点评](practice.md#q25) · [第 24 题原答与点评](practice.md#q24)
 
-**下次接续**　从第 33 课开始，她说“我以前是游泳队的”，除了“厉害”还能怎么接？先看短对话，再讲这句话怎么想出来，最后记一句。无需补题。
+**下次接续**　已恢复一课一练。先看[第 46 题](practice.md#q46)的作答，点评时保留原意，最多改一处。下一课是第 34 课，第一次见面，怎么夸她今天的打扮才自然？可跳过练习直接继续。
 
 [第 1 至 22 课回顾 · 从军师接单到第一次见面](review-01-22.md)
 
-[第三十二课 · 夸我还是损我](lessons.md#l32) · [第三十一课 · 怎么问她对咱俩的想法](lessons.md#l31) · [第三十课 · 散步时想牵手](lessons.md#l30) · [第二十九课 · 朋友和只想做朋友](lessons.md#l29) · [第二十八课 · 她说“让我想想”](lessons.md#l28) · [第二十七课 · 一次只约一件事](lessons.md#l27) · [第二十六课 · 用前后变化说好感](lessons.md#l26) · [第二十五课 · 真话在前，玩笑在后](lessons.md#l25) · [第二十四课 · 给一起做过的小事起个外号](lessons.md#l24) · [第二十三课 · 双方是否都想再见](lessons.md#l23) · [第二十二课 · 把好感说得具体又自然](lessons.md#l22) · [第二十一课 · 从聊一件事聊到彼此](lessons.md#l21) · [第二十课 · 她主动换了时间，怎么把见面定下来](lessons.md#l20) · [第十九课 · 怎样顺着玩笑提出见面](lessons.md#l19) · [第十八课 · 她反过来调侃你，怎么接](lessons.md#l18) · [第十七课 · 顺着她新加的细节往下聊](lessons.md#l17) · [第十六课 · 怎么拿自己开个玩笑](lessons.md#l16) · [第十五课 · 隔天怎么接着聊](lessons.md#l15) · [第十四课 · 怎样顺着玩笑自然收尾](lessons.md#l14) · [第十三课 · 什么时候可以主动提议帮忙](lessons.md#l13) · [第十二课 · 她说紧张时怎样关心她](lessons.md#l12) · [第十一课 · 从玩笑转回日常](lessons.md#l11) · [第十课 · 话题回扣](lessons.md#l10) · [第九课 · 画面感](lessons.md#l09) · [第八课 · 角色扮演](lessons.md#l08) · [第七课 · 夸张曲解](lessons.md#l07) · [第六课 · 幽默自夸](lessons.md#l06) · [第五课 · 推拉](lessons.md#l05) · [第 9 题](practice.md#q09) · [前八题原答和点评](practice.md#q01) · [学习进度](progress.md)
+[第三十三课 · 从游泳队聊到池边](lessons.md#l33) · [第三十二课 · 夸我还是损我](lessons.md#l32) · [第三十一课 · 怎么问她对咱俩的想法](lessons.md#l31) · [第三十课 · 散步时想牵手](lessons.md#l30) · [第二十九课 · 朋友和只想做朋友](lessons.md#l29) · [第二十八课 · 她说“让我想想”](lessons.md#l28) · [第二十七课 · 一次只约一件事](lessons.md#l27) · [第二十六课 · 用前后变化说好感](lessons.md#l26) · [第二十五课 · 真话在前，玩笑在后](lessons.md#l25) · [第二十四课 · 给一起做过的小事起个外号](lessons.md#l24) · [第二十三课 · 双方是否都想再见](lessons.md#l23) · [第二十二课 · 把好感说得具体又自然](lessons.md#l22) · [第二十一课 · 从聊一件事聊到彼此](lessons.md#l21) · [第二十课 · 她主动换了时间，怎么把见面定下来](lessons.md#l20) · [第十九课 · 怎样顺着玩笑提出见面](lessons.md#l19) · [第十八课 · 她反过来调侃你，怎么接](lessons.md#l18) · [第十七课 · 顺着她新加的细节往下聊](lessons.md#l17) · [第十六课 · 怎么拿自己开个玩笑](lessons.md#l16) · [第十五课 · 隔天怎么接着聊](lessons.md#l15) · [第十四课 · 怎样顺着玩笑自然收尾](lessons.md#l14) · [第十三课 · 什么时候可以主动提议帮忙](lessons.md#l13) · [第十二课 · 她说紧张时怎样关心她](lessons.md#l12) · [第十一课 · 从玩笑转回日常](lessons.md#l11) · [第十课 · 话题回扣](lessons.md#l10) · [第九课 · 画面感](lessons.md#l09) · [第八课 · 角色扮演](lessons.md#l08) · [第七课 · 夸张曲解](lessons.md#l07) · [第六课 · 幽默自夸](lessons.md#l06) · [第五课 · 推拉](lessons.md#l05) · [第 9 题](practice.md#q09) · [前八题原答和点评](practice.md#q01) · [学习进度](progress.md)
 
 [九本书的学习范围与回查方法](coverage.md) · [逐条索引](coverage.csv)
 
@@ -73,6 +73,7 @@
 | 散步时想牵手，怎么开口和听回答 | [第 30 课](lessons.md#l30) · [原书对照](coverage.md#lesson30) |
 | 约会几次后，怎么聊彼此的想法 | [第 31 课](lessons.md#l31) · [原书对照](coverage.md#lesson31) |
 | 她问“夸我还是损我”，怎么接 | [第 32 课](lessons.md#l32) · [原书对照](coverage.md#lesson32) |
+| 她说以前是游泳队的，怎么接 | [第 33 课](lessons.md#l33) · [第 46 题](practice.md#q46) · [原书对照](coverage.md#lesson33) |
 | 换个场景检验是否真的会用 | [仓库练习 D04](../docs/practice.md#d04) · [D36](../docs/practice.md#d36) |
 
 本目录是独立的原创模拟教学记录。题中的人物、消息和后续分支均为虚构，练习草稿没有向任何人发送。课堂点评只用于改写当下这一句。这里的编号独立于 Books2 的书目、案例库和正式题库。
